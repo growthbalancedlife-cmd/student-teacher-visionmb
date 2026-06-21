@@ -1,1 +1,650 @@
-CONTENT_FROM_FILE
+<!DOCTYPE html>
+<!-- ==========================================================
+     THE STUDENT & THE TEACHER | VISION:MB ECOSYSTEM
+     Last updated: June 21, 2026
+
+     SETUP CHECKLIST:
+     1. Replace YOUR_FORM_ID in the <form> action with your
+        Formspree endpoint → https://formspree.io (free)
+     2. All product Gumroad links point to visionmb612.com
+        Update individual product URLs when live on Gumroad
+     3. Replace og:url with your actual deployed domain
+     4. Images are hosted on permanent CDN URLs (no action needed)
+=========================================================== -->
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Student &amp; The Teacher | Vision:MB Ecosystem</title>
+<meta name="description" content="The Student &amp; The Teacher is a premium learning and transformation brand within the Vision:MB ecosystem, offering thoughtfully crafted digital resources, guided growth tools, and meaningful client connection." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://visionmb612.com" />
+<meta property="og:title" content="The Student &amp; The Teacher | Vision:MB" />
+<meta property="og:description" content="A premium learning and transformation brand for reflective thinkers, evolving leaders, and people building a more aligned inner and outer life." />
+<meta property="og:image" content="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/3963db62-c85c-4778-9fa0-e920311e021b.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="The Student &amp; The Teacher | Vision:MB" />
+<meta name="twitter:description" content="A premium learning and transformation brand for reflective thinkers and evolving leaders." />
+<meta name="twitter:image" content="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/3963db62-c85c-4778-9fa0-e920311e021b.png" />
+<link rel="canonical" href="https://visionmb612.com" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="preload" as="image" href="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/3963db62-c85c-4778-9fa0-e920311e021b.png" />
+<style>
+:root,[data-theme="light"]{
+  --text-xs:clamp(.75rem,.7rem + .25vw,.875rem);
+  --text-sm:clamp(.875rem,.8rem + .35vw,1rem);
+  --text-base:clamp(1rem,.95rem + .25vw,1.125rem);
+  --text-lg:clamp(1.125rem,1rem + .75vw,1.5rem);
+  --text-xl:clamp(1.5rem,1.2rem + 1.25vw,2.25rem);
+  --text-2xl:clamp(2rem,1.2rem + 2.5vw,3.5rem);
+  --text-3xl:clamp(2.75rem,1.4rem + 4vw,5.5rem);
+  --space-4:1rem;--space-6:1.5rem;--space-8:2rem;--space-12:3rem;--space-16:4rem;--space-24:6rem;
+  --color-bg:#f7f3ed;--color-surface:#fbf8f3;--color-surface-2:#f2ece5;
+  --color-border:rgba(40,37,29,.12);--color-divider:rgba(40,37,29,.08);
+  --color-text:#1e1914;--color-text-muted:#5c5248;--color-text-faint:#7a7065;
+  --color-primary:#7a4b1f;--color-primary-hover:#5f3917;
+  --color-accent:#c8a15a;--color-inverse:#f7f3ed;
+  --radius-sm:.5rem;--radius-md:.875rem;--radius-lg:1.25rem;--radius-xl:1.75rem;--radius-full:999px;
+  --shadow-sm:0 8px 24px rgba(22,17,11,.08);--shadow-md:0 18px 48px rgba(22,17,11,.12);
+  --font-display:'Cormorant Garamond',Georgia,serif;
+  --font-body:'Manrope',sans-serif;
+  --content:min(1180px,calc(100% - 2rem));
+}
+[data-theme="dark"]{
+  --color-bg:#120d07;--color-surface:#1c1409;--color-surface-2:#251a0d;
+  --color-border:rgba(212,176,122,.14);--color-divider:rgba(212,176,122,.08);
+  --color-text:#f0e6d3;--color-text-muted:#c4a882;--color-text-faint:#9a7d5f;
+  --color-primary:#d4a96a;--color-primary-hover:#e8c080;--color-accent:#e8c080;
+  --color-inverse:#120d07;
+  --shadow-sm:0 8px 24px rgba(0,0,0,.35);--shadow-md:0 18px 48px rgba(0,0,0,.50);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  min-height:100vh;font-family:var(--font-body);font-size:var(--text-base);
+  line-height:1.65;color:var(--color-text);
+  background:radial-gradient(circle at top left,rgba(212,163,90,.18),transparent 28%),
+    radial-gradient(circle at 85% 10%,rgba(156,100,47,.12),transparent 28%),
+    linear-gradient(180deg,#f7ebdb 0%,var(--color-bg) 100%);
+  transition:background .4s ease,color .4s ease;
+}
+[data-theme="dark"] body{
+  background:radial-gradient(circle at top left,rgba(212,163,90,.06),transparent 28%),
+    radial-gradient(circle at 85% 10%,rgba(156,100,47,.05),transparent 28%),
+    linear-gradient(180deg,#1a1006 0%,var(--color-bg) 100%);
+}
+img{display:block;max-width:100%;height:auto;}
+a{color:inherit;text-decoration:none;}
+button,input,textarea,select{font:inherit;color:inherit;}
+.skip-link{position:absolute;left:-9999px;top:auto;}
+.skip-link:focus{left:1rem;top:1rem;z-index:999;background:var(--color-primary);color:var(--color-inverse);padding:.75rem 1rem;border-radius:var(--radius-sm);}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0;}
+.container{width:var(--content);margin:0 auto;}
+.section{padding:clamp(var(--space-12),8vw,var(--space-24)) 0;}
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;padding:.45rem .9rem;border:1px solid var(--color-border);border-radius:var(--radius-full);font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.16em;color:var(--color-text-muted);background:color-mix(in srgb,var(--color-surface) 90%,transparent);}
+.eyebrow::before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:var(--color-primary);flex-shrink:0;}
+header.site-header{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:color-mix(in srgb,var(--color-bg) 82%,transparent);border-bottom:1px solid var(--color-divider);will-change:transform;transition:background .4s ease;}
+.nav-wrap{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.brand{display:flex;align-items:center;gap:.9rem;}
+.brand-mark{width:44px;height:44px;border:1px solid var(--color-border);border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,color-mix(in srgb,var(--color-primary) 22%,transparent),transparent 70%);}
+.brand svg{width:24px;height:24px;color:var(--color-primary);}
+.brand-text strong{display:block;font-family:var(--font-display);font-size:1.45rem;letter-spacing:.02em;}
+.brand-text span{display:block;font-size:var(--text-xs);color:var(--color-text-muted);letter-spacing:.1em;text-transform:uppercase;}
+nav.primary-nav{display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap;}
+nav.primary-nav a{font-size:var(--text-sm);color:var(--color-text-muted);padding:.35rem .5rem;border-radius:.5rem;transition:color .2s,background .2s;}
+nav.primary-nav a:hover,nav.primary-nav a:focus-visible{color:var(--color-text);background:color-mix(in srgb,var(--color-primary) 8%,transparent);outline:none;}
+nav.primary-nav a:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px;}
+.nav-actions{display:flex;align-items:center;gap:.75rem;}
+.theme-toggle,.menu-toggle{width:44px;height:44px;border-radius:50%;border:1px solid var(--color-border);background:var(--color-surface);display:inline-grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s;font-size:1.1rem;}
+.theme-toggle:hover,.menu-toggle:hover{background:var(--color-surface-2);}
+.menu-toggle{display:none;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.65rem;min-height:48px;padding:.9rem 1.4rem;border-radius:var(--radius-full);border:1px solid transparent;font-size:var(--text-sm);font-weight:700;cursor:pointer;transition:transform .2s ease,background .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease;}
+.btn:hover{transform:translateY(-2px);}
+.btn:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;}
+.btn-primary{background:var(--color-primary);color:#fff9f0;box-shadow:var(--shadow-sm);}
+.btn-primary:hover{background:var(--color-primary-hover);box-shadow:var(--shadow-md);}
+.btn-secondary{background:transparent;border-color:var(--color-border);color:var(--color-text);}
+.btn-secondary:hover{background:var(--color-surface-2);}
+.hero{padding:clamp(3rem,6vw,5rem) 0 clamp(4rem,8vw,7rem);}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:clamp(2rem,4vw,4rem);}
+.hero-copy h1{font-family:var(--font-display);font-size:var(--text-3xl);line-height:.95;letter-spacing:-.02em;max-width:12ch;margin:1rem 0 1.25rem;}
+.hero-copy>p{color:var(--color-text-muted);max-width:60ch;margin-bottom:1.5rem;}
+.hero-actions,.hero-meta{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;}
+.hero-meta{margin-top:1.25rem;color:var(--color-text-faint);font-size:var(--text-sm);}
+.hero-card{position:relative;border-radius:28px;overflow:hidden;min-height:560px;border:1px solid var(--color-border);box-shadow:var(--shadow-md);background:var(--color-surface);}
+.hero-card img{width:100%;height:100%;object-fit:cover;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,10,.04) 0%,rgba(15,12,10,.72) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem;}
+.hero-panel{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(255,248,237,.68);border:1px solid rgba(124,89,51,.14);border-radius:22px;padding:1.25rem;}
+[data-theme="dark"] .hero-panel{background:rgba(18,13,7,.72);border:1px solid rgba(212,176,122,.2);}
+.hero-panel h2{font-family:var(--font-display);font-size:var(--text-xl);margin-bottom:.5rem;}
+.hero-panel p{color:rgba(44,32,23,.82);font-size:var(--text-sm);max-width:40ch;}
+[data-theme="dark"] .hero-panel p{color:rgba(240,230,211,.82);}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem;}
+.stat{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:1.1rem 1.25rem;transition:transform .2s,box-shadow .2s;}
+.stat:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm);}
+.stat strong{display:block;font-size:1.5rem;font-weight:800;font-family:var(--font-display);color:var(--color-primary);}
+.stat span{color:var(--color-text-muted);font-size:var(--text-sm);}
+.split-grid{display:grid;grid-template-columns:.95fr 1.05fr;align-items:center;gap:1.5rem;}
+.art-card,.panel,.product-card,.value-card,.contact-card{background:color-mix(in srgb,var(--color-surface) 96%,transparent);border:1px solid var(--color-border);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);transition:box-shadow .2s,transform .2s;}
+.art-card:hover,.product-card:hover,.value-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);}
+.art-card{overflow:hidden;}
+.art-card img{width:100%;aspect-ratio:1/1;object-fit:cover;}
+.panel{padding:clamp(1.5rem,3vw,2.25rem);}
+.section h2{font-family:var(--font-display);font-size:var(--text-2xl);line-height:1.05;margin:.85rem 0 1rem;}
+.section p.lead{color:var(--color-text-muted);max-width:58ch;}
+.quote-line{margin-top:1.5rem;padding-left:1rem;border-left:3px solid var(--color-primary);color:var(--color-text);font-size:var(--text-lg);font-family:var(--font-display);font-style:italic;}
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2rem;}
+.product-card{overflow:hidden;display:flex;flex-direction:column;}
+.product-card img{width:100%;aspect-ratio:4/3;object-fit:cover;}
+.product-content{padding:1.35rem;display:flex;flex-direction:column;gap:.8rem;flex:1;}
+.product-topline{font-size:var(--text-xs);color:var(--color-text-faint);letter-spacing:.14em;text-transform:uppercase;}
+.product-content h3{font-size:1.18rem;line-height:1.25;font-weight:700;}
+.product-content p{color:var(--color-text-muted);font-size:var(--text-sm);flex:1;}
+.product-footer{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.5rem;border-top:1px solid var(--color-divider);}
+.tag{display:inline-flex;align-items:center;gap:.5rem;border-radius:var(--radius-full);padding:.4rem .8rem;background:color-mix(in srgb,var(--color-primary) 12%,transparent);color:var(--color-text);font-size:var(--text-xs);font-weight:600;}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2rem;}
+.value-card{padding:1.5rem;}
+.value-card .value-icon{font-size:1.75rem;margin-bottom:.75rem;display:block;}
+.value-card h3{margin-bottom:.65rem;font-size:1.15rem;font-weight:700;}
+.value-card p{color:var(--color-text-muted);font-size:var(--text-sm);}
+.testimonial-card{padding:1.75rem;position:relative;overflow:hidden;}
+.testimonial-card .quote-mark{font-family:var(--font-display);font-size:4rem;line-height:1;color:var(--color-primary);opacity:.25;position:absolute;top:.6rem;right:1.1rem;pointer-events:none;user-select:none;}
+.testimonial-card blockquote{font-size:1.04rem;color:var(--color-text);margin-bottom:.85rem;line-height:1.65;font-style:italic;}
+.testimonial-card cite{color:var(--color-text-muted);font-size:var(--text-sm);font-style:normal;font-weight:600;}
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;align-items:start;gap:1.5rem;}
+.contact-card{padding:1.75rem;}
+.contact-card h3{font-family:var(--font-display);font-size:var(--text-xl);margin-bottom:.75rem;}
+.contact-points{display:grid;gap:.85rem;margin-top:1.25rem;}
+.contact-points div{padding-bottom:.85rem;border-bottom:1px solid var(--color-divider);}
+.contact-points div:last-child{border-bottom:none;padding-bottom:0;}
+.contact-points strong{display:block;margin-bottom:.2rem;font-weight:700;}
+.contact-points a:hover{color:var(--color-primary);text-decoration:underline;}
+form{display:grid;gap:1rem;}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;}
+label{display:grid;gap:.45rem;font-size:var(--text-sm);font-weight:700;}
+input,textarea,select{width:100%;background:var(--color-surface-2);border:1.5px solid var(--color-border);color:var(--color-text);padding:.85rem 1rem;border-radius:1rem;min-height:50px;transition:border-color .2s,box-shadow .2s;}
+textarea{min-height:155px;resize:vertical;}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--color-primary);box-shadow:0 0 0 4px color-mix(in srgb,var(--color-primary) 18%,transparent);}
+.form-note{color:var(--color-text-faint);font-size:var(--text-xs);padding:.5rem .75rem;background:color-mix(in srgb,var(--color-accent) 12%,transparent);border-radius:.75rem;border-left:3px solid var(--color-accent);margin-bottom:.25rem;}
+.form-submit-row{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;justify-content:flex-end;padding-top:.25rem;}
+footer{padding:3rem 0 2.5rem;border-top:1px solid var(--color-divider);background:color-mix(in srgb,var(--color-surface) 60%,transparent);}
+.footer-inner{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2rem;}
+.footer-brand strong{font-family:var(--font-display);font-size:1.3rem;display:block;margin-bottom:.25rem;}
+.footer-brand p{color:var(--color-text-muted);font-size:var(--text-sm);}
+.footer-links{display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center;}
+.footer-links a{font-size:var(--text-sm);color:var(--color-text-muted);transition:color .2s;padding:.25rem 0;}
+.footer-links a:hover{color:var(--color-primary);}
+.footer-divider{margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--color-divider);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;color:var(--color-text-faint);font-size:var(--text-xs);}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s ease;}
+.reveal.is-visible{opacity:1;transform:translateY(0);}
+@media(max-width:1024px){
+  .hero-grid,.split-grid,.contact-grid{grid-template-columns:1fr;}
+  .products-grid{grid-template-columns:repeat(2,1fr);}
+  .values-grid{grid-template-columns:repeat(2,1fr);}
+  .hero-card{min-height:480px;}
+  .stats{grid-template-columns:repeat(3,1fr);}
+}
+@media(max-width:760px){
+  nav.primary-nav{position:absolute;left:1rem;right:1rem;top:calc(100% + .75rem);display:none;flex-direction:column;align-items:flex-start;padding:1rem;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);z-index:100;}
+  nav.primary-nav.open{display:flex;}
+  .menu-toggle{display:inline-grid;}
+  .nav-actions .btn{display:none;}
+  .form-grid,.footer-inner{grid-template-columns:1fr;}
+  .hero-copy h1{max-width:10ch;}
+  .products-grid,.values-grid{grid-template-columns:1fr;}
+  .stats{grid-template-columns:1fr;}
+}
+@media(prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;}
+  .reveal{opacity:1;transform:none;}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="#top" aria-label="The Student and The Teacher home">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 18V6l4 3 4-5 4 5 4-3v12"/><path d="M8 9v9M12 4v14M16 9v9"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>The Student &amp; The Teacher</strong>
+        <span>A Vision:MB Ecosystem Brand</span>
+      </div>
+    </a>
+    <nav class="primary-nav" id="primaryNav" aria-label="Primary navigation">
+      <a href="#philosophy">Philosophy</a>
+      <a href="#products">Products</a>
+      <a href="#approach">Approach</a>
+      <a href="#testimonials">Voices</a>
+      <a href="#contact">Contact</a>
+      <a href="https://visionmb612.com" target="_blank" rel="noopener noreferrer">Vision:MB ↗</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="primaryNav">☰</button>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">☾</button>
+      <a class="btn btn-primary" href="#contact">Begin Conversation</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero container" id="top">
+  <div class="hero-grid">
+    <div class="hero-copy reveal">
+      <span class="eyebrow">Wisdom. Practice. Becoming.</span>
+      <h1>The meeting place between growth, guidance, and lived experience.</h1>
+      <p>The Student &amp; The Teacher is a high-touch learning and transformation brand within the Vision:MB ecosystem — crafted for reflective thinkers, evolving leaders, and people building a more aligned inner and outer life.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#products">Explore Products</a>
+        <a class="btn btn-secondary" href="#philosophy">Brand Philosophy</a>
+      </div>
+      <div class="hero-meta">
+        <span>Digital products</span><span aria-hidden="true">•</span>
+        <span>Client outreach</span><span aria-hidden="true">•</span>
+        <span>Vision-led growth</span>
+      </div>
+      <div class="stats" role="list">
+        <article class="stat" role="listitem">
+          <strong>7+</strong>
+          <span>Transformation products across identity, boundaries &amp; healing.</span>
+        </article>
+        <article class="stat" role="listitem">
+          <strong>2 Archetypes</strong>
+          <span>The Student &amp; The Teacher — both live within you.</span>
+        </article>
+        <article class="stat" role="listitem">
+          <strong>Vision:MB</strong>
+          <span>Part of a living ecosystem built for sovereign growth.</span>
+        </article>
+      </div>
+    </div>
+    <div class="hero-card reveal">
+      <img src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/3963db62-c85c-4778-9fa0-e920311e021b.png"
+        alt="Two figures — The Student in contemplation and The Teacher standing in calm authority — meeting in a sacred golden-lit study"
+        width="1280" height="720" loading="eager" decoding="async"/>
+      <div class="hero-overlay">
+        <div class="hero-panel">
+          <h2>Vision Makes Believers</h2>
+          <p>Where learning becomes embodiment, reflection becomes wisdom, and intentional action becomes legacy.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="section" id="philosophy">
+  <div class="container split-grid">
+    <figure class="art-card reveal">
+      <img src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/8699790c-40d2-437c-ae5f-39fdbbd1a4d4.png"
+        alt="An ancient leather-bound book radiating golden light upward surrounded by African-inspired geometric border patterns symbolizing the awakening of ancestral wisdom"
+        width="1024" height="1024" loading="lazy" decoding="async"/>
+      <figcaption class="sr-only">Philosophy — the sacred book of wisdom and learning</figcaption>
+    </figure>
+    <div class="panel reveal">
+      <span class="eyebrow">Brand Philosophy</span>
+      <h2>Learning with depth. Teaching with integrity.</h2>
+      <p class="lead">The Student &amp; The Teacher exists for people who know that growth is layered. We honor the humility of learning, the responsibility of sharing, and the discipline of integrating insight into real life.</p>
+      <p style="margin-top:1rem;color:var(--color-text-muted);">This brand is built around thoughtful development: studying patterns, embodying wisdom, and transforming knowledge into lived, usable clarity. Rooted in the African tradition of the griot — the storyteller, historian, and keeper of community memory.</p>
+      <blockquote class="quote-line">"Every season asks us to learn something — and then live it."</blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section" id="products">
+  <div class="container">
+    <span class="eyebrow reveal">Featured Products</span>
+    <h2 class="reveal">Tools for reflection, identity, and applied growth.</h2>
+    <p class="lead reveal">Curated resources designed to help thoughtful people move from insight to implementation — with products that feel polished, practical, and deeply considered.</p>
+    <div class="products-grid">
+
+      <!-- ENFJ Pack -->
+      <article class="product-card reveal">
+        <img src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/2d0ca827-4a60-4d89-9c3e-49440b37fbd3.png"
+          alt="Premium digital workbook displayed on a tablet resting on a walnut desk with warm ambient light representing The ENFJ Pack"
+          width="1152" height="864" loading="lazy" decoding="async"/>
+        <div class="product-content">
+          <span class="product-topline">Featured Listing</span>
+          <h3>The ENFJ Pack</h3>
+          <p>A guided digital companion designed to support clarity, identity work, and aligned action for ENFJ-oriented thinkers, builders, and helpers.</p>
+          <div class="product-footer" style="flex-direction:column;align-items:flex-start;gap:.65rem;">
+            <span class="tag">Personality-centered growth</span>
+            <div style="display:flex;flex-wrap:wrap;gap:.65rem;width:100%;">
+              <a class="btn btn-primary" href="https://visionmb612.com/#the-student-teacher" target="_blank" rel="noopener noreferrer" aria-label="Get the ENFJ Pack on Gumroad">Get on Gumroad →</a>
+              <a class="btn btn-secondary" href="https://visionmb612.com" target="_blank" rel="noopener noreferrer" aria-label="Visit ENFJ Landing Page on Vision:MB">ENFJ Landing Page ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Reflective Learning Guides -->
+      <article class="product-card reveal">
+        <img src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/2f85efa3-6b51-494e-afac-845cd9cfaeb0.png"
+          alt="Three elegantly stacked gold-embossed journals on a walnut surface representing the Reflective Learning Guides"
+          width="1152" height="864" loading="lazy" decoding="async"/>
+        <div class="product-content">
+          <span class="product-topline">Coming Forward</span>
+          <h3>Reflective Learning Guides</h3>
+          <p>Elegant workbooks, prompts, and frameworks designed for people integrating self-development, leadership, creativity, and discipline.</p>
+          <div class="product-footer">
+            <span class="tag">Journal + framework based</span>
+            <a class="btn btn-secondary" href="#contact">Request Updates</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Custom Insight Offerings -->
+      <article class="product-card reveal">
+        <img src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/637d4447-30dc-4197-aff6-729d2ff740e1.png"
+          alt="Leather portfolio with strategy notes brass compass and espresso cup representing Custom Insight Offerings"
+          width="1152" height="864" loading="lazy" decoding="async"/>
+        <div class="product-content">
+          <span class="product-topline">Client-Oriented</span>
+          <h3>Custom Insight Offerings</h3>
+          <p>Private inquiry, collaborative strategy, and curated guidance for individuals or brands seeking thoughtful transformation support.</p>
+          <div class="product-footer">
+            <span class="tag">High-touch collaboration</span>
+            <a class="btn btn-secondary" href="#contact">Start a Conversation</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Boundary Blueprint -->
+      <article class="product-card reveal">
+        <img src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/b2420365-837a-40c6-a292-8aeb6c4769bb.png"
+          alt="Gold foil hardcover workbook beside an architectural blueprint scroll with warm candlelight representing The Boundary Blueprint"
+          width="1152" height="864" loading="lazy" decoding="async"/>
+        <div class="product-content">
+          <span class="product-topline">Available Now</span>
+          <h3>The Boundary Blueprint</h3>
+          <p>Protect Your Peace Without Guilt Suite — practical tools for healthy limits, clearer communication, and calmer decision-making.</p>
+          <div class="product-footer">
+            <span class="tag">Boundaries + peace</span>
+            <a class="btn btn-secondary" href="#contact">Request Link</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Traumatic Intelligence -->
+      <article class="product-card reveal">
+        <img src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/e90e7f08-2e16-437f-b5fa-fbe8e1aedfa3.png"
+          alt="Deep indigo journal with gold cover beside botanical branch and handwritten pages representing Traumatic Intelligence"
+          width="1152" height="864" loading="lazy" decoding="async"/>
+        <div class="product-content">
+          <span class="product-topline">Available Now</span>
+          <h3>Traumatic Intelligence</h3>
+          <p>The Student &amp; The Teacher Series — a reflective, trauma-aware resource for insight, self-understanding, and wiser action.</p>
+          <div class="product-footer">
+            <span class="tag">Trauma-aware learning</span>
+            <a class="btn btn-secondary" href="#contact">Request Link</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Self Compassion Protocol -->
+      <article class="product-card reveal">
+        <img src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/175066c5-6d7c-4f51-b1a7-793a5e9db36e.png"
+          alt="Soft flat lay of spiral workbook affirmation cards white flower and polished stone representing The Self Compassion Protocol Pack"
+          width="1152" height="864" loading="lazy" decoding="async"/>
+        <div class="product-content">
+          <span class="product-topline">Available Now</span>
+          <h3>The Self Compassion Protocol</h3>
+          <p>Structured practices to help you recover from self-criticism, restore balance, and build resilience with kindness at the center.</p>
+          <div class="product-footer">
+            <span class="tag">Self-kindness system</span>
+            <a class="btn btn-secondary" href="#contact">Request Link</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Healing Companion App -->
+      <article class="product-card reveal">
+        <img src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/9ef7fbb9-1ddc-424f-b5c5-801cfe9869ff.png"
+          alt="Smartphone displaying a calm wellness app interface beside a succulent plant and river stone in warm morning light representing The Healing Companion App"
+          width="1152" height="864" loading="lazy" decoding="async"/>
+        <div class="product-content">
+          <span class="product-topline">Available Now</span>
+          <h3>The Healing Companion App</h3>
+          <p>A guided companion experience for mental wellness support, daily grounding, and intentional growth — available wherever you are.</p>
+          <div class="product-footer">
+            <span class="tag">App-based support</span>
+            <a class="btn btn-secondary" href="#contact">Request Updates</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ENFJ Voice System Featured Band -->
+      <div style="grid-column:1/-1;margin-top:1rem;">
+        <div style="background:linear-gradient(135deg,rgba(122,75,31,.12) 0%,rgba(200,161,90,.08) 100%);border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:clamp(1.5rem,4vw,2.5rem);box-shadow:var(--shadow-sm);">
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem;flex-wrap:wrap;">
+            <span class="eyebrow">✦ Featured Collection — Now Live</span>
+          </div>
+          <h3 style="font-family:var(--font-display);font-size:var(--text-xl);margin-bottom:.6rem;">The ENFJ Voice System</h3>
+          <p style="color:var(--color-text-muted);max-width:65ch;margin-bottom:1.75rem;font-size:var(--text-sm);">Three precision-engineered tools built exclusively for the ENFJ communicator — the visionary who leads with empathy, inspires through language, and builds movements with words. Available now as instant digital downloads.</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;">
+            <div style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:1.25rem;display:flex;flex-direction:column;gap:.75rem;">
+              <span style="font-size:var(--text-xs);color:var(--color-text-faint);letter-spacing:.14em;text-transform:uppercase;">01 — Core Library</span>
+              <h4 style="font-size:1.1rem;font-weight:700;line-height:1.25;">ENFJ Prompt Pack</h4>
+              <p style="color:var(--color-text-muted);font-size:var(--text-sm);flex:1;">The core AI prompt library — behavior-informed prompts mapped to ENFJ voice patterns for content, coaching copy, and brand communication. ChatGPT &amp; Claude compatible.</p>
+              <a class="btn btn-primary" href="https://visionmb612.com/#the-student-teacher" target="_blank" rel="noopener noreferrer" aria-label="Get the ENFJ Prompt Pack on Gumroad">Get on Gumroad →</a>
+            </div>
+            <div style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:1.25rem;display:flex;flex-direction:column;gap:.75rem;">
+              <span style="font-size:var(--text-xs);color:var(--color-text-faint);letter-spacing:.14em;text-transform:uppercase;">02 — Strategic Companion</span>
+              <h4 style="font-size:1.1rem;font-weight:700;line-height:1.25;">ENFJ Companion</h4>
+              <p style="color:var(--color-text-muted);font-size:var(--text-sm);flex:1;">Your strategic companion system — frameworks and reference tools designed to deepen and extend ENFJ voice across all platforms, formats, and communication contexts.</p>
+              <a class="btn btn-primary" href="https://visionmb612.com/#the-student-teacher" target="_blank" rel="noopener noreferrer" aria-label="Get the ENFJ Companion on Gumroad">Get on Gumroad →</a>
+            </div>
+            <div style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:1.25rem;display:flex;flex-direction:column;gap:.75rem;">
+              <span style="font-size:var(--text-xs);color:var(--color-text-faint);letter-spacing:.14em;text-transform:uppercase;">03 — Operational Layer</span>
+              <h4 style="font-size:1.1rem;font-weight:700;line-height:1.25;">ENFJ Assistant</h4>
+              <p style="color:var(--color-text-muted);font-size:var(--text-sm);flex:1;">The operational layer — an AI assistant configuration built to think, respond, and create in authentic ENFJ voice with zero re-prompting needed. Install once, deploy everywhere.</p>
+              <a class="btn btn-primary" href="https://visionmb612.com/#the-student-teacher" target="_blank" rel="noopener noreferrer" aria-label="Get the ENFJ Assistant on Gumroad">Get on Gumroad →</a>
+            </div>
+          </div>
+          <div style="margin-top:1.5rem;text-align:center;">
+            <a class="btn btn-secondary" href="https://visionmb612.com/#the-student-teacher" target="_blank" rel="noopener noreferrer">View Full ENFJ Voice System on Vision:MB →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="section" id="approach">
+  <div class="container">
+    <span class="eyebrow reveal">Approach</span>
+    <h2 class="reveal">A premium, inviting framework for becoming.</h2>
+    <p class="lead reveal">The Student &amp; The Teacher bridges contemplation and application. It is not rushed self-help. It is guided refinement for people who value substance, growth, and intentional design.</p>
+    <div class="values-grid">
+      <article class="value-card reveal"><span class="value-icon" aria-hidden="true">🔍</span><h3>Thoughtful Inquiry</h3><p>We begin with honest questions, self-observation, and meaningful reflection rather than surface-level productivity theater.</p></article>
+      <article class="value-card reveal"><span class="value-icon" aria-hidden="true">🌱</span><h3>Embodied Practice</h3><p>Ideas matter most when they shape habits, choices, rhythms, and the way a person actually lives and leads.</p></article>
+      <article class="value-card reveal"><span class="value-icon" aria-hidden="true">✦</span><h3>Elegant Utility</h3><p>Every resource is designed to feel elevated and usable — beautiful enough to invite attention, structured enough to create momentum.</p></article>
+      <article class="value-card reveal"><span class="value-icon" aria-hidden="true">🏛</span><h3>Ancestral Grounding</h3><p>Rooted in the African tradition of the griot — wisdom is not downloaded, it is transmitted, lived, and passed forward.</p></article>
+      <article class="value-card reveal"><span class="value-icon" aria-hidden="true">🔄</span><h3>Perpetual Becoming</h3><p>The Teacher who stops learning becomes rigid. The Student who resists growth stays small. Both archetypes live within you simultaneously.</p></article>
+      <article class="value-card reveal"><span class="value-icon" aria-hidden="true">🧭</span><h3>Vision-Led Action</h3><p>Clarity precedes momentum. Every product and practice in this ecosystem is designed to connect your inner knowing to your outer movement.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="testimonials">
+  <div class="container">
+    <span class="eyebrow reveal">Client Voices</span>
+    <h2 class="reveal">Quiet proof, stated with restraint.</h2>
+    <p class="lead reveal">Words from people who have sat with the work — and let it move them.</p>
+    <div class="values-grid">
+      <article class="value-card testimonial-card reveal">
+        <div class="quote-mark" aria-hidden="true">"</div>
+        <blockquote>The Boundary Blueprint gave me language, composure, and a cleaner way to protect my peace — without guilt or apology.</blockquote>
+        <cite>— D.R., entrepreneur · Boundary Blueprint</cite>
+      </article>
+      <article class="value-card testimonial-card reveal">
+        <div class="quote-mark" aria-hidden="true">"</div>
+        <blockquote>The Traumatic Intelligence series felt careful, intelligent, and emotionally grounded. It met me where I actually was.</blockquote>
+        <cite>— M.T., therapist · Student &amp; Teacher Series</cite>
+      </article>
+      <article class="value-card testimonial-card reveal">
+        <div class="quote-mark" aria-hidden="true">"</div>
+        <blockquote>The Healing Companion felt like thoughtful support, not generic advice. There was presence in every page.</blockquote>
+        <cite>— A.J., coach · Healing Companion App</cite>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-card reveal">
+      <span class="eyebrow">Outreach &amp; Client Information</span>
+      <h3>Connect with The Student &amp; The Teacher</h3>
+      <p style="color:var(--color-text-muted);margin-top:.75rem;">Use the form to share your interest, project goals, or client needs. For direct outreach, email <a href="mailto:thestudent.theteacher@gmail.com" style="color:var(--color-primary);text-decoration:underline;">thestudent.theteacher@gmail.com</a>.</p>
+      <div class="contact-points">
+        <div><strong>Email</strong><span>thestudent.theteacher@gmail.com</span></div>
+        <div><strong>Ecosystem</strong><span>Part of Vision:MB — "Vision Makes Believers."</span></div>
+        <div><strong>Parent Brand</strong><span><a href="https://visionmb612.com" target="_blank" rel="noopener noreferrer">visionmb612.com ↗</a></span></div>
+        <div><strong>Response Time</strong><span>Within 2–3 business days.</span></div>
+      </div>
+    </div>
+    <div class="contact-card reveal">
+      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" id="contactForm" novalidate>
+        <div class="form-note">✦ All fields marked with * are required. We read every message personally.</div>
+        <div class="form-grid">
+          <label for="full-name">Full name *<input type="text" id="full-name" name="full-name" placeholder="Your name" required autocomplete="name"/></label>
+          <label for="email">Email address *<input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email"/></label>
+        </div>
+        <div class="form-grid">
+          <label for="inquiry-type">Inquiry type *
+            <select id="inquiry-type" name="inquiry-type" required>
+              <option value="">Select an option</option>
+              <option value="product-question">Product question</option>
+              <option value="client-collaboration">Client collaboration</option>
+              <option value="speaking-workshop">Speaking / workshop</option>
+              <option value="media-press">Media / press</option>
+              <option value="general-outreach">General outreach</option>
+            </select>
+          </label>
+          <label for="organization">Organization / brand<input type="text" id="organization" name="organization" placeholder="Optional" autocomplete="organization"/></label>
+        </div>
+        <label for="message">What are you reaching out about? *<textarea id="message" name="message" required placeholder="Tell us about your goals, questions, or how you'd like to connect."></textarea></label>
+        <div class="form-submit-row">
+          <button class="btn btn-primary" type="submit">Begin Conversation →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>The Student &amp; The Teacher</strong>
+        <p>A refined learning ecosystem brand under Vision:MB.<br>Know thyself — and in knowing, become whole.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#top">Top</a>
+        <a href="#philosophy">Philosophy</a>
+        <a href="#products">Products</a>
+        <a href="#approach">Approach</a>
+        <a href="#testimonials">Voices</a>
+        <a href="#contact">Contact</a>
+        <a href="https://visionmb612.com" target="_blank" rel="noopener noreferrer">Vision:MB ↗</a>
+      </nav>
+    </div>
+    <div class="footer-divider">
+      <span>© 2026 The Student &amp; The Teacher · Vision:MB Ecosystem. All rights reserved.</span>
+      <span>
+        Minneapolis, MN ·
+        <a href="https://visionmb612.com" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">visionmb612.com</a> ·
+        <a href="https://visionmb612.com/#the-student-teacher" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">Gumroad Shop ↗</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  const root=document.documentElement;
+  const saved=localStorage.getItem('vmb-theme');
+  const prefersDark=window.matchMedia('(prefers-color-scheme: dark)').matches;
+  let currentTheme=saved||(prefersDark?'dark':'light');
+  root.setAttribute('data-theme',currentTheme);
+  const toggle=document.querySelector('[data-theme-toggle]');
+  function syncToggle(){
+    if(!toggle)return;
+    toggle.textContent=currentTheme==='dark'?'☀':'☾';
+    toggle.setAttribute('aria-label',currentTheme==='dark'?'Switch to light mode':'Switch to dark mode');
+  }
+  syncToggle();
+  toggle?.addEventListener('click',function(){
+    currentTheme=currentTheme==='dark'?'light':'dark';
+    root.setAttribute('data-theme',currentTheme);
+    localStorage.setItem('vmb-theme',currentTheme);
+    syncToggle();
+  });
+  const menuToggle=document.querySelector('.menu-toggle');
+  const nav=document.getElementById('primaryNav');
+  menuToggle?.addEventListener('click',function(){
+    const open=nav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  nav?.querySelectorAll('a').forEach(link=>{
+    link.addEventListener('click',()=>{
+      nav.classList.remove('open');
+      menuToggle?.setAttribute('aria-expanded','false');
+    });
+  });
+  document.addEventListener('click',function(e){
+    if(!nav.contains(e.target)&&!menuToggle.contains(e.target)){
+      nav.classList.remove('open');
+      menuToggle?.setAttribute('aria-expanded','false');
+    }
+  });
+  const observer=new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}
+    });
+  },{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  const sections=document.querySelectorAll('section[id]');
+  const navLinks=document.querySelectorAll('nav.primary-nav a[href^="#"]');
+  const sectionObserver=new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        navLinks.forEach(link=>{
+          link.removeAttribute('aria-current');
+          if(link.getAttribute('href')==='#'+entry.target.id)link.setAttribute('aria-current','page');
+        });
+      }
+    });
+  },{threshold:0.4});
+  sections.forEach(s=>sectionObserver.observe(s));
+  const form=document.getElementById('contactForm');
+  form?.addEventListener('submit',function(e){
+    const action=form.getAttribute('action');
+    if(action.includes('YOUR_FORM_ID')){
+      e.preventDefault();
+      alert('Action needed: Replace YOUR_FORM_ID in the form action with your Formspree endpoint to activate submissions. Sign up free at formspree.io.');
+    }
+  });
+})();
+</script>
+<style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0;}</style>
+</body>
+</html>
