@@ -1,1226 +1,3382 @@
 <!DOCTYPE html>
-<!-- ==========================================================
-     THE STUDENT & THE TEACHER | VISION:MB ECOSYSTEM
-     Last updated: June 21, 2026
-
-     SETUP CHECKLIST:
-     1. Replace YOUR_FORM_ID in the <form> action with your
-        Formspree endpoint → https://formspree.io (free)
-     2. All product Gumroad links point to visionmb612.com
-        Update individual product URLs when live on Gumroad
-     3. Replace og:url with your actual deployed domain
-     4. Images are hosted on permanent CDN URLs (no action needed)
-=========================================================== -->
-
+<!--
+THESIS: A learning house where student and teacher remain one shared posture.
+OWN-WORLD: Printed editorial rules, book-cloth charcoal, terracotta, ochre, and slate.
+STORY: Meet the practice, explore its resources, then bring a question to the table.
+FIRST VIEWPORT: Brand lockup, shared-learning headline, concise description, and two clear actions.
+FORM: User-supplied editorial landing-page structure and palette; use its staged reading path and daily-practice demonstration.
+-->
 <html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>The Student &amp; The Teacher | Vision:MB Ecosystem</title>
-<meta name="description" content="The Student &amp; The Teacher is a premium learning and transformation brand within the Vision:MB ecosystem, offering thoughtfully crafted digital resources, guided growth tools, and meaningful client connection." />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Student &amp; The Teacher — Vision:MB · The Application</title>
+  <meta name="description" content="Explore The Student &amp; The Teacher: reflective learning resources, guided practice, and shared inquiry within the Vision:MB ecosystem." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://visionmb612.com" />
+  <meta property="og:title" content="The Student &amp; The Teacher | Vision:MB" />
+  <meta property="og:description" content="Reflective learning resources, guided practice, and shared inquiry for people who are both student and teacher." />
+  <meta property="og:image" content="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/3963db62-c85c-4778-9fa0-e920311e021b.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://visionmb612.com" />
+  <link rel="preload" as="image" href="assets/student-teacher-logo.jpg" />
 
-<!-- Open Graph -->
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://visionmb612.com" />
-<meta property="og:title" content="The Student &amp; The Teacher | Vision:MB" />
-<meta property="og:description" content="A premium learning and transformation brand for reflective thinkers, evolving leaders, and people building a more aligned inner and outer life." />
-<meta property="og:image" content="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/3963db62-c85c-4778-9fa0-e920311e021b.png" />
+  <!-- Google Fonts: Cormorant Garamond & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
 
-<!-- Twitter Card -->
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="The Student &amp; The Teacher | Vision:MB" />
-<meta name="twitter:description" content="A premium learning and transformation brand for reflective thinkers and evolving leaders." />
-<meta name="twitter:image" content="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/3963db62-c85c-4778-9fa0-e920311e021b.png" />
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM & TOKENS — TACTILE WARM MINIMALISM
+       Zero #FFFFFF, zero #000000, zero neon, zero heavy shadows
+       ========================================================================== */
+    :root {
+      --warm-white: #F8F6F1;
+      --warm-white-translucent: rgba(248, 246, 241, 0.96);
+      --warm-alabaster: #F0EDE6;
+      --deep-charcoal: #24231F;
+      --muted-stone: #77756F;
+      --hairline: rgba(119, 117, 111, 0.24);
+      --hairline-strong: rgba(119, 117, 111, 0.42);
+      --warm-terracotta: #B86B4B;
+      --deep-sage: #77756F;
+      --muted-ochre: #C49A45;
 
-<!-- Canonical -->
-<link rel="canonical" href="https://visionmb612.com" />
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
-<!-- Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+      --container-max: 1180px;
+      --nav-height: 76px;
+      --transition-calm: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-<!-- Hero image preload -->
-<link rel="preload" as="image" href="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/3963db62-c85c-4778-9fa0-e920311e021b.png" />
+    [data-theme="dark"] {
+      --warm-white: #24231F;
+      --warm-white-translucent: rgba(36, 35, 31, 0.96);
+      --warm-alabaster: #302E29;
+      --deep-charcoal: #F8F6F1;
+      --muted-stone: #C5C0B7;
+      --hairline: rgba(248, 246, 241, 0.18);
+      --hairline-strong: rgba(248, 246, 241, 0.36);
+      --warm-terracotta: #D28A6C;
+      --deep-sage: #B8B4AB;
+      --muted-ochre: #DAB96F;
+    }
 
-<style>
-/* ─── TOKENS ─── */
-:root, [data-theme="light"] {
-  --text-xs:   clamp(0.75rem,  0.7rem  + 0.25vw, 0.875rem);
-  --text-sm:   clamp(0.875rem, 0.8rem  + 0.35vw, 1rem);
-  --text-base: clamp(1rem,     0.95rem + 0.25vw, 1.125rem);
-  --text-lg:   clamp(1.125rem, 1rem    + 0.75vw, 1.5rem);
-  --text-xl:   clamp(1.5rem,   1.2rem  + 1.25vw, 2.25rem);
-  --text-2xl:  clamp(2rem,     1.2rem  + 2.5vw,  3.5rem);
-  --text-3xl:  clamp(2.75rem,  1.4rem  + 4vw,    5.5rem);
+    /* Reset & Base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  --space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;
-  --space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;
-  --space-12:3rem;--space-16:4rem;--space-20:5rem;--space-24:6rem;
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--warm-white);
+      color: var(--deep-charcoal);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
 
-  --color-bg:           #f7f3ed;
-  --color-surface:      #fbf8f3;
-  --color-surface-2:    #f2ece5;
-  --color-border:       rgba(40,37,29,.12);
-  --color-divider:      rgba(40,37,29,.08);
-  --color-text:         #1e1914;
-  --color-text-muted:   #5c5248;
-  --color-text-faint:   #7a7065;
-  --color-primary:      #7a4b1f;
-  --color-primary-hover:#5f3917;
-  --color-accent:       #c8a15a;
-  --color-inverse:      #f7f3ed;
+    body {
+      background-color: var(--warm-white);
+      color: var(--deep-charcoal);
+      overflow-x: hidden;
+      position: relative;
+    }
 
-  --radius-sm:.5rem;--radius-md:.875rem;--radius-lg:1.25rem;
-  --radius-xl:1.75rem;--radius-full:999px;
+    /* Accessible Focus Ring in Warm Terracotta */
+    :focus-visible {
+      outline: 2px solid var(--warm-terracotta);
+      outline-offset: 3px;
+    }
 
-  --shadow-sm: 0 8px 24px rgba(22,17,11,.08);
-  --shadow-md: 0 18px 48px rgba(22,17,11,.12);
+    /* Subtle Unbleached Fine-Paper Grain Overlay */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.025;
+    }
 
-  --font-display:'Cormorant Garamond', Georgia, serif;
-  --font-body:   'Manrope', sans-serif;
-  --content: min(1180px, calc(100% - 2rem));
-}
+    /* Editorial Container with Desktop Margin Registration Hairlines */
+    .editorial-shell {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+    }
 
-/* ─── TRUE DARK MODE ─── */
-[data-theme="dark"] {
-  --color-bg:           #120d07;
-  --color-surface:      #1c1409;
-  --color-surface-2:    #251a0d;
-  --color-border:       rgba(212,176,122,.14);
-  --color-divider:      rgba(212,176,122,.08);
-  --color-text:         #f0e6d3;
-  --color-text-muted:   #c4a882;
-  --color-text-faint:   #9a7d5f;
-  --color-primary:      #d4a96a;
-  --color-primary-hover:#e8c080;
-  --color-accent:       #e8c080;
-  --color-inverse:      #120d07;
-  --shadow-sm: 0 8px 24px rgba(0,0,0,.35);
-  --shadow-md: 0 18px 48px rgba(0,0,0,.50);
-}
+    @media (min-width: 1024px) {
+      .editorial-shell.with-rules {
+        padding: 0 56px;
+        border-left: 1px solid var(--hairline);
+        border-right: 1px solid var(--hairline);
+      }
+    }
 
-/* ─── RESET ─── */
-*{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;}
-body{
-  min-height:100vh;
-  font-family:var(--font-body);
-  font-size:var(--text-base);
-  line-height:1.65;
-  color:var(--color-text);
-  background:
-    radial-gradient(circle at top left, rgba(212,163,90,.18), transparent 28%),
-    radial-gradient(circle at 85% 10%, rgba(156,100,47,.12), transparent 28%),
-    linear-gradient(180deg, #f7ebdb 0%, var(--color-bg) 100%);
-  transition: background .4s ease, color .4s ease;
-}
-[data-theme="dark"] body {
-  background:
-    radial-gradient(circle at top left, rgba(212,163,90,.06), transparent 28%),
-    radial-gradient(circle at 85% 10%, rgba(156,100,47,.05), transparent 28%),
-    linear-gradient(180deg, #1a1006 0%, var(--color-bg) 100%);
-}
-img{display:block;max-width:100%;height:auto;}
-a{color:inherit;text-decoration:none;}
-button,input,textarea,select{font:inherit;color:inherit;}
+    /* Typography Utilities */
+    h1, h2, h3, h4, .font-serif {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      color: var(--deep-charcoal);
+      letter-spacing: -0.01em;
+    }
 
-/* ─── SKIP LINK ─── */
-.skip-link{position:absolute;left:-9999px;top:auto;}
-.skip-link:focus{
-  left:1rem;top:1rem;z-index:999;
-  background:var(--color-primary);color:var(--color-inverse);
-  padding:.75rem 1rem;border-radius:var(--radius-sm);
-}
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      display: inline-block;
+    }
 
-/* ─── LAYOUT ─── */
-.container{width:var(--content);margin:0 auto;}
-.section{padding:clamp(var(--space-12),8vw,var(--space-24)) 0;}
+    .eyebrow-ochre { color: var(--muted-ochre); }
+    .eyebrow-sage { color: var(--deep-sage); }
+    .eyebrow-terracotta { color: var(--warm-terracotta); }
+    .eyebrow-stone { color: var(--muted-stone); }
 
-/* ─── EYEBROW ─── */
-.eyebrow{
-  display:inline-flex;align-items:center;gap:.6rem;
-  padding:.45rem .9rem;border:1px solid var(--color-border);
-  border-radius:var(--radius-full);font-size:var(--text-xs);
-  text-transform:uppercase;letter-spacing:.16em;
-  color:var(--color-text-muted);
-  background:color-mix(in srgb,var(--color-surface) 90%,transparent);
-}
-.eyebrow::before{
-  content:"";width:.45rem;height:.45rem;
-  border-radius:50%;background:var(--color-primary);flex-shrink:0;
-}
+    .section-heading {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.12;
+      margin-top: 0.65rem;
+      margin-bottom: 1.25rem;
+    }
 
-/* ─── HEADER ─── */
-header.site-header{
-  position:sticky;top:0;z-index:50;
-  backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);
-  background:color-mix(in srgb,var(--color-bg) 82%,transparent);
-  border-bottom:1px solid var(--color-divider);
-  will-change:transform;
-  transition:background .4s ease;
-}
-.nav-wrap{
-  min-height:76px;display:flex;align-items:center;
-  justify-content:space-between;gap:1rem;
-}
-.brand{display:flex;align-items:center;gap:.9rem;}
-.brand-mark{
-  width:44px;height:44px;border:1px solid var(--color-border);
-  border-radius:14px;display:grid;place-items:center;
-  background:linear-gradient(135deg,color-mix(in srgb,var(--color-primary) 22%,transparent),transparent 70%);
-}
-.brand svg{width:24px;height:24px;color:var(--color-primary);}
-.brand-text strong{
-  display:block;font-family:var(--font-display);
-  font-size:1.45rem;letter-spacing:.02em;
-}
-.brand-text span{
-  display:block;font-size:var(--text-xs);
-  color:var(--color-text-muted);letter-spacing:.1em;text-transform:uppercase;
-}
-nav.primary-nav{display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap;}
-nav.primary-nav a{
-  font-size:var(--text-sm);color:var(--color-text-muted);
-  padding:.35rem .5rem;border-radius:.5rem;
-  transition:color .2s,background .2s;
-}
-nav.primary-nav a:hover,
-nav.primary-nav a:focus-visible{
-  color:var(--color-text);
-  background:color-mix(in srgb,var(--color-primary) 8%,transparent);
-  outline:none;
-}
-nav.primary-nav a:focus-visible{
-  outline:2px solid var(--color-primary);outline-offset:2px;
-}
-.nav-actions{display:flex;align-items:center;gap:.75rem;}
-.theme-toggle,.menu-toggle{
-  width:44px;height:44px;border-radius:50%;
-  border:1px solid var(--color-border);background:var(--color-surface);
-  display:inline-grid;place-items:center;cursor:pointer;
-  transition:background .2s,border-color .2s;
-  font-size:1.1rem;
-}
-.theme-toggle:hover,.menu-toggle:hover{background:var(--color-surface-2);}
-.menu-toggle{display:none;}
+    .body-muted {
+      color: var(--muted-stone);
+      font-size: 1.02rem;
+      line-height: 1.75;
+    }
 
-/* ─── BUTTONS ─── */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;
-  gap:.65rem;min-height:48px;padding:.9rem 1.4rem;
-  border-radius:var(--radius-full);border:1px solid transparent;
-  font-size:var(--text-sm);font-weight:700;cursor:pointer;
-  transition:transform .2s ease,background .2s ease,
-             border-color .2s ease,color .2s ease,box-shadow .2s ease;
-}
-.btn:hover{transform:translateY(-2px);}
-.btn:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;}
-.btn-primary{
-  background:var(--color-primary);color:#fff9f0;
-  box-shadow:var(--shadow-sm);
-}
-.btn-primary:hover{background:var(--color-primary-hover);box-shadow:var(--shadow-md);}
-.btn-secondary{
-  background:transparent;border-color:var(--color-border);color:var(--color-text);
-}
-.btn-secondary:hover{background:var(--color-surface-2);}
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.85rem 1.65rem;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background-color var(--transition-calm), color var(--transition-calm), border-color var(--transition-calm), opacity var(--transition-calm);
+      border: 1px solid transparent;
+    }
 
-/* ─── HERO ─── */
-.hero{padding:clamp(3rem,6vw,5rem) 0 clamp(4rem,8vw,7rem);}
-.hero-grid{
-  display:grid;grid-template-columns:1.1fr .9fr;
-  align-items:center;gap:clamp(2rem,4vw,4rem);
-}
-.hero-copy h1{
-  font-family:var(--font-display);font-size:var(--text-3xl);
-  line-height:.95;letter-spacing:-.02em;
-  max-width:12ch;margin:1rem 0 1.25rem;
-}
-.hero-copy>p{color:var(--color-text-muted);max-width:60ch;margin-bottom:1.5rem;}
-.hero-actions,.hero-meta{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;}
-.hero-meta{
-  margin-top:1.25rem;color:var(--color-text-faint);
-  font-size:var(--text-sm);
-}
-.hero-card{
-  position:relative;border-radius:28px;overflow:hidden;
-  min-height:560px;border:1px solid var(--color-border);
-  box-shadow:var(--shadow-md);background:var(--color-surface);
-}
-.hero-card img{width:100%;height:100%;object-fit:cover;}
-.hero-overlay{
-  position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(15,12,10,.04) 0%,rgba(15,12,10,.72) 100%);
-  display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem;
-}
-.hero-panel{
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-  background:rgba(255,248,237,.68);
-  border:1px solid rgba(124,89,51,.14);
-  border-radius:22px;padding:1.25rem;
-}
-[data-theme="dark"] .hero-panel{
-  background:rgba(18,13,7,.72);
-  border:1px solid rgba(212,176,122,.2);
-}
-.hero-panel h2{
-  font-family:var(--font-display);font-size:var(--text-xl);margin-bottom:.5rem;
-}
-.hero-panel p{color:rgba(44,32,23,.82);font-size:var(--text-sm);max-width:40ch;}
-[data-theme="dark"] .hero-panel p{color:rgba(240,230,211,.82);}
+    .btn-primary {
+      background-color: var(--deep-charcoal);
+      color: var(--warm-white);
+      border-color: var(--deep-charcoal);
+    }
 
-/* ─── STATS ─── */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem;}
-.stat{
-  background:var(--color-surface);border:1px solid var(--color-border);
-  border-radius:var(--radius-lg);padding:1.1rem 1.25rem;
-  transition:transform .2s,box-shadow .2s;
-}
-.stat:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm);}
-.stat strong{
-  display:block;font-size:1.5rem;font-weight:800;
-  font-family:var(--font-display);color:var(--color-primary);
-}
-.stat span{color:var(--color-text-muted);font-size:var(--text-sm);}
+    .btn-primary:hover {
+      background-color: var(--warm-terracotta);
+      border-color: var(--warm-terracotta);
+      color: var(--warm-white);
+    }
 
-/* ─── SHARED GRID LAYOUTS ─── */
-.split-grid,.products-grid,.values-grid,.contact-grid,.footer-grid{display:grid;gap:1.5rem;}
-.split-grid{grid-template-columns:.95fr 1.05fr;align-items:center;}
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--deep-charcoal);
+      border-color: var(--hairline-strong);
+    }
 
-/* ─── CARDS ─── */
-.art-card,.panel,.product-card,.value-card,.contact-card{
-  background:color-mix(in srgb,var(--color-surface) 96%,transparent);
-  border:1px solid var(--color-border);
-  border-radius:var(--radius-xl);
-  box-shadow:var(--shadow-sm);
-  transition:box-shadow .2s,transform .2s;
-}
-.art-card:hover,.product-card:hover,.value-card:hover{
-  transform:translateY(-3px);box-shadow:var(--shadow-md);
-}
-.art-card{overflow:hidden;}
-.art-card img{width:100%;aspect-ratio:1/1;object-fit:cover;}
-.panel{padding:clamp(1.5rem,3vw,2.25rem);}
+    .btn-secondary:hover {
+      border-color: var(--deep-charcoal);
+      background-color: var(--warm-alabaster);
+    }
 
-/* ─── SECTION TYPOGRAPHY ─── */
-.section h2{
-  font-family:var(--font-display);font-size:var(--text-2xl);
-  line-height:1.05;margin:.85rem 0 1rem;
-}
-.section p.lead{color:var(--color-text-muted);max-width:58ch;}
-.quote-line{
-  margin-top:1.5rem;padding-left:1rem;
-  border-left:3px solid var(--color-primary);
-  color:var(--color-text);font-size:var(--text-lg);
-  font-family:var(--font-display);font-style:italic;
-}
+    .btn-nav-outline {
+      background-color: transparent;
+      color: var(--deep-charcoal);
+      border: 1px solid var(--deep-charcoal);
+      padding: 0.55rem 1.15rem;
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+    }
 
-/* ─── PRODUCTS GRID ─── */
-.products-grid{grid-template-columns:repeat(3,1fr);margin-top:2rem;}
-.product-card{overflow:hidden;display:flex;flex-direction:column;}
-.product-card img{width:100%;aspect-ratio:4/3;object-fit:cover;}
-.product-content{padding:1.35rem;display:flex;flex-direction:column;gap:.8rem;flex:1;}
-.product-topline{
-  font-size:var(--text-xs);color:var(--color-text-faint);
-  letter-spacing:.14em;text-transform:uppercase;
-}
-.product-content h3{font-size:1.18rem;line-height:1.25;font-weight:700;}
-.product-content p{color:var(--color-text-muted);font-size:var(--text-sm);flex:1;}
-.product-footer{
-  margin-top:auto;display:flex;align-items:center;
-  justify-content:space-between;gap:1rem;padding-top:.5rem;
-  border-top:1px solid var(--color-divider);
-}
-.tag{
-  display:inline-flex;align-items:center;gap:.5rem;
-  border-radius:var(--radius-full);padding:.4rem .8rem;
-  background:color-mix(in srgb,var(--color-primary) 12%,transparent);
-  color:var(--color-text);font-size:var(--text-xs);font-weight:600;
-}
+    .btn-nav-outline:hover {
+      background-color: var(--deep-charcoal);
+      color: var(--warm-white);
+    }
 
-/* ─── VALUES GRID ─── */
-.values-grid{grid-template-columns:repeat(3,1fr);margin-top:2rem;}
-.value-card{padding:1.5rem;}
-.value-card .value-icon{
-  font-size:1.75rem;margin-bottom:.75rem;
-  display:block;
-}
-.value-card h3{margin-bottom:.65rem;font-size:1.15rem;font-weight:700;}
-.value-card p{color:var(--color-text-muted);font-size:var(--text-sm);}
+    /* Subtle Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1), transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-/* ─── TESTIMONIALS ─── */
-.testimonial-card{
-  padding:1.75rem;position:relative;overflow:hidden;
-}
-.testimonial-card .quote-mark{
-  font-family:var(--font-display);font-size:4rem;line-height:1;
-  color:var(--color-primary);opacity:.25;
-  position:absolute;top:.6rem;right:1.1rem;
-  pointer-events:none;user-select:none;
-}
-.testimonial-card blockquote{
-  font-size:1.04rem;color:var(--color-text);
-  margin-bottom:.85rem;line-height:1.65;font-style:italic;
-}
-.testimonial-card cite{
-  color:var(--color-text-muted);font-size:var(--text-sm);
-  font-style:normal;font-weight:600;
-}
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-/* ─── CONTACT ─── */
-.contact-grid{grid-template-columns:.85fr 1.15fr;align-items:start;}
-.contact-card{padding:1.75rem;}
-.contact-card h3{
-  font-family:var(--font-display);font-size:var(--text-xl);margin-bottom:.75rem;
-}
-.contact-points{display:grid;gap:.85rem;margin-top:1.25rem;}
-.contact-points div{
-  padding-bottom:.85rem;border-bottom:1px solid var(--color-divider);
-}
-.contact-points div:last-child{border-bottom:none;padding-bottom:0;}
-.contact-points strong{display:block;margin-bottom:.2rem;font-weight:700;}
-.contact-points a:hover{color:var(--color-primary);text-decoration:underline;}
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      html { scroll-behavior: auto; }
+    }
 
-/* ─── FORM ─── */
-form{display:grid;gap:1rem;}
-.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;}
-label{display:grid;gap:.45rem;font-size:var(--text-sm);font-weight:700;}
-input,textarea,select{
-  width:100%;background:var(--color-surface-2);
-  border:1.5px solid var(--color-border);color:var(--color-text);
-  padding:.85rem 1rem;border-radius:1rem;min-height:50px;
-  transition:border-color .2s,box-shadow .2s;
-}
-textarea{min-height:155px;resize:vertical;}
-input:focus,textarea:focus,select:focus{
-  outline:none;border-color:var(--color-primary);
-  box-shadow:0 0 0 4px color-mix(in srgb,var(--color-primary) 18%,transparent);
-}
-.form-note{
-  color:var(--color-text-faint);font-size:var(--text-xs);
-  padding:.5rem .75rem;background:color-mix(in srgb,var(--color-accent) 12%,transparent);
-  border-radius:.75rem;border-left:3px solid var(--color-accent);
-  margin-bottom:.25rem;
-}
-.form-submit-row{
-  display:flex;flex-wrap:wrap;gap:.9rem;
-  align-items:center;justify-content:flex-end;padding-top:.25rem;
-}
+    /* ==========================================================================
+       1. STICKY EDITORIAL NAVIGATION BAR
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--warm-white-translucent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--hairline);
+    }
 
-/* ─── FOOTER ─── */
-footer{
-  padding:3rem 0 2.5rem;
-  border-top:1px solid var(--color-divider);
-  background:color-mix(in srgb,var(--color-surface) 60%,transparent);
-}
-.footer-inner{
-  display:grid;grid-template-columns:1fr auto;
-  align-items:center;gap:2rem;
-}
-.footer-brand strong{
-  font-family:var(--font-display);font-size:1.3rem;display:block;margin-bottom:.25rem;
-}
-.footer-brand p{color:var(--color-text-muted);font-size:var(--text-sm);}
-.footer-links{display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center;}
-.footer-links a{
-  font-size:var(--text-sm);color:var(--color-text-muted);
-  transition:color .2s;padding:.25rem 0;
-}
-.footer-links a:hover{color:var(--color-primary);}
-.footer-divider{
-  margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--color-divider);
-  display:flex;flex-wrap:wrap;justify-content:space-between;
-  gap:.75rem;color:var(--color-text-faint);font-size:var(--text-xs);
-}
+    .nav-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
 
-/* ─── REVEAL ANIMATION ─── */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s ease;}
-.reveal.is-visible{opacity:1;transform:translateY(0);}
+    @media (min-width: 1024px) {
+      .nav-inner {
+        padding: 0 32px;
+      }
+    }
 
-/* ─── RESPONSIVE 1024px ─── */
-@media(max-width:1024px){
-  .hero-grid,.split-grid,.contact-grid{grid-template-columns:1fr;}
-  .products-grid{grid-template-columns:repeat(2,1fr);}
-  .values-grid{grid-template-columns:repeat(2,1fr);}
-  .hero-card{min-height:480px;}
-  .stats{grid-template-columns:repeat(3,1fr);}
-}
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      text-decoration: none;
+      color: var(--deep-charcoal);
+      flex-shrink: 0;
+    }
 
-/* ─── RESPONSIVE 760px ─── */
-@media(max-width:760px){
-  nav.primary-nav{
-    position:absolute;left:1rem;right:1rem;top:calc(100% + .75rem);
-    display:none;flex-direction:column;align-items:flex-start;
-    padding:1rem;background:var(--color-surface);
-    border:1px solid var(--color-border);
-    border-radius:var(--radius-lg);box-shadow:var(--shadow-md);
-    z-index:100;
-  }
-  nav.primary-nav.open{display:flex;}
-  .menu-toggle{display:inline-grid;}
-  .nav-actions .btn{display:none;}
-  .form-grid,.footer-inner{grid-template-columns:1fr;}
-  .hero-copy h1{max-width:10ch;}
-  .products-grid,.values-grid{grid-template-columns:1fr;}
-  .stats{grid-template-columns:1fr;}
-  .footer-inner{grid-template-columns:1fr;}
-}
+    .brand-logo {
+      width: 42px;
+      height: 44px;
+      object-fit: cover;
+      object-position: center 18%;
+      border: 1px solid var(--hairline);
+    }
 
-/* ─── REDUCED MOTION ─── */
-@media(prefers-reduced-motion:reduce){
-  *{scroll-behavior:auto !important;
-    transition-duration:.01ms !important;
-    animation-duration:.01ms !important;}
-  .reveal{opacity:1;transform:none;}
-}
-</style>
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--deep-charcoal);
+    }
+
+    .brand-micro {
+      font-family: var(--font-sans);
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted-stone);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 1rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted-stone);
+      transition: color var(--transition-calm);
+      padding: 0.25rem 0;
+    }
+
+    .nav-links a:hover {
+      color: var(--deep-charcoal);
+    }
+
+    .nav-actions {
+      display: none;
+      align-items: center;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      margin-left: auto;
+      background: transparent;
+      border: 1px solid var(--hairline);
+      border-radius: 2px;
+      color: var(--deep-charcoal);
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .theme-toggle:hover {
+      background: var(--warm-alabaster);
+    }
+
+    @media (min-width: 1200px) {
+      .nav-links, .nav-actions {
+        display: flex;
+      }
+    }
+
+    /* Mobile Menu Button */
+    .mobile-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      background: transparent;
+      border: 1px solid var(--hairline);
+      border-radius: 2px;
+      color: var(--deep-charcoal);
+      cursor: pointer;
+    }
+
+    @media (min-width: 1200px) {
+      .mobile-toggle { display: none; }
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      background-color: var(--warm-white);
+      border-bottom: 1px solid var(--hairline);
+      padding: 1.5rem 24px 2rem;
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-drawer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .mobile-drawer a {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--deep-charcoal);
+      display: block;
+      padding: 0.35rem 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    /* ==========================================================================
+       2. HERO SECTION
+       ========================================================================== */
+    .hero-section {
+      padding-top: clamp(3.5rem, 7vw, 6.5rem);
+      text-align: center;
+    }
+
+    .hero-lockup {
+      max-width: 820px;
+      margin: 0 auto;
+      padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
+    }
+
+    .hero-monogram {
+      margin: 1.75rem auto 1.5rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-logo {
+      display: block;
+      width: clamp(145px, 22vw, 190px);
+      height: auto;
+    }
+
+    .hero-h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.65rem, 6vw, 4.75rem);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+      color: var(--deep-charcoal);
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-h1 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--warm-terracotta);
+    }
+
+    @media (max-width: 600px) {
+      .hero-lockup .eyebrow {
+        max-width: 100%;
+        white-space: normal;
+        text-align: center;
+        font-size: 0.62rem;
+        letter-spacing: 0.12em;
+        line-height: 1.5;
+      }
+
+      .hero-h1 {
+        font-size: clamp(2rem, 8vw, 2.4rem);
+        line-height: 1.08;
+      }
+    }
+
+    .hero-sub {
+      max-width: 640px;
+      margin: 0 auto 2.35rem;
+      color: var(--muted-stone);
+      font-size: clamp(1rem, 1.4vw, 1.08rem);
+      line-height: 1.75;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.9rem;
+    }
+
+    /* Stepped Architectural Divider Band */
+    .stepped-divider-wrap {
+      width: 100%;
+      line-height: 0;
+      background-color: var(--warm-white);
+    }
+
+    .stepped-divider-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Manifesto Ribbon */
+    .manifesto-ribbon {
+      background-color: var(--warm-alabaster);
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      padding: 1.45rem 24px;
+      text-align: center;
+    }
+
+    .manifesto-text {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.05rem, 1.8vw, 1.28rem);
+      color: var(--deep-charcoal);
+      letter-spacing: 0.01em;
+    }
+
+    .manifesto-dot {
+      color: var(--muted-ochre);
+      font-style: normal;
+      margin: 0 0.75rem;
+    }
+
+    /* ==========================================================================
+       3. CORE PHILOSOPHY (#philosophy)
+       ========================================================================== */
+    .section-pad {
+      padding: clamp(4rem, 7vw, 6.5rem) 0;
+    }
+
+    .section-header-narrow {
+      max-width: 720px;
+      margin-bottom: 3.25rem;
+    }
+
+    .philosophy-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    @media (min-width: 768px) {
+      .philosophy-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .philosophy-cell {
+      padding: 2.25rem 1.5rem;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .philosophy-cell:last-child {
+      border-bottom: none;
+    }
+
+    @media (min-width: 768px) {
+      .philosophy-cell {
+        padding: 2.75rem 2.5rem;
+      }
+      .philosophy-cell:nth-child(odd) {
+        border-right: 1px solid var(--hairline);
+        padding-left: 0;
+      }
+      .philosophy-cell:nth-child(even) {
+        padding-right: 0;
+      }
+      .philosophy-cell:nth-child(3),
+      .philosophy-cell:nth-child(4) {
+        border-bottom: none;
+      }
+    }
+
+    .cell-index {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 500;
+      margin-bottom: 0.65rem;
+      display: block;
+    }
+
+    .idx-ochre { color: var(--muted-ochre); }
+    .idx-terracotta { color: var(--warm-terracotta); }
+    .idx-sage { color: var(--deep-sage); }
+
+    .philosophy-cell h3 {
+      font-size: 1.6rem;
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+
+    .philosophy-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.12rem;
+      color: var(--deep-charcoal);
+      margin-bottom: 0.65rem;
+    }
+
+    /* ==========================================================================
+       4. INTERACTIVE 7-STAGE LEARNING ARC (#arc)
+       ========================================================================== */
+    .band-alabaster {
+      background-color: var(--warm-alabaster);
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .arc-tabs {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.75rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--hairline);
+      scrollbar-width: thin;
+      scrollbar-color: var(--hairline-strong) transparent;
+    }
+
+    .arc-tab {
+      flex: 0 0 auto;
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom: 2px solid transparent;
+      padding: 0.7rem 1.05rem;
+      cursor: pointer;
+      display: flex;
+      align-items: baseline;
+      gap: 0.45rem;
+      color: var(--muted-stone);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color var(--transition-calm), border-color var(--transition-calm), background-color var(--transition-calm);
+    }
+
+    .arc-tab-num {
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      color: var(--muted-ochre);
+    }
+
+    .arc-tab:hover {
+      color: var(--deep-charcoal);
+    }
+
+    .arc-tab[aria-selected="true"] {
+      color: var(--deep-charcoal);
+      border-bottom-color: var(--warm-terracotta);
+      background-color: var(--warm-white);
+      border-top-color: var(--hairline);
+      border-left-color: var(--hairline);
+      border-right-color: var(--hairline);
+    }
+
+    .arc-sheet {
+      background-color: var(--warm-white);
+      border: 1px solid var(--hairline);
+      padding: clamp(1.75rem, 4vw, 3.25rem);
+      transition: opacity 240ms ease;
+    }
+
+    .arc-sheet.is-fading {
+      opacity: 0.35;
+    }
+
+    .arc-sheet-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 1.75rem;
+    }
+
+    .arc-stage-title {
+      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+      line-height: 1.1;
+    }
+
+    .arc-posture-tag {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--deep-sage);
+      border: 1px solid rgba(94, 111, 98, 0.35);
+      padding: 0.35rem 0.75rem;
+    }
+
+    .arc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 820px) {
+      .arc-grid {
+        grid-template-columns: 1.25fr 1fr;
+        gap: 3rem;
+      }
+    }
+
+    .arc-question {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+      line-height: 1.35;
+      color: var(--deep-charcoal);
+      margin-bottom: 1.15rem;
+      padding-left: 1.15rem;
+      border-left: 2px solid var(--warm-terracotta);
+    }
+
+    .arc-meta-box {
+      border-top: 1px solid var(--hairline);
+      padding-top: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 820px) {
+      .arc-meta-box {
+        border-top: none;
+        border-left: 1px solid var(--hairline);
+        padding-top: 0;
+        padding-left: 2rem;
+      }
+    }
+
+    .arc-meta-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted-ochre);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .arc-offering-link {
+      color: var(--deep-charcoal);
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      text-decoration: none;
+      border-bottom: 1px solid var(--warm-terracotta);
+      padding-bottom: 2px;
+      display: inline-block;
+      transition: color var(--transition-calm);
+    }
+
+    .arc-offering-link:hover {
+      color: var(--warm-terracotta);
+    }
+
+    /* ==========================================================================
+       5. CURRICULUM HOUSE & PUBLICATION LIBRARY (#library)
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 0.75rem;
+    }
+
+    .filter-btn {
+      background: none;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted-stone);
+      cursor: pointer;
+      padding: 0.4rem 0;
+      position: relative;
+      transition: color var(--transition-calm);
+    }
+
+    .filter-btn:hover {
+      color: var(--deep-charcoal);
+    }
+
+    .filter-btn.is-active {
+      color: var(--deep-charcoal);
+    }
+
+    .filter-btn.is-active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -0.78rem;
+      height: 2px;
+      background-color: var(--warm-terracotta);
+    }
+
+    .library-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+    }
+
+    @media (min-width: 680px) {
+      .library-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .library-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .work-card {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--hairline);
+      background-color: var(--warm-white);
+      transition: border-color var(--transition-calm);
+    }
+
+    .work-card:hover {
+      border-color: var(--hairline-strong);
+    }
+
+    .work-card.is-hidden {
+      display: none;
+    }
+
+    .work-cover {
+      aspect-ratio: 4 / 3;
+      background-color: var(--warm-alabaster);
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      overflow: hidden;
+    }
+
+    .work-cover svg {
+      width: 100%;
+      height: 100%;
+      max-height: 210px;
+      display: block;
+    }
+
+    .work-cover-image-wrap {
+      padding: 0.75rem;
+    }
+
+    .work-cover-image {
+      display: block;
+      width: auto;
+      height: 100%;
+      max-width: 100%;
+      max-height: 210px;
+      border: 1px solid var(--hairline);
+      object-fit: contain;
+    }
+
+    .ecosystem-gathering {
+      margin: clamp(2rem, 4vw, 3.5rem) 0 0;
+      border: 1px solid var(--hairline);
+      background: var(--warm-alabaster);
+      overflow: hidden;
+    }
+
+    .ecosystem-gathering img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .work-body {
+      padding: 1.6rem 1.5rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .work-format {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--deep-sage);
+      margin-bottom: 0.5rem;
+    }
+
+    .work-title {
+      font-size: 1.45rem;
+      line-height: 1.2;
+      margin-bottom: 0.65rem;
+    }
+
+    .work-summary {
+      font-size: 0.94rem;
+      color: var(--muted-stone);
+      line-height: 1.65;
+      margin-bottom: 1.35rem;
+      flex: 1;
+    }
+
+    .work-trigger {
+      align-self: flex-start;
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--deep-charcoal);
+      cursor: pointer;
+      border-bottom: 1px solid var(--warm-terracotta);
+      padding-bottom: 3px;
+      transition: color var(--transition-calm);
+    }
+
+    .work-trigger:hover {
+      color: var(--warm-terracotta);
+    }
+
+    /* Editorial Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(35, 33, 30, 0.52);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 260ms ease;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-panel {
+      background-color: var(--warm-white);
+      border: 1px solid var(--hairline-strong);
+      max-width: 620px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: clamp(1.75rem, 4vw, 2.75rem);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: none;
+      border: 1px solid var(--hairline);
+      width: 36px;
+      height: 36px;
+      font-size: 1.2rem;
+      line-height: 1;
+      color: var(--deep-charcoal);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background-color: var(--warm-alabaster);
+    }
+
+    .modal-question {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.35rem;
+      line-height: 1.35;
+      color: var(--deep-charcoal);
+      margin: 1.25rem 0;
+      padding-left: 1rem;
+      border-left: 2px solid var(--muted-ochre);
+    }
+
+    .modal-detail-block {
+      margin-top: 1.25rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--hairline);
+    }
+
+    /* ==========================================================================
+       6. INTERACTIVE DAILY PRACTICE STUDIO (#practice)
+       ========================================================================== */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.75rem;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .studio-grid {
+        grid-template-columns: 400px 1fr;
+        gap: 3.5rem;
+      }
+    }
+
+    /* 2:3 Knowledge & Wisdom Card */
+    .wisdom-card-stage {
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .wisdom-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      background-color: var(--warm-white);
+      border: 1px solid var(--hairline-strong);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: opacity 220ms ease;
+    }
+
+    .wisdom-card.is-switching {
+      opacity: 0.35;
+    }
+
+    .card-face-front,
+    .card-face-back {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-front-artwork {
+      display: none;
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      object-fit: cover;
+    }
+
+    .wisdom-card.has-front-artwork .card-front-artwork {
+      display: block;
+    }
+
+    .wisdom-card.has-front-artwork .card-top-bar,
+    .wisdom-card.has-front-artwork .card-front-inner {
+      display: none;
+    }
+
+    .wisdom-card[data-side="front"] .card-face-back {
+      display: none;
+    }
+
+    .wisdom-card[data-side="back"] .card-face-front {
+      display: none;
+    }
+
+    .card-top-bar {
+      height: 14px;
+      background-color: var(--warm-terracotta);
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .card-front-inner {
+      flex: 1;
+      padding: 1.35rem 1.45rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    /* Fine registration inner frame */
+    .card-front-inner::before {
+      content: '';
+      position: absolute;
+      inset: 10px;
+      border: 1px solid var(--hairline);
+      pointer-events: none;
+    }
+
+    .card-header-meta {
+      text-align: center;
+      padding-top: 0.25rem;
+    }
+
+    .card-stage-eyebrow {
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--deep-sage);
+      display: block;
+      margin-bottom: 0.55rem;
+    }
+
+    .card-principle-label {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted-ochre);
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 1.72rem;
+      line-height: 1.15;
+      color: var(--deep-charcoal);
+      margin-bottom: 0.7rem;
+    }
+
+    .card-copy {
+      font-size: 0.88rem;
+      line-height: 1.62;
+      color: var(--deep-charcoal);
+      text-align: center;
+      padding: 0 0.35rem;
+    }
+
+    .card-practice-box {
+      background-color: var(--warm-alabaster);
+      border: 1px solid var(--hairline);
+      padding: 0.9rem 1rem;
+      margin: 0.85rem 0.25rem 0.5rem;
+      text-align: left;
+    }
+
+    .card-practice-heading {
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--warm-terracotta);
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    .card-practice-text {
+      font-size: 0.83rem;
+      line-height: 1.55;
+      color: var(--deep-charcoal);
+    }
+
+    .card-seal-footer {
+      display: flex;
+      justify-content: center;
+      padding-top: 0.25rem;
+    }
+
+    /* Card Back Design */
+    .card-face-back {
+      background-color: var(--warm-alabaster);
+      padding: 18px;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .card-back-frame-outer {
+      width: 100%;
+      height: 100%;
+      border: 1px solid var(--hairline-strong);
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .card-back-frame-inner {
+      width: 100%;
+      height: 100%;
+      border: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      position: relative;
+    }
+
+    .card-controls {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      justify-content: center;
+    }
+
+    .card-controls .btn {
+      flex: 1;
+      padding: 0.7rem 0.9rem;
+      font-size: 0.75rem;
+    }
+
+    /* Right Column: Grounding + Reflection Pad */
+    .studio-panel {
+      background-color: var(--warm-white);
+      border: 1px solid var(--hairline);
+      padding: clamp(1.5rem, 3vw, 2.25rem);
+      margin-bottom: 1.5rem;
+    }
+
+    .studio-panel:last-child {
+      margin-bottom: 0;
+    }
+
+    .grounding-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      margin: 1.15rem 0 1.25rem;
+    }
+
+    .grounding-btn {
+      background-color: var(--warm-alabaster);
+      border: 1px solid var(--hairline);
+      padding: 0.75rem 0.5rem;
+      cursor: pointer;
+      text-align: center;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted-stone);
+      transition: all var(--transition-calm);
+    }
+
+    .grounding-btn[aria-pressed="true"] {
+      background-color: var(--deep-charcoal);
+      border-color: var(--deep-charcoal);
+      color: var(--warm-white);
+    }
+
+    .grounding-readout {
+      padding: 1rem 1.15rem;
+      background-color: var(--warm-alabaster);
+      border-left: 2px solid var(--deep-sage);
+      font-size: 0.94rem;
+      color: var(--deep-charcoal);
+      line-height: 1.65;
+    }
+
+    .grounding-image {
+      margin: 1rem 0 0;
+      border: 1px solid var(--hairline);
+      background: var(--warm-alabaster);
+      overflow: hidden;
+    }
+
+    .grounding-image img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .reflection-textarea {
+      width: 100%;
+      min-height: 150px;
+      background-color: var(--warm-white);
+      border: 1px solid var(--hairline-strong);
+      padding: 1rem;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--deep-charcoal);
+      resize: vertical;
+      margin: 0.9rem 0 1rem;
+    }
+
+    .reflection-textarea::placeholder {
+      color: var(--muted-stone);
+      opacity: 0.8;
+    }
+
+    .reflection-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .reflection-tool-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .reflection-tool-buttons .btn {
+      padding: 0.6rem 0.85rem;
+      font-size: 0.73rem;
+    }
+
+    .reflection-guidance {
+      max-width: 64ch;
+      margin: 0;
+      color: var(--muted-stone);
+      font-size: 0.78rem;
+      line-height: 1.55;
+    }
+
+    .reflection-handoff {
+      color: var(--deep-charcoal);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--warm-terracotta);
+      padding-bottom: 3px;
+    }
+
+    .reflection-handoff:hover {
+      color: var(--warm-terracotta);
+    }
+
+    .reflection-status {
+      font-size: 0.8rem;
+      color: var(--deep-sage);
+      font-style: italic;
+    }
+
+    /* ==========================================================================
+       7. THE COLLECTIVE TABLE — VISION:MB ECOSYSTEM (#ecosystem)
+       ========================================================================== */
+    .ecosystem-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    @media (min-width: 680px) {
+      .ecosystem-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .ecosystem-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .eco-col {
+      padding: 2rem 1.5rem;
+      border-bottom: 1px solid var(--hairline);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .eco-col:last-child {
+      border-bottom: none;
+    }
+
+    @media (min-width: 680px) {
+      .eco-col {
+        border-right: 1px solid var(--hairline);
+      }
+      .eco-col:nth-child(2n) {
+        border-right: none;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .eco-col {
+        border-bottom: none;
+        border-right: 1px solid var(--hairline);
+      }
+      .eco-col:nth-child(2n) {
+        border-right: 1px solid var(--hairline);
+      }
+      .eco-col:last-child {
+        border-right: none;
+      }
+    }
+
+    .eco-col.is-current {
+      background-color: var(--warm-alabaster);
+    }
+
+    .eco-top-rule {
+      height: 3px;
+      width: 48px;
+      margin-bottom: 1.25rem;
+    }
+
+    .rule-ochre { background-color: var(--muted-ochre); }
+    .rule-terracotta { background-color: var(--warm-terracotta); }
+    .rule-sage { background-color: var(--deep-sage); }
+    .rule-blend { background: linear-gradient(90deg, var(--muted-ochre) 0%, var(--warm-terracotta) 100%); }
+
+    .eco-role {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--muted-stone);
+      margin-bottom: 0.35rem;
+    }
+
+    .eco-name {
+      font-size: 1.4rem;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .eco-badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--warm-terracotta);
+      margin-bottom: 0.75rem;
+    }
+
+    /* ==========================================================================
+       8. FOUNDER'S LETTER (#founder)
+       ========================================================================== */
+    .founder-spread {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      padding: clamp(2.5rem, 5vw, 4rem) 0;
+    }
+
+    @media (min-width: 900px) {
+      .founder-spread {
+        grid-template-columns: 340px 1fr;
+        gap: 4rem;
+        align-items: start;
+      }
+    }
+
+    .founder-colophon-card {
+      background-color: var(--warm-alabaster);
+      border: 1px solid var(--hairline);
+      padding: 2rem 1.75rem;
+      text-align: center;
+    }
+
+    .founder-portrait {
+      display: block;
+      width: 100%;
+      max-width: 250px;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border: 1px solid var(--hairline);
+      margin: 0 auto 1.5rem;
+    }
+
+    .founder-name {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      color: var(--deep-charcoal);
+      margin-bottom: 0.25rem;
+    }
+
+    .founder-meta {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted-stone);
+    }
+
+    .founder-letter p {
+      color: var(--deep-charcoal);
+      font-size: 1.02rem;
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+    }
+
+    .founder-signature {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.65rem;
+      color: var(--deep-charcoal);
+      margin-top: 1.75rem;
+    }
+
+    /* ==========================================================================
+       9. JOIN THE CONVERSATION — THE LEARNING TABLE (#table)
+       ========================================================================== */
+    .invitation-band {
+      background-color: var(--warm-alabaster);
+    }
+
+    .double-rule-top {
+      border-top: 1px solid var(--muted-ochre);
+      padding-top: 4px;
+      border-bottom: 1px solid var(--warm-terracotta);
+      height: 6px;
+    }
+
+    .double-rule-bottom {
+      border-top: 1px solid var(--warm-terracotta);
+      padding-top: 4px;
+      border-bottom: 1px solid var(--muted-ochre);
+      height: 6px;
+    }
+
+    .invitation-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+      padding: clamp(3.5rem, 6vw, 5rem) 0;
+    }
+
+    .table-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 2rem;
+      text-align: left;
+    }
+
+    @media (min-width: 680px) {
+      .table-form {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .table-form label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      color: var(--muted-stone);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-align: left;
+      text-transform: uppercase;
+    }
+
+    .table-form label:last-of-type {
+      grid-column: 1 / -1;
+    }
+
+    .table-input {
+      width: 100%;
+      background-color: var(--warm-white);
+      border: 1px solid var(--hairline-strong);
+      padding: 0.85rem 1rem;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      color: var(--deep-charcoal);
+    }
+
+    .table-form textarea.table-input {
+      min-height: 132px;
+      resize: vertical;
+    }
+
+    .table-input::placeholder {
+      color: var(--muted-stone);
+    }
+
+    .form-confirmation {
+      margin-top: 1.25rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--deep-sage);
+      min-height: 1.6rem;
+    }
+
+    .table-form .btn {
+      justify-self: start;
+    }
+
+    .footer-logo {
+      display: block;
+      width: 106px;
+      height: auto;
+    }
+
+    .enfj-collection {
+      margin-top: 3rem;
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      border: 1px solid var(--hairline);
+      background: var(--warm-alabaster);
+    }
+
+    .enfj-collection-heading {
+      max-width: 720px;
+      margin-bottom: 1.75rem;
+    }
+
+    .enfj-collection-heading .section-heading {
+      margin-bottom: 0.6rem;
+    }
+
+    .enfj-collection-banner-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      margin: 0 0 1.75rem;
+      overflow: hidden;
+      background: #071321;
+    }
+
+    .enfj-collection-banner {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .enfj-tools {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1px;
+      margin-bottom: 1.5rem;
+      background: var(--hairline);
+      border: 1px solid var(--hairline);
+    }
+
+    .enfj-tools article {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      padding: 1.4rem;
+      background: var(--warm-white);
+    }
+
+    .enfj-tools h4 {
+      font-size: 1.35rem;
+    }
+
+    .enfj-tools p {
+      color: var(--muted-stone);
+      font-size: 0.92rem;
+    }
+
+    .enfj-collection > .btn {
+      margin-top: 0.25rem;
+    }
+
+    .work-link {
+      align-self: flex-start;
+      text-align: left;
+      text-decoration: none;
+    }
+
+    .work-resource-links,
+    .eco-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .work-resource-links {
+      margin-top: 0.9rem;
+    }
+
+    .eco-links-row {
+      margin-top: auto;
+      padding-top: 1.25rem;
+    }
+
+    .work-resource-links a,
+    .eco-links-row a {
+      color: var(--deep-charcoal);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--warm-terracotta);
+      padding-bottom: 3px;
+      transition: color var(--transition-calm);
+    }
+
+    .work-resource-links a:hover,
+    .eco-links-row a:hover {
+      color: var(--warm-terracotta);
+    }
+
+    .table-form input:focus-visible,
+    .table-form select:focus-visible,
+    .table-form textarea:focus-visible {
+      outline: 2px solid var(--warm-terracotta);
+      outline-offset: 2px;
+    }
+
+    @media (min-width: 720px) {
+      .enfj-tools {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .nav-inner {
+        position: relative;
+        justify-content: flex-start;
+        gap: 0.55rem;
+        padding: 0 12px;
+      }
+
+      .brand-lockup {
+        min-width: 0;
+        max-width: calc(100% - 88px);
+        gap: 0.45rem;
+      }
+
+      .brand-text {
+        min-width: 0;
+        overflow: hidden;
+      }
+
+      .brand-logo {
+        width: 34px;
+        height: 36px;
+        flex: 0 0 34px;
+      }
+
+      .brand-title {
+        font-size: 0.82rem;
+        letter-spacing: 0.03em;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .brand-micro {
+        font-size: 0.54rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .theme-toggle,
+      .mobile-toggle {
+        position: absolute;
+        top: 20px;
+        width: 36px;
+        height: 36px;
+        flex: 0 0 36px;
+      }
+
+      .theme-toggle {
+        right: 56px;
+      }
+
+      .mobile-toggle {
+        right: 12px;
+      }
+    }
+    /* ==========================================================================
+       10. FOOTER COLOPHON (Strictly Using Circular Seal Emblem)
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--warm-white);
+      border-top: 1px solid var(--hairline);
+      padding: 4rem 0 2.75rem;
+      text-align: center;
+    }
+
+    .footer-seal {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.35rem;
+    }
+
+    .footer-motto {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--deep-charcoal);
+      margin-bottom: 2.75rem;
+    }
+
+    .colophon-bar {
+      border-top: 1px solid var(--hairline);
+      padding-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted-stone);
+      letter-spacing: 0.06em;
+    }
+
+    @media (min-width: 820px) {
+      .colophon-bar {
+        flex-direction: row;
+      }
+    }
+
+    .colophon-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.15rem;
+    }
+
+    .colophon-links a {
+      color: var(--muted-stone);
+      text-decoration: none;
+      transition: color var(--transition-calm);
+    }
+
+    .colophon-links a:hover {
+      color: var(--deep-charcoal);
+    }
+  </style>
 </head>
 <body>
 
-<a class="skip-link" href="#main">Skip to content</a>
+  <!-- Subtle Unbleached Paper Grain Overlay (opacity 0.025, pointer-events: none) -->
+  <svg class="paper-grain" aria-hidden="true">
+    <filter id="fine-paper-noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#fine-paper-noise)" />
+  </svg>
 
-<!-- ══════════════════════════════
-     HEADER / NAV
-══════════════════════════════ -->
-<header class="site-header">
-  <div class="container nav-wrap">
+  <!-- Reusable Hidden SVG Definitions (Strict Logo Separation Enforced in Markup) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- PRIMARY LOGO: Torch & S Monogram (USED ONLY IN HEADER & HERO) -->
+      <g id="logo-torch-s">
+        <!-- Thin broken compass ring -->
+        <path d="M 50 7 A 43 43 0 0 1 93 50" fill="none" stroke="#C49A45" stroke-width="1.25" stroke-dasharray="56 12" />
+        <path d="M 93 50 A 43 43 0 0 1 50 93" fill="none" stroke="#C49A45" stroke-width="1.25" />
+        <path d="M 50 93 A 43 43 0 0 1 7 50" fill="none" stroke="#C49A45" stroke-width="1.25" />
+        <path d="M 7 50 A 43 43 0 0 1 50 7" fill="none" stroke="#C49A45" stroke-width="1.25" stroke-dasharray="56 12" />
+        <!-- 4-point star marks at top, left, right -->
+        <path d="M50 2 L51.4 5.6 L55 7 L51.4 8.4 L50 12 L48.6 8.4 L45 7 L48.6 5.6 Z" fill="#C49A45" />
+        <path d="M7 45 L8.2 48.8 L12 50 L8.2 51.2 L7 55 L5.8 51.2 L2 50 L5.8 48.8 Z" fill="#C49A45" />
+        <path d="M93 45 L94.2 48.8 L98 50 L94.2 51.2 L93 55 L91.8 51.2 L88 50 L91.8 48.8 Z" fill="#C49A45" />
+        <!-- Three-tongue classical flame -->
+        <path d="M50 17 C53 23 54.5 27.5 50 32.5 C45.5 27.5 47 23 50 17 Z" fill="none" stroke="#C49A45" stroke-width="1.35" stroke-linejoin="round" />
+        <path d="M44 23 C45.5 27 46.5 30 48.5 32.5 C44 31.5 42 27.5 44 23 Z" fill="none" stroke="#C49A45" stroke-width="1.15" />
+        <path d="M56 23 C58 27.5 56 31.5 51.5 32.5 C53.5 30 54.5 27 56 23 Z" fill="none" stroke="#C49A45" stroke-width="1.15" />
+        <!-- Torch bowl & vertical stem -->
+        <path d="M41 34.5 L59 34.5 L55.5 40.5 L44.5 40.5 Z" fill="none" stroke="#C49A45" stroke-width="1.35" stroke-linejoin="round" />
+        <line x1="50" y1="40.5" x2="50" y2="83" stroke="#C49A45" stroke-width="1.5" stroke-linecap="round" />
+        <line x1="46.5" y1="83" x2="53.5" y2="83" stroke="#C49A45" stroke-width="1.35" stroke-linecap="round" />
+        <!-- Open book wings under torch bowl -->
+        <path d="M50 44 C43 41 34 42 28 45.5 L31 53 C36.5 50 43.5 49.5 50 52 C56.5 49.5 63.5 50 69 53 L72 45.5 C66 42 57 41 50 44 Z" fill="none" stroke="#C49A45" stroke-width="1.25" stroke-linejoin="round" />
+        <!-- Interwoven classical serif S -->
+        <path d="M58.5 53.5 C58.5 49 54.5 46.5 49.5 46.5 C44.5 46.5 41.2 49.2 41.2 53 C41.2 57.2 45 59 50.5 60.8 C56 62.6 59.5 64.8 59.5 69.5 C59.5 74.2 55.2 77.5 49.5 77.5 C44.2 77.5 40.5 74.8 40.2 70.5" fill="none" stroke="#C49A45" stroke-width="1.85" stroke-linecap="round" />
+      </g>
 
-    <a class="brand" href="#top" aria-label="The Student and The Teacher — home">
-      <div class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 18V6l4 3 4-5 4 5 4-3v12" />
-          <path d="M8 9v9M12 4v14M16 9v9" />
+      <!-- SECONDARY LOGO: Circular Seal Emblem (RESERVED STRICTLY FOR FOOTER & WISDOM CARD) -->
+      <g id="logo-circular-seal">
+        <circle cx="60" cy="60" r="56" fill="none" stroke="#C49A45" stroke-width="1.2" />
+        <circle cx="60" cy="60" r="42" fill="none" stroke="#C49A45" stroke-width="0.9" stroke-dasharray="2 2" />
+        <!-- Arched text paths -->
+        <path id="seal-top-arc" d="M 14,60 A 46,46 0 1,1 106,60" fill="none" />
+        <path id="seal-bot-arc" d="M 107,60 A 47,47 0 1,1 13,60" fill="none" />
+        <text fill="#C49A45" font-family="'Cormorant Garamond', Georgia, serif" font-size="7.4" font-weight="600" letter-spacing="1.7">
+          <textPath href="#seal-top-arc" startOffset="50%" text-anchor="middle">THE STUDENT &amp; THE TEACHER</textPath>
+        </text>
+        <text fill="#C49A45" font-family="'Cormorant Garamond', Georgia, serif" font-size="6.8" font-weight="600" letter-spacing="2.2">
+          <textPath href="#seal-bot-arc" startOffset="50%" text-anchor="middle">© VISION:MB</textPath>
+        </text>
+        <!-- Radiant flame -->
+        <path d="M60 32 C64.5 39 65 44.5 60 49.5 C55 44.5 55.5 39 60 32 Z" fill="none" stroke="#C49A45" stroke-width="1.3" />
+        <line x1="60" y1="26" x2="60" y2="29" stroke="#C49A45" stroke-width="1" />
+        <line x1="51" y1="30" x2="53.5" y2="32.5" stroke="#C49A45" stroke-width="1" />
+        <line x1="69" y1="30" x2="66.5" y2="32.5" stroke="#C49A45" stroke-width="1" />
+        <!-- Two stylized outstretched figures cradling the flame -->
+        <circle cx="43" cy="48" r="2.6" fill="none" stroke="#C49A45" stroke-width="1.2" />
+        <path d="M38 66 C39 58 43 54 48 53 C52 52 55 50 57 48" fill="none" stroke="#C49A45" stroke-width="1.25" stroke-linecap="round" />
+        <circle cx="77" cy="48" r="2.6" fill="none" stroke="#C49A45" stroke-width="1.2" />
+        <path d="M82 66 C81 58 77 54 72 53 C68 52 65 50 63 48" fill="none" stroke="#C49A45" stroke-width="1.25" stroke-linecap="round" />
+        <!-- Open book below -->
+        <path d="M60 66 C53 63 45 64 39 67.5 L42 74.5 C47.5 71.5 54 71.5 60 74 C66 71.5 72.5 71.5 78 74.5 L81 67.5 C75 64 67 63 60 66 Z" fill="none" stroke="#C49A45" stroke-width="1.25" stroke-linejoin="round" />
+        <line x1="60" y1="66" x2="60" y2="74" stroke="#C49A45" stroke-width="1.1" />
+      </g>
+    </defs>
+  </svg>
+
+  <!-- ========================================================================
+       1. STICKY EDITORIAL NAVIGATION BAR
+       ======================================================================== -->
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="Primary Navigation">
+      <a href="#top" class="brand-lockup">
+        <img class="brand-logo" src="assets/student-teacher-logo.jpg" alt="" width="42" height="44" />
+        <span class="brand-text">
+          <span class="brand-title">The Student &amp; The Teacher</span>
+          <span class="brand-micro">Vision:MB · The Application</span>
+        </span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#philosophy">Philosophy</a></li>
+        <li><a href="#arc">7-Stage Arc</a></li>
+        <li><a href="#library">Library</a></li>
+        <li><a href="#practice">Daily Practice</a></li>
+        <li><a href="#ecosystem">Ecosystem</a></li>
+        <li><a href="#founder">Founder</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#table" class="btn btn-nav-outline">Join the Table</a>
+      </div>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">☾</button>
+
+      <button class="mobile-toggle" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <line x1="3" y1="7" x2="21" y2="7" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="17" x2="21" y2="17" />
         </svg>
-      </div>
-      <div class="brand-text">
-        <strong>The Student &amp; The Teacher</strong>
-        <span>A Vision:MB Ecosystem Brand</span>
-      </div>
-    </a>
-
-    <nav class="primary-nav" id="primaryNav" aria-label="Primary navigation">
-      <a href="#philosophy">Philosophy</a>
-      <a href="#products">Products</a>
-      <a href="#approach">Approach</a>
-      <a href="#testimonials">Voices</a>
-      <a href="#contact">Contact</a>
-      <a href="https://visionmb612.com" target="_blank" rel="noopener noreferrer">Vision:MB ↗</a>
+      </button>
     </nav>
 
-    <div class="nav-actions">
-      <button class="menu-toggle" type="button"
-              aria-label="Toggle menu" aria-expanded="false"
-              aria-controls="primaryNav">☰</button>
-      <button class="theme-toggle" type="button"
-              data-theme-toggle aria-label="Switch to dark mode">☾</button>
-      <a class="btn btn-primary" href="#contact">Begin Conversation</a>
+    <!-- Responsive Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul>
+        <li><a href="#philosophy" class="mobile-link">Philosophy</a></li>
+        <li><a href="#arc" class="mobile-link">7-Stage Arc</a></li>
+        <li><a href="#library" class="mobile-link">Library</a></li>
+        <li><a href="#practice" class="mobile-link">Daily Practice</a></li>
+        <li><a href="#ecosystem" class="mobile-link">Ecosystem</a></li>
+        <li><a href="#founder" class="mobile-link">Founder</a></li>
+      </ul>
+      <a href="#table" class="btn btn-primary mobile-link" style="width:100%;">Join the Table</a>
     </div>
+  </header>
 
-  </div>
-</header>
+  <main id="top">
 
-<main id="main">
+    <!-- ======================================================================
+         2. HERO SECTION
+         ====================================================================== -->
+    <section class="hero-section">
+      <div class="editorial-shell with-rules">
+        <div class="hero-lockup reveal">
+          <span class="eyebrow eyebrow-ochre">Vision:MB Ecosystem · The Application Pillar · Minneapolis, MN</span>
 
-<!-- ══════════════════════════════
-     HERO
-══════════════════════════════ -->
-<section class="hero container" id="top">
-  <div class="hero-grid">
+          <div class="hero-monogram">
+            <img class="hero-logo" src="assets/student-teacher-logo.jpg" alt="The Student &amp; The Teacher gold emblem and wordmark" width="768" height="809" fetchpriority="high" />
+          </div>
 
-    <div class="hero-copy reveal">
-      <span class="eyebrow">Wisdom. Practice. Becoming.</span>
-      <h1>The meeting place between growth, guidance, and lived experience.</h1>
-      <p>
-        The Student &amp; The Teacher is a high-touch learning and transformation brand
-        within the Vision:MB ecosystem — crafted for reflective thinkers, evolving leaders,
-        and people building a more aligned inner and outer life.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#products">Explore Products</a>
-        <a class="btn btn-secondary" href="#philosophy">Brand Philosophy</a>
+          <h1 class="hero-h1">
+            Everyone Has Something to <em>Learn.</em><br />
+            Everyone Has Something to <em>Teach.</em>
+          </h1>
+
+          <p class="hero-sub">
+            An editorial publication, card deck series, curriculum house, and learning community rooted in reflective wisdom, somatic literacy, and the sacred covenant of shared inquiry.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#library" class="btn btn-primary">Explore the Curriculum House</a>
+            <a href="#practice" class="btn btn-secondary">Draw Today’s Wisdom Card</a>
+          </div>
+        </div>
       </div>
-      <div class="hero-meta">
-        <span>Digital products</span>
-        <span aria-hidden="true">•</span>
-        <span>Client outreach</span>
-        <span aria-hidden="true">•</span>
-        <span>Vision-led growth</span>
-      </div>
-      <div class="stats" role="list">
-        <article class="stat" role="listitem">
-          <strong>7+</strong>
-          <span>Transformation products across identity, boundaries &amp; healing.</span>
-        </article>
-        <article class="stat" role="listitem">
-          <strong>2 Archetypes</strong>
-          <span>The Student &amp; The Teacher — both live within you.</span>
-        </article>
-        <article class="stat" role="listitem">
-          <strong>Vision:MB</strong>
-          <span>Part of a living ecosystem built for sovereign growth.</span>
-        </article>
-      </div>
-    </div>
 
-    <div class="hero-card reveal">
-      <img
-        src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/3963db62-c85c-4778-9fa0-e920311e021b.png"
-        srcset="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/3963db62-c85c-4778-9fa0-e920311e021b.png 1280w"
-        sizes="(max-width:768px) 100vw, 50vw"
-        alt="Two figures — The Student in contemplation and The Teacher standing in calm authority — meeting in a sacred, golden-lit study"
-        width="1280" height="720"
-        loading="eager" decoding="async"
-      />
-      <div class="hero-overlay">
-        <div class="hero-panel">
-          <h2>Vision Makes Believers</h2>
-          <p>
-            Where learning becomes embodiment, reflection becomes wisdom,
-            and intentional action becomes legacy.
+      <!-- Signature Stepped Terracotta & Deep Sage Architectural Divider -->
+      <div class="stepped-divider-wrap" aria-hidden="true">
+        <svg viewBox="0 0 1440 56" preserveAspectRatio="none">
+          <line x1="0" y1="10" x2="540" y2="10" stroke="rgba(119, 117, 111, 0.28)" stroke-width="1" />
+          <line x1="900" y1="46" x2="1440" y2="46" stroke="rgba(119, 117, 111, 0.28)" stroke-width="1" />
+          <!-- Warm Terracotta upper-left stepped bar transitioning diagonally -->
+          <polygon points="0,16 560,16 610,36 1440,36 1440,42 604,42 554,22 0,22" fill="#B86B4B" />
+          <!-- Deep Sage parallel lower bar -->
+          <polygon points="0,28 548,28 598,48 1440,48 1440,54 592,54 542,34 0,34" fill="#77756F" />
+        </svg>
+      </div>
+
+      <!-- Manifesto Ribbon -->
+      <div class="manifesto-ribbon">
+        <p class="manifesto-text">
+          “Know Thyself — and in Knowing, Become Whole.”
+          <span class="manifesto-dot">·</span>
+          “The best teacher is always still a student. The best student is already teaching.”
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. CORE PHILOSOPHY — THE DUAL POSTURE & FOUR FOUNDATIONS
+         ====================================================================== -->
+    <section id="philosophy" class="section-pad">
+      <div class="editorial-shell with-rules">
+        <div class="section-header-narrow reveal">
+          <span class="eyebrow eyebrow-sage">01 · Core Philosophy</span>
+          <h2 class="section-heading">Questions Over Pedestals.<br />Evidence Over Ego.</h2>
+          <p class="body-muted">
+            Rooted in the African and African American tradition of learning as a sacred covenant, communal sharpening, and liberation, our work refuses the cold distance of the lecture hall and the clinical gaze of pathology. We teach through honest questions, somatic literacy, and grounded invitations—building a table where every person arrives with both something to offer and something still to learn.
           </p>
         </div>
+
+        <div class="philosophy-grid reveal">
+          <article class="philosophy-cell">
+            <span class="cell-index idx-ochre">01</span>
+            <h3>The Dual Posture</h3>
+            <p class="philosophy-quote">“Student in curiosity. Teacher in presence.”</p>
+            <p class="body-muted">
+              Every person stands simultaneously as learner and steward. Authority is never a pedestal to climb; wisdom is practiced in quiet consistency, never performed for applause.
+            </p>
+          </article>
+
+          <article class="philosophy-cell">
+            <span class="cell-index idx-terracotta">02</span>
+            <h3>Somatic Systems &amp; Traumatic Intelligence</h3>
+            <p class="philosophy-quote">Adaptive intelligence honored, never pathologized.</p>
+            <p class="body-muted">
+              Survival patterns and nervous system cues—navigated through Recognize, Regulate, Reframe, Reclaim, Reconnect; the Window of Tolerance; and Floor, Breath, Vision—are read as intelligent records of protection rather than personal flaws.
+            </p>
+          </article>
+
+          <article class="philosophy-cell">
+            <span class="cell-index idx-sage">03</span>
+            <h3>The Boundary Blueprint</h3>
+            <p class="philosophy-quote">“Boundaries are not walls. They are guidelines for respect.”</p>
+            <p class="body-muted">
+              Sustainable relationship requires honest architecture. We practice Clarity, Capacity, and Clear-Kind-Firm Communication so generosity never curdles into quiet resentment.
+            </p>
+          </article>
+
+          <article class="philosophy-cell">
+            <span class="cell-index idx-ochre">04</span>
+            <h3>Cross-Disciplinary Wells</h3>
+            <p class="philosophy-quote">Embodied craft over information accumulation.</p>
+            <p class="body-muted">
+              We draw from polymathic wells—uniting philosophy, cognitive psychology, somatic discipline, scripture, craft, and lived experience into daily habits that hold weight under real pressure.
+            </p>
+          </article>
+        </div>
       </div>
-    </div>
+    </section>
 
-  </div>
-</section>
-
-<!-- ══════════════════════════════
-     PHILOSOPHY
-══════════════════════════════ -->
-<section class="section" id="philosophy">
-  <div class="container split-grid">
-
-    <figure class="art-card reveal">
-      <img
-        src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/8699790c-40d2-437c-ae5f-39fdbbd1a4d4.png"
-        alt="An ancient leather-bound book radiating golden light upward, surrounded by African-inspired geometric border patterns — symbolizing the awakening of ancestral wisdom"
-        width="1024" height="1024"
-        loading="lazy" decoding="async"
-      />
-      <figcaption class="sr-only">Philosophy — the sacred book of wisdom and learning</figcaption>
-    </figure>
-
-    <div class="panel reveal">
-      <span class="eyebrow">Brand Philosophy</span>
-      <h2>Learning with depth. Teaching with integrity.</h2>
-      <p class="lead">
-        The Student &amp; The Teacher exists for people who know that growth is layered.
-        We honor the humility of learning, the responsibility of sharing, and the discipline
-        of integrating insight into real life.
-      </p>
-      <p style="margin-top:1rem;color:var(--color-text-muted);">
-        This brand is built around thoughtful development: studying patterns, embodying wisdom,
-        and transforming knowledge into lived, usable clarity. It is elegant, grounded,
-        and intentionally human. Rooted in the African tradition of the griot — the storyteller,
-        historian, and keeper of community memory.
-      </p>
-      <blockquote class="quote-line">
-        "Every season asks us to learn something — and then live it."
-      </blockquote>
-    </div>
-
-  </div>
-</section>
-
-<!-- ══════════════════════════════
-     PRODUCTS
-══════════════════════════════ -->
-<section class="section" id="products">
-  <div class="container">
-    <span class="eyebrow reveal">Featured Products</span>
-    <h2 class="reveal">Tools for reflection, identity, and applied growth.</h2>
-    <p class="lead reveal">
-      Curated resources designed to help thoughtful people move from insight to implementation —
-      with products that feel polished, practical, and deeply considered.
-    </p>
-
-    <div class="products-grid">
-
-      <!-- ENFJ Pack — only card with image -->
-      <article class="product-card reveal">
-        <img
-          src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/2d0ca827-4a60-4d89-9c3e-49440b37fbd3.png"
-          alt="Premium digital workbook displayed on a tablet, resting on a walnut desk with warm ambient light — representing The ENFJ Pack"
-          width="1152" height="864"
-          loading="lazy" decoding="async"
-        />
-        <div class="product-content">
-          <span class="product-topline">Featured Listing</span>
-          <h3>The ENFJ Pack</h3>
-          <p>A guided digital companion designed to support clarity, identity work, and aligned action for ENFJ-oriented thinkers, builders, and helpers.</p>
-          <div class="product-footer" style="flex-direction:column;align-items:flex-start;gap:.65rem;">
-            <span class="tag">Personality-centered growth</span>
-            <div style="display:flex;flex-wrap:wrap;gap:.65rem;width:100%;">
-              <a class="btn btn-primary"
-                 href="https://visionmb612.com/#the-student-teacher"
-                 target="_blank" rel="noopener noreferrer"
-                 aria-label="View ENFJ Pack on Gumroad">
-                Get on Gumroad →
-              </a>
-              <a class="btn btn-secondary"
-                 href="https://visionmb612.com"
-                 target="_blank" rel="noopener noreferrer"
-                 aria-label="Visit ENFJ Landing Page on Vision:MB">
-                ENFJ Landing Page ↗
-              </a>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="product-card reveal">
-        <img
-          src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/2f85efa3-6b51-494e-afac-845cd9cfaeb0.png"
-          alt="Three elegantly stacked gold-embossed journals on a walnut surface representing the Reflective Learning Guides"
-          width="1152" height="864" loading="lazy" decoding="async"
-        />
-        <div class="product-content">
-          <span class="product-topline">Coming Forward</span>
-          <h3>Reflective Learning Guides</h3>
-          <p>Elegant workbooks, prompts, and frameworks designed for people integrating self-development, leadership, creativity, and discipline.</p>
-          <div class="product-footer">
-            <span class="tag">Journal + framework based</span>
-            <a class="btn btn-secondary" href="#contact">Request Updates</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="product-card reveal">
-        <img
-          src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/637d4447-30dc-4197-aff6-729d2ff740e1.png"
-          alt="Leather portfolio with strategy notes, brass compass, and espresso cup representing Custom Insight Offerings"
-          width="1152" height="864" loading="lazy" decoding="async"
-        />
-        <div class="product-content">
-          <span class="product-topline">Client-Oriented</span>
-          <h3>Custom Insight Offerings</h3>
-          <p>Private inquiry, collaborative strategy, and curated guidance for individuals or brands seeking thoughtful transformation support.</p>
-          <div class="product-footer">
-            <span class="tag">High-touch collaboration</span>
-            <a class="btn btn-secondary" href="#contact">Start a Conversation</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="product-card reveal">
-        <img
-          src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/b2420365-837a-40c6-a292-8aeb6c4769bb.png"
-          alt="Gold foil hardcover workbook beside an architectural blueprint scroll with warm candlelight representing The Boundary Blueprint"
-          width="1152" height="864" loading="lazy" decoding="async"
-        />
-        <div class="product-content">
-          <span class="product-topline">Available Now</span>
-          <h3>The Boundary Blueprint</h3>
-          <p>Protect Your Peace Without Guilt Suite — practical tools for healthy limits, clearer communication, and calmer decision-making.</p>
-          <div class="product-footer">
-            <span class="tag">Boundaries + peace</span>
-            <a class="btn btn-secondary" href="#contact">Request Link</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="product-card reveal">
-        <img
-          src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/e90e7f08-2e16-437f-b5fa-fbe8e1aedfa3.png"
-          alt="Deep indigo journal with gold cover beside botanical branch and handwritten pages representing Traumatic Intelligence"
-          width="1152" height="864" loading="lazy" decoding="async"
-        />
-        <div class="product-content">
-          <span class="product-topline">Available Now</span>
-          <h3>Traumatic Intelligence</h3>
-          <p>The Student &amp; The Teacher Series — a reflective, trauma-aware resource for insight, self-understanding, and wiser action.</p>
-          <div class="product-footer">
-            <span class="tag">Trauma-aware learning</span>
-            <a class="btn btn-secondary" href="#contact">Request Link</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="product-card reveal">
-        <img
-          src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/175066c5-6d7c-4f51-b1a7-793a5e9db36e.png"
-          alt="Soft flat lay of spiral workbook, affirmation cards, white flower and polished stone representing The Self Compassion Protocol Pack"
-          width="1152" height="864" loading="lazy" decoding="async"
-        />
-        <div class="product-content">
-          <span class="product-topline">Available Now</span>
-          <h3>The Self Compassion Protocol</h3>
-          <p>Structured practices to help you recover from self-criticism, restore balance, and build resilience with kindness at the center.</p>
-          <div class="product-footer">
-            <span class="tag">Self-kindness system</span>
-            <a class="btn btn-secondary" href="#contact">Request Link</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="product-card reveal">
-        <img
-          src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/9ef7fbb9-1ddc-424f-b5c5-801cfe9869ff.png"
-          alt="Smartphone displaying a calm wellness app interface beside a succulent plant and river stone in warm morning light representing The Healing Companion App"
-          width="1152" height="864" loading="lazy" decoding="async"
-        />
-        <div class="product-content">
-          <span class="product-topline">Available Now</span>
-          <h3>The Healing Companion App</h3>
-          <p>A guided companion experience for mental wellness support, daily grounding, and intentional growth — available wherever you are.</p>
-          <div class="product-footer">
-            <span class="tag">App-based support</span>
-            <a class="btn btn-secondary" href="#contact">Request Updates</a>
-          </div>
-        </div>
-      </article>
-
-
-      <!-- ENFJ VOICE SYSTEM FEATURED BAND -->
-      <div style="grid-column:1/-1;margin-top:1rem;">
-        <div style="
-          background:linear-gradient(135deg,rgba(122,75,31,.12) 0%,rgba(200,161,90,.08) 100%);
-          border:1px solid var(--color-border);
-          border-radius:var(--radius-xl);
-          padding:clamp(1.5rem,4vw,2.5rem);
-          box-shadow:var(--shadow-sm);
-        ">
-          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem;flex-wrap:wrap;">
-            <span class="eyebrow">✦ Featured Collection — Now Live</span>
-          </div>
-          <h3 style="font-family:var(--font-display);font-size:var(--text-xl);margin-bottom:.6rem;">
-            The ENFJ Voice System
-          </h3>
-          <p style="color:var(--color-text-muted);max-width:65ch;margin-bottom:1.75rem;font-size:var(--text-sm);">
-            Three precision-engineered tools built exclusively for the ENFJ communicator —
-            the visionary who leads with empathy, inspires through language, and builds
-            movements with words. Available now as instant digital downloads.
+    <!-- ======================================================================
+         4. INTERACTIVE 7-STAGE LEARNING ARC
+         ====================================================================== -->
+    <section id="arc" class="band-alabaster section-pad">
+      <div class="editorial-shell with-rules">
+        <div class="section-header-narrow reveal">
+          <span class="eyebrow eyebrow-sage">02 · Curriculum Architecture</span>
+          <h2 class="section-heading">The 7-Stage Learning Arc</h2>
+          <p class="body-muted">
+            Every workbook, card deck, and table dialogue in the house moves along seven unhurried stages of formation. Select a stage below to examine its posture, guiding question, and daily ritual.
           </p>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;">
+        </div>
 
-            <!-- ENFJ Prompt Pack -->
-            <div style="
-              background:var(--color-surface);
-              border:1px solid var(--color-border);
-              border-radius:var(--radius-lg);
-              padding:1.25rem;
-              display:flex;flex-direction:column;gap:.75rem;
-            ">
-              <span style="font-size:var(--text-xs);color:var(--color-text-faint);
-                letter-spacing:.14em;text-transform:uppercase;">01 — Core Library</span>
-              <h4 style="font-size:1.1rem;font-weight:700;line-height:1.25;">ENFJ Prompt Pack</h4>
-              <p style="color:var(--color-text-muted);font-size:var(--text-sm);flex:1;">
-                The core AI prompt library — behavior-informed prompts mapped to ENFJ
-                voice patterns for content, coaching copy, and brand communication.
-                ChatGPT &amp; Claude compatible.
-              </p>
-              <a class="btn btn-primary"
-                 href="https://visionmb612.com/#the-student-teacher"
-                 target="_blank" rel="noopener noreferrer"
-                 aria-label="Get the ENFJ Prompt Pack on Gumroad">
-                Get on Gumroad →
-              </a>
-            </div>
-
-            <!-- ENFJ Companion -->
-            <div style="
-              background:var(--color-surface);
-              border:1px solid var(--color-border);
-              border-radius:var(--radius-lg);
-              padding:1.25rem;
-              display:flex;flex-direction:column;gap:.75rem;
-            ">
-              <span style="font-size:var(--text-xs);color:var(--color-text-faint);
-                letter-spacing:.14em;text-transform:uppercase;">02 — Strategic Companion</span>
-              <h4 style="font-size:1.1rem;font-weight:700;line-height:1.25;">ENFJ Companion</h4>
-              <p style="color:var(--color-text-muted);font-size:var(--text-sm);flex:1;">
-                Your strategic companion system — frameworks and reference tools designed
-                to deepen and extend ENFJ voice across all platforms, formats, and
-                communication contexts.
-              </p>
-              <a class="btn btn-primary"
-                 href="https://visionmb612.com/#the-student-teacher"
-                 target="_blank" rel="noopener noreferrer"
-                 aria-label="Get the ENFJ Companion on Gumroad">
-                Get on Gumroad →
-              </a>
-            </div>
-
-            <!-- ENFJ Assistant -->
-            <div style="
-              background:var(--color-surface);
-              border:1px solid var(--color-border);
-              border-radius:var(--radius-lg);
-              padding:1.25rem;
-              display:flex;flex-direction:column;gap:.75rem;
-            ">
-              <span style="font-size:var(--text-xs);color:var(--color-text-faint);
-                letter-spacing:.14em;text-transform:uppercase;">03 — Operational Layer</span>
-              <h4 style="font-size:1.1rem;font-weight:700;line-height:1.25;">ENFJ Assistant</h4>
-              <p style="color:var(--color-text-muted);font-size:var(--text-sm);flex:1;">
-                The operational layer — an AI assistant configuration built to think,
-                respond, and create in authentic ENFJ voice with zero re-prompting needed.
-                Install once, deploy everywhere.
-              </p>
-              <a class="btn btn-primary"
-                 href="https://visionmb612.com/#the-student-teacher"
-                 target="_blank" rel="noopener noreferrer"
-                 aria-label="Get the ENFJ Assistant on Gumroad">
-                Get on Gumroad →
-              </a>
-            </div>
-
+        <div class="reveal">
+          <div class="arc-tabs" role="tablist" aria-label="7-Stage Learning Arc" id="arcTabs">
+            <!-- Populated by JavaScript -->
           </div>
-          <div style="margin-top:1.5rem;text-align:center;">
-            <a class="btn btn-secondary"
-               href="https://visionmb612.com/#the-student-teacher"
-               target="_blank" rel="noopener noreferrer">
-              View Full ENFJ Voice System on Vision:MB →
-            </a>
+
+          <div class="arc-sheet" id="arcSheet" role="tabpanel" aria-live="polite">
+            <!-- Populated by JavaScript -->
           </div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- ══════════════════════════════
-     APPROACH
-══════════════════════════════ -->
-<section class="section" id="approach">
-  <div class="container">
-    <span class="eyebrow reveal">Approach</span>
-    <h2 class="reveal">A premium, inviting framework for becoming.</h2>
-    <p class="lead reveal">
-      The Student &amp; The Teacher bridges contemplation and application. It is not
-      rushed self-help. It is guided refinement for people who value substance,
-      growth, and intentional design.
-    </p>
-
-    <div class="values-grid">
-      <article class="value-card reveal">
-        <span class="value-icon" aria-hidden="true">🔍</span>
-        <h3>Thoughtful Inquiry</h3>
-        <p>We begin with honest questions, self-observation, and meaningful reflection rather than surface-level productivity theater.</p>
-      </article>
-      <article class="value-card reveal">
-        <span class="value-icon" aria-hidden="true">🌱</span>
-        <h3>Embodied Practice</h3>
-        <p>Ideas matter most when they shape habits, choices, rhythms, and the way a person actually lives and leads.</p>
-      </article>
-      <article class="value-card reveal">
-        <span class="value-icon" aria-hidden="true">✦</span>
-        <h3>Elegant Utility</h3>
-        <p>Every resource is designed to feel elevated and usable — beautiful enough to invite attention, structured enough to create momentum.</p>
-      </article>
-      <article class="value-card reveal">
-        <span class="value-icon" aria-hidden="true">🏛</span>
-        <h3>Ancestral Grounding</h3>
-        <p>Rooted in the African tradition of the griot — wisdom is not downloaded, it is transmitted, lived, and passed forward.</p>
-      </article>
-      <article class="value-card reveal">
-        <span class="value-icon" aria-hidden="true">🔄</span>
-        <h3>Perpetual Becoming</h3>
-        <p>The Teacher who stops learning becomes rigid. The Student who resists growth stays small. Both archetypes live within you simultaneously.</p>
-      </article>
-      <article class="value-card reveal">
-        <span class="value-icon" aria-hidden="true">🧭</span>
-        <h3>Vision-Led Action</h3>
-        <p>Clarity precedes momentum. Every product and practice in this ecosystem is designed to connect your inner knowing to your outer movement.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════════════════
-     TESTIMONIALS
-══════════════════════════════ -->
-<section class="section" id="testimonials">
-  <div class="container">
-    <span class="eyebrow reveal">Client Voices</span>
-    <h2 class="reveal">Quiet proof, stated with restraint.</h2>
-    <p class="lead reveal">
-      Words from people who have sat with the work — and let it move them.
-    </p>
-
-    <div class="values-grid" style="margin-top:2rem;">
-
-      <article class="value-card testimonial-card reveal">
-        <div class="quote-mark" aria-hidden="true">"</div>
-        <blockquote>
-          The Boundary Blueprint gave me language, composure, and a cleaner way
-          to protect my peace — without guilt or apology.
-        </blockquote>
-        <cite>— D.R., entrepreneur · Boundary Blueprint</cite>
-      </article>
-
-      <article class="value-card testimonial-card reveal">
-        <div class="quote-mark" aria-hidden="true">"</div>
-        <blockquote>
-          The Traumatic Intelligence series felt careful, intelligent, and
-          emotionally grounded. It met me where I actually was.
-        </blockquote>
-        <cite>— M.T., therapist · Student &amp; Teacher Series</cite>
-      </article>
-
-      <article class="value-card testimonial-card reveal">
-        <div class="quote-mark" aria-hidden="true">"</div>
-        <blockquote>
-          The Healing Companion felt like thoughtful support, not generic advice.
-          There was presence in every page.
-        </blockquote>
-        <cite>— A.J., coach · Healing Companion App</cite>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════════════════
-     CONTACT
-══════════════════════════════ -->
-<section class="section" id="contact">
-  <div class="container contact-grid">
-
-    <div class="contact-card reveal">
-      <span class="eyebrow">Outreach &amp; Client Information</span>
-      <h3>Connect with The Student &amp; The Teacher</h3>
-      <p style="color:var(--color-text-muted);margin-top:.75rem;">
-        Use the form to share your interest, project goals, or client needs.
-        For direct outreach, email
-        <a href="mailto:thestudent.theteacher@gmail.com"
-           style="color:var(--color-primary);text-decoration:underline;">
-          thestudent.theteacher@gmail.com
-        </a>.
-      </p>
-      <div class="contact-points">
-        <div>
-          <strong>Email</strong>
-          <span>thestudent.theteacher@gmail.com</span>
+    <!-- ======================================================================
+         5. THE CURRICULUM HOUSE & PUBLICATION LIBRARY
+         ====================================================================== -->
+    <section id="library" class="section-pad">
+      <div class="editorial-shell with-rules">
+        <div class="section-header-narrow reveal">
+          <span class="eyebrow eyebrow-sage">03 · The Curriculum House</span>
+          <h2 class="section-heading">Publications, Workbooks &amp; Suites</h2>
+          <p class="body-muted">
+            Tactile editions designed for quiet mornings, facilitator tables, and deliberate self-study. Each work pairs architectural clarity with plain-spoken practice.
+          </p>
         </div>
-        <div>
-          <strong>Ecosystem</strong>
-          <span>Part of Vision:MB — "Vision Makes Believers."</span>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter publications" id="libraryFilters">
+          <button class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All Works</button>
+          <button class="filter-btn" data-filter="workbooks" role="tab" aria-selected="false">Workbooks &amp; Suites</button>
+          <button class="filter-btn" data-filter="books" role="tab" aria-selected="false">Books &amp; Atlas</button>
+          <button class="filter-btn" data-filter="decks" role="tab" aria-selected="false">Card Decks</button>
+          <button class="filter-btn" data-filter="facilitator" role="tab" aria-selected="false">Facilitator Editions</button>
+          <button class="filter-btn" data-filter="client" role="tab" aria-selected="false">Client Guidance</button>
+          <button class="filter-btn" data-filter="digital" role="tab" aria-selected="false">Digital Tools</button>
         </div>
-        <div>
-          <strong>Parent Brand</strong>
-          <span>
-            <a href="https://visionmb612.com" target="_blank" rel="noopener noreferrer">
-              visionmb612.com ↗
-            </a>
-          </span>
+
+        <div class="library-grid reveal" id="libraryGrid">
+          <!-- 1. The Boundary Blueprint -->
+          <article class="work-card" data-categories="workbooks">
+            <div class="work-cover work-cover-image-wrap">
+              <img class="work-cover-image" src="assets/boundary-blueprint-cover.jpg" alt="Cover of The Boundary Blueprint workbook" width="738" height="1041" loading="lazy" decoding="async" />
+            </div>
+            <div class="work-body">
+              <span class="work-format">Workbook</span>
+              <h3 class="work-title">The Boundary Blueprint</h3>
+              <p class="work-summary">Clarity, Capacity, and Clear-Kind-Firm Communication—mapped from internal awareness to relational respect.</p>
+              <button class="work-trigger" data-work-id="boundary">Read Inside Note →</button>
+              <div class="work-resource-links">
+                <a href="https://learnerguide.gumroad.com" target="_blank" rel="noopener noreferrer">Browse Gumroad Catalog ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Traumatic Intelligence Suite -->
+          <article class="work-card" data-categories="workbooks">
+            <div class="work-cover work-cover-image-wrap">
+              <img class="work-cover-image" src="assets/traumatic-intelligence-cover.jpg" alt="Cover of The Student &amp; The Teacher Traumatic Intelligence workbook" width="742" height="1047" loading="lazy" decoding="async" />
+            </div>
+            <div class="work-body">
+              <span class="work-format">Somatic Curriculum</span>
+              <h3 class="work-title">Traumatic Intelligence Suite</h3>
+              <p class="work-summary">Nervous system literacy, Window of Tolerance mapping, and the Floor · Breath · Vision daily grounding architecture.</p>
+              <button class="work-trigger" data-work-id="traumatic">Read Inside Note →</button>
+              <div class="work-resource-links">
+                <a href="https://healing-companion-2-359805011857.us-west1.run.app" target="_blank" rel="noopener noreferrer">Open Healing Companion ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. The Knowledge & Wisdom Card Deck -->
+          <article class="work-card" data-categories="decks">
+            <div class="work-cover work-cover-image-wrap">
+              <img class="work-cover-image" src="assets/knowledge-wisdom-deck-cover.jpg" alt="Cover of The Student &amp; The Teacher Knowledge &amp; Wisdom Deck" width="864" height="1152" loading="lazy" decoding="async" />
+            </div>
+            <div class="work-body">
+              <span class="work-format">Card Series</span>
+              <h3 class="work-title">The Knowledge &amp; Wisdom Card Deck</h3>
+              <p class="work-summary">Tactile daily practice cards structured across the 7-Stage Learning Arc—built for solo reflection or table dialogue.</p>
+              <button class="work-trigger" data-work-id="deck">Read Inside Note →</button>
+              <div class="work-resource-links">
+                <a href="#practice">Try Daily Practice →</a>
+                <a href="https://learnerguide.gumroad.com" target="_blank" rel="noopener noreferrer">Browse Gumroad Catalog ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Dunning-Kruger Calibration Curriculum -->
+          <article class="work-card" data-categories="workbooks facilitator">
+            <div class="work-cover work-cover-image-wrap">
+              <img class="work-cover-image" src="assets/dunning-kruger-cover.jpg" alt="Dunning-Kruger Calibration Curriculum cover featuring two people discussing their work at a shared table" width="895" height="1120" loading="lazy" decoding="async" />
+            </div>
+            <div class="work-body">
+              <span class="work-format">Workbook + Facilitator Edition</span>
+              <h3 class="work-title">Dunning-Kruger Calibration Curriculum</h3>
+              <p class="work-summary">Metacognitive honesty and blind-spot stewardship—paired editions for both self-directed learners and table facilitators.</p>
+              <button class="work-trigger" data-work-id="calibration">Read Inside Note →</button>
+              <div class="work-resource-links">
+                <a href="https://learnerguide.gumroad.com" target="_blank" rel="noopener noreferrer">Browse Gumroad Catalog ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Polymaths Who Refused to Become Smaller -->
+          <article class="work-card" data-categories="books">
+            <div class="work-cover work-cover-image-wrap">
+              <img class="work-cover-image" src="assets/polymaths-cover.jpg" alt="Cover of Polymaths Who Refused to Become Smaller: Extraordinary Lives Across Art, Science, Culture, and Human Knowledge" width="756" height="1344" loading="lazy" decoding="async" />
+            </div>
+            <div class="work-body">
+              <span class="work-format">Book</span>
+              <h3 class="work-title">Polymaths Who Refused to Become Smaller</h3>
+              <p class="work-summary">Cross-disciplinary wells uniting philosophy, psychology, scripture, and craft for minds that refuse narrow boxes.</p>
+              <button class="work-trigger" data-work-id="polymaths">Read Inside Note →</button>
+              <div class="work-resource-links">
+                <a href="https://visionmb612.com" target="_blank" rel="noopener noreferrer">Visit Vision:MB ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Identity & Archetype Atlas -->
+          <article class="work-card" data-categories="books">
+            <div class="work-cover work-cover-image-wrap">
+              <img class="work-cover-image" src="assets/identity-archetype-atlas-cover.jpg" alt="The Student &amp; The Teacher Identity &amp; Archetype Atlas cover with a compass mandala" width="840" height="1120" loading="lazy" decoding="async" />
+            </div>
+            <div class="work-body">
+              <span class="work-format">Field Guide</span>
+              <h3 class="work-title">Identity &amp; Archetype Atlas</h3>
+              <p class="work-summary">Mapping inner story, lineage, shadow, and embodied wholeness through nine-point reflective cartography.</p>
+              <button class="work-trigger" data-work-id="atlas">Read Inside Note →</button>
+              <div class="work-resource-links">
+                <a href="https://growthbalancedlife-cmd.github.io/student-teacher-visionmb/" target="_blank" rel="noopener noreferrer">Open Live Site ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- The Language of Truth -->
+          <article class="work-card" data-categories="books">
+            <div class="work-cover work-cover-image-wrap">
+              <img class="work-cover-image" src="assets/language-of-truth-cover.jpg" alt="The Language of Truth cover with a gold fountain pen creating ripples on a dark writing surface" width="756" height="1344" loading="lazy" decoding="async" />
+            </div>
+            <div class="work-body">
+              <span class="work-format">Book</span>
+              <h3 class="work-title">The Language of Truth</h3>
+              <p class="work-summary">Spoken and written truth, poetic cadence, conscious voice, and lived discernment—where words carry real weight without noise.</p>
+              <button class="work-trigger" data-work-id="language-of-truth">Read Inside Note →</button>
+              <div class="work-resource-links">
+                <a href="https://learnerguide.gumroad.com/l/enfj-prompt-pack" target="_blank" rel="noopener noreferrer">Related ENFJ Voice Prompt Pack ↗</a>
+                <a href="mailto:thestudent.theteacher@gmail.com?subject=The%20Language%20of%20Truth">Ask about this title</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card" data-categories="workbooks">
+            <div class="work-cover work-cover-image-wrap">
+              <img class="work-cover-image" src="assets/enfj-pack-cover.jpg" alt="ENFJ Inspirational Leader Standalone and Companion Pack cover" width="1024" height="1024" loading="lazy" decoding="async" />
+            </div>
+            <div class="work-body">
+              <span class="work-format">Guided Digital Companion</span>
+              <h3 class="work-title">The ENFJ Pack</h3>
+              <p class="work-summary">A guided digital companion for clarity, identity work, and aligned action for ENFJ-oriented thinkers, builders, and helpers.</p>
+              <a class="work-trigger work-link" href="https://learnerguide.gumroad.com/l/enfj-prompt-pack" target="_blank" rel="noopener noreferrer">Open ENFJ Prompt Pack ↗</a>
+            </div>
+          </article>
+
+          <article class="work-card" data-categories="workbooks">
+            <div class="work-cover work-cover-image-wrap">
+              <img class="work-cover-image" src="assets/reflective-learning-guides-cover.jpg" alt="The Student &amp; The Teacher Reflective Learning Guides cover, Workbooks &amp; Frameworks, The Atelier Edition Volume V by Monty Blaylark" width="840" height="1120" loading="lazy" decoding="async" />
+            </div>
+            <div class="work-body">
+              <span class="work-format">Workbooks &amp; Frameworks</span>
+              <h3 class="work-title">Reflective Learning Guides</h3>
+              <p class="work-summary">Workbooks, prompts, and frameworks for integrating self-development, leadership, creativity, and discipline.</p>
+              <a class="work-trigger work-link" href="#table">Request updates →</a>
+            </div>
+          </article>
+
+          <article class="work-card" data-categories="client facilitator">
+            <div class="work-cover work-cover-image-wrap">
+              <img class="work-cover-image" src="assets/custom-insight-offerings-cover.jpg" alt="The Student &amp; The Teacher Custom Insight Offerings cover with a compass rose" width="840" height="1120" loading="lazy" decoding="async" />
+            </div>
+            <div class="work-body">
+              <span class="work-format">Client-Oriented</span>
+              <h3 class="work-title">Custom Insight Offerings</h3>
+              <p class="work-summary">Private inquiry, collaborative strategy, and curated guidance for individuals or brands seeking thoughtful transformation support.</p>
+              <a class="work-trigger work-link" href="#table">Start a conversation →</a>
+            </div>
+          </article>
+
+          <article class="work-card" data-categories="workbooks">
+            <div class="work-cover work-cover-image-wrap">
+              <img class="work-cover-image" src="assets/self-compassion-protocol-cover.jpg" alt="The Student &amp; The Teacher Self Compassion Protocol cover with a heart emblem" width="840" height="1120" loading="lazy" decoding="async" />
+            </div>
+            <div class="work-body">
+              <span class="work-format">Guided Practice</span>
+              <h3 class="work-title">The Self Compassion Protocol</h3>
+              <p class="work-summary">Structured practices to recover from self-criticism, restore balance, and build resilience with kindness at the center.</p>
+              <a class="work-trigger work-link" href="#table">Request the link →</a>
+            </div>
+          </article>
+
+          <article class="work-card" data-categories="digital">
+            <div class="work-cover work-cover-image-wrap">
+              <img class="work-cover-image" src="assets/healing-companion-app-cover.jpg" alt="The Student &amp; The Teacher Healing Companion App cover with a guided companion phone illustration" width="840" height="1120" loading="lazy" decoding="async" />
+            </div>
+            <div class="work-body">
+              <span class="work-format">App-Based Support</span>
+              <h3 class="work-title">The Healing Companion App</h3>
+              <p class="work-summary">A guided companion experience for mental wellness support, daily grounding, and intentional growth.</p>
+              <a class="work-trigger work-link" href="https://healing-companion-2-359805011857.us-west1.run.app" target="_blank" rel="noopener noreferrer">Open Healing Companion ↗</a>
+            </div>
+          </article>
         </div>
-        <div>
-          <strong>Response Time</strong>
-          <span>Within 2–3 business days.</span>
+
+        <div class="enfj-collection reveal">
+          <div class="enfj-collection-heading">
+            <span class="eyebrow eyebrow-ochre">Featured Collection · Now Live</span>
+            <h3 class="section-heading">The ENFJ Voice System</h3>
+            <p class="body-muted">Three tools for the ENFJ communicator: a prompt library, strategic companion, and operational assistant for voice across platforms and contexts.</p>
+          </div>
+          <figure class="enfj-collection-banner-frame">
+            <img class="enfj-collection-banner" src="assets/enfj-voice-system-banner.jpg" alt="Vision:MB ENFJ Inspirational Leader prompt-pack banner featuring a dark notebook and pen, with Claude, ChatGPT, and Gemini compatibility" width="1260" height="540" loading="lazy" decoding="async" />
+          </figure>
+          <div class="enfj-tools">
+            <article>
+              <span class="work-format">01 · Core Library</span>
+              <h4>ENFJ Prompt Pack</h4>
+              <p>The core AI prompt library — behavior-informed prompts mapped to ENFJ voice patterns for content, coaching copy, and brand communication. ChatGPT &amp; Claude compatible.</p>
+            </article>
+            <article>
+              <span class="work-format">02 · Strategic Companion</span>
+              <h4>ENFJ Companion</h4>
+              <p>Frameworks and reference tools designed to deepen and extend ENFJ voice across platforms, formats, and communication contexts.</p>
+            </article>
+            <article>
+              <span class="work-format">03 · Operational Layer</span>
+              <h4>ENFJ Assistant</h4>
+              <p>An AI assistant configuration built to think, respond, and create in authentic ENFJ voice with zero re-prompting needed. Install once, deploy everywhere.</p>
+            </article>
+          </div>
+          <a class="btn btn-secondary" href="https://visionmb612.com" target="_blank" rel="noopener noreferrer">View the ENFJ Voice System on Vision:MB ↗</a>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="contact-card reveal">
-      <!--
-        TO ACTIVATE: Replace the action URL below with your Formspree endpoint.
-        Sign up free at formspree.io → create form → copy your endpoint.
-        Example: action="https://formspree.io/f/xpwzabcd"
-      -->
-      <form
-        action="https://formspree.io/f/YOUR_FORM_ID"
-        method="POST"
-        id="contactForm"
-        novalidate
-      >
-        <div class="form-note">
-          ✦ All fields marked with * are required. We read every message personally.
+    <!-- ======================================================================
+         6. INTERACTIVE DAILY PRACTICE STUDIO (#practice)
+         ====================================================================== -->
+    <section id="practice" class="band-alabaster section-pad">
+      <div class="editorial-shell with-rules">
+        <div class="section-header-narrow reveal">
+          <span class="eyebrow eyebrow-sage">04 · Daily Practice</span>
+          <h2 class="section-heading">Sit With One Question Today</h2>
+          <p class="body-muted">
+            Wisdom rarely arrives in a rush. Draw a card from the 7-Stage deck, settle your nervous system with a brief somatic reset, and leave a few honest lines for yourself.
+          </p>
         </div>
 
-        <div class="form-grid">
-          <label for="full-name">
-            Full name *
-            <input type="text" id="full-name" name="full-name"
-                   placeholder="Your name" required autocomplete="name" />
-          </label>
-          <label for="email">
-            Email address *
-            <input type="email" id="email" name="email"
-                   placeholder="you@example.com" required autocomplete="email" />
-          </label>
+        <div class="studio-grid reveal">
+          <!-- LEFT COLUMN: Interactive 2:3 Knowledge & Wisdom Card -->
+          <div class="wisdom-card-stage">
+            <div class="wisdom-card" id="wisdomCard" data-side="front">
+              <!-- Card Front -->
+              <div class="card-face-front">
+                <img class="card-front-artwork" src="assets/wisdom-card-01-front.jpg" alt="Section 1, Foundation, Card 01. Wisdom principle: Know Why You Seek. Before you pursue any knowledge, root yourself in the WHY behind your seeking. Knowledge sought from love and purpose produces wisdom. Daily practice: Write three sentences beginning with “I am learning this because…” Read them aloud and feel which one is deepest and truest." width="800" height="1200" loading="lazy" decoding="async" />
+                <div class="card-top-bar"></div>
+                <div class="card-front-inner">
+                  <div class="card-header-meta">
+                    <span class="card-stage-eyebrow" id="cardStageLabel">SECTION 1 · FOUNDATION · CARD 01</span>
+                    <span class="card-principle-label">WISDOM PRINCIPLE</span>
+                    <h3 class="card-title" id="cardTitle">Know Why You Seek</h3>
+                    <p class="card-copy" id="cardPrinciple">
+                      Before you gather another framework, name the hunger beneath your curiosity. Clarity of motive steadies the entire journey.
+                    </p>
+                  </div>
+
+                  <div class="card-practice-box">
+                    <span class="card-practice-heading">Daily Practice</span>
+                    <p class="card-practice-text" id="cardPrompt">
+                      Write down one question you have been carrying this week, and beneath it, name what you hope the answer will protect or repair.
+                    </p>
+                  </div>
+
+                  <!-- Circular Seal Emblem strictly reserved for Wisdom Card & Footer -->
+                  <div class="card-seal-footer">
+                    <svg width="58" height="58" viewBox="0 0 120 120" aria-label="The Student and The Teacher Circular Seal">
+                      <use href="#logo-circular-seal" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card Back -->
+              <div class="card-face-back">
+                <div class="card-back-frame-outer">
+                  <div class="card-back-frame-inner">
+                    <!-- Corner Ticks -->
+                    <svg width="100%" height="100%" viewBox="0 0 200 300" style="position:absolute;inset:0;pointer-events:none;" aria-hidden="true">
+                      <path d="M12 24 L12 12 L24 12" fill="none" stroke="#B86B4B" stroke-width="1.5" />
+                      <path d="M176 12 L188 12 L188 24" fill="none" stroke="#77756F" stroke-width="1.5" />
+                      <path d="M12 276 L12 288 L24 288" fill="none" stroke="#77756F" stroke-width="1.5" />
+                      <path d="M176 288 L188 288 L188 276" fill="none" stroke="#C49A45" stroke-width="1.5" />
+                    </svg>
+                    <svg width="112" height="112" viewBox="0 0 120 120" aria-label="The Student and The Teacher Circular Seal">
+                      <use href="#logo-circular-seal" />
+                    </svg>
+                    <span class="eyebrow eyebrow-stone" style="font-size:0.65rem;">Knowledge &amp; Wisdom Series</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-controls">
+              <button class="btn btn-primary" id="drawCardBtn">Draw Another Card</button>
+              <button class="btn btn-secondary" id="flipCardBtn">Flip Card Back</button>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Somatic Grounding & Reflection Pad -->
+          <div>
+            <!-- 3-Step Somatic Grounding Guide -->
+            <div class="studio-panel">
+              <span class="eyebrow eyebrow-sage">Somatic Reset · Traumatic Intelligence</span>
+              <h3 style="font-size:1.55rem; margin-top:0.35rem;">Floor · Breath · Vision</h3>
+              <p class="body-muted" style="font-size:0.92rem; margin-top:0.35rem;">
+                Before writing, orient your nervous system to the present room. Tap through each step at your own unhurried pace.
+              </p>
+
+              <div class="grounding-steps" role="group" aria-label="Floor Breath Vision somatic steps">
+                <button class="grounding-btn" data-step="floor" aria-pressed="true">1. Floor</button>
+                <button class="grounding-btn" data-step="breath" aria-pressed="false">2. Breath</button>
+                <button class="grounding-btn" data-step="vision" aria-pressed="false">3. Vision</button>
+              </div>
+
+              <div class="grounding-readout" id="groundingReadout">
+                <strong>Floor:</strong> Let your shoulders drop a half-inch. Notice the exact points where your feet or seat meet the ground supporting you right now.
+              </div>
+              <figure class="grounding-image">
+                <img src="assets/somatic-reset-reflection.jpg" alt="A warm cup of tea and open journal beside the words: We teach through questions, not pedestals. A lecture tells you what to think; a good question shows you how to see." width="1280" height="1601" loading="lazy" decoding="async" />
+              </figure>
+            </div>
+
+            <!-- Unhurried Reflection Pad -->
+            <div class="studio-panel">
+              <span class="eyebrow eyebrow-terracotta">Unhurried Reflection Pad</span>
+              <h3 style="font-size:1.55rem; margin-top:0.35rem;">Your Private Note</h3>
+              <p class="body-muted" style="font-size:0.9rem; margin-top:0.25rem;" id="reflectionPromptEcho">
+                Linked to Card 01 — Know Why You Seek. Saved quietly in your browser.
+              </p>
+
+              <label for="reflectionInput" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">Write your reflection</label>
+              <textarea id="reflectionInput" class="reflection-textarea" placeholder="Write without editing for an audience..."></textarea>
+
+              <div class="reflection-actions">
+                <div class="reflection-tool-buttons">
+                  <button type="button" class="btn btn-secondary" id="copyReflectionBtn">Copy Markdown</button>
+                  <button type="button" class="btn btn-secondary" id="downloadMarkdownBtn">Download Markdown</button>
+                  <button type="button" class="btn btn-secondary" id="exportJsonBtn">Export JSON</button>
+                  <button type="button" class="btn btn-secondary" id="importJsonTriggerBtn">Import JSON</button>
+                  <input type="file" id="importJsonFileInput" accept="application/json,.json" hidden aria-label="Import a reflection JSON backup" />
+                  <button type="button" class="btn btn-secondary" id="clearReflectionBtn">Clear</button>
+                </div>
+                <a class="reflection-handoff" id="handoffCompanionBtn" href="https://healing-companion-2-359805011857.us-west1.run.app" target="_blank" rel="noopener noreferrer" aria-describedby="reflectionGuidance">Send to Healing Companion ↗</a>
+                <p class="reflection-guidance" id="reflectionGuidance">Your note stays in this browser unless you copy or download it. Choosing the handoff opens the external Healing Companion; the note is included in its URL only after you confirm.</p>
+                <span class="reflection-status" id="reflectionStatus" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
         </div>
-
-        <div class="form-grid">
-          <label for="inquiry-type">
-            Inquiry type *
-            <select id="inquiry-type" name="inquiry-type" required>
-              <option value="">Select an option</option>
-              <option value="product-question">Product question</option>
-              <option value="client-collaboration">Client collaboration</option>
-              <option value="speaking-workshop">Speaking / workshop</option>
-              <option value="media-press">Media / press</option>
-              <option value="general-outreach">General outreach</option>
-            </select>
-          </label>
-          <label for="organization">
-            Organization / brand
-            <input type="text" id="organization" name="organization"
-                   placeholder="Optional" autocomplete="organization" />
-          </label>
-        </div>
-
-        <label for="message">
-          What are you reaching out about? *
-          <textarea id="message" name="message" required
-            placeholder="Tell us about your goals, questions, or how you'd like to connect."></textarea>
-        </label>
-
-        <div class="form-submit-row">
-          <button class="btn btn-primary" type="submit">
-            Begin Conversation →
-          </button>
-        </div>
-      </form>
-    </div>
-
-  </div>
-</section>
-
-</main>
-
-<!-- ══════════════════════════════
-     FOOTER
-══════════════════════════════ -->
-<footer>
-  <div class="container">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <strong>The Student &amp; The Teacher</strong>
-        <p>A refined learning ecosystem brand under Vision:MB.<br>
-           Know thyself — and in knowing, become whole.</p>
       </div>
-      <nav class="footer-links" aria-label="Footer navigation">
-        <a href="#top">Top</a>
-        <a href="#philosophy">Philosophy</a>
-        <a href="#products">Products</a>
-        <a href="#approach">Approach</a>
-        <a href="#testimonials">Voices</a>
-        <a href="#contact">Contact</a>
-        <a href="https://visionmb612.com" target="_blank" rel="noopener noreferrer">Vision:MB ↗</a>
-      </nav>
+    </section>
+
+    <!-- ======================================================================
+         7. THE COLLECTIVE TABLE — VISION:MB ECOSYSTEM (#ecosystem)
+         ====================================================================== -->
+    <section id="ecosystem" class="section-pad">
+      <div class="editorial-shell with-rules">
+        <div class="section-header-narrow reveal">
+          <span class="eyebrow eyebrow-sage">05 · Vision:MB Ecosystem</span>
+          <h2 class="section-heading">Four Pillars Around One Table</h2>
+          <p class="body-muted">
+            <strong>The Student &amp; The Teacher</strong> is the Application pillar within the broader Vision:MB house—connected to visual storytelling, somatic companionship, and nourishing community craft.
+          </p>
+        </div>
+
+        <div class="ecosystem-grid reveal">
+          <article class="eco-col is-current">
+            <div class="eco-top-rule rule-terracotta"></div>
+            <span class="eco-badge">Current Pillar · The Application</span>
+            <span class="eco-role">Curriculum, Decks &amp; Inquiry</span>
+            <h3 class="eco-name">The Student &amp; The Teacher</h3>
+            <p class="body-muted" style="font-size:0.92rem;">
+              Workbooks, card decks, reflective essays, and table practice grounded in humility, boundaries, and shared learning.
+            </p>
+            <div class="eco-links-row">
+              <a href="https://growthbalancedlife-cmd.github.io/student-teacher-visionmb/" target="_blank" rel="noopener noreferrer">Live Page ↗</a>
+              <a href="https://learnerguide.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad ↗</a>
+            </div>
+          </article>
+
+          <article class="eco-col">
+            <div class="eco-top-rule rule-sage"></div>
+            <span class="eco-role">Somatic &amp; Reflective Companion</span>
+            <h3 class="eco-name">Healing Companion</h3>
+            <p class="body-muted" style="font-size:0.92rem;">
+              Guided nervous-system check-ins and reflective dialogue supporting emotional steadiness between study sessions.
+            </p>
+            <div class="eco-links-row">
+              <a href="https://healing-companion-2-359805011857.us-west1.run.app" target="_blank" rel="noopener noreferrer">Open Companion ↗</a>
+            </div>
+          </article>
+
+          <article class="eco-col">
+            <div class="eco-top-rule rule-ochre"></div>
+            <span class="eco-role">Culinary Craft &amp; Gathering</span>
+            <h3 class="eco-name">The D.R.O.P Kitchen</h3>
+            <p class="body-muted" style="font-size:0.92rem;">
+              Nourishing food, intentional hospitality, and table gatherings that honor care and shared presence.
+            </p>
+            <div class="eco-links-row">
+              <a href="https://drop-kitchen-storefront.vercel.app" target="_blank" rel="noopener noreferrer">Storefront ↗</a>
+            </div>
+          </article>
+
+          <article class="eco-col">
+            <div class="eco-top-rule rule-blend"></div>
+            <span class="eco-role">Vision, Visuals &amp; Identity</span>
+            <h3 class="eco-name">Vision:MB &amp; MontyB Studio</h3>
+            <p class="body-muted" style="font-size:0.92rem;">
+              Photography, editorial identity, and creative direction across Minneapolis—where vision makes believers.
+            </p>
+            <div class="eco-links-row">
+              <a href="https://visionmb612.com" target="_blank" rel="noopener noreferrer">Vision:MB ↗</a>
+              <a href="mailto:thestudent.theteacher@gmail.com">Email Studio</a>
+            </div>
+          </article>
+        </div>
+        <figure class="ecosystem-gathering reveal">
+          <img src="assets/visionmb-learning-table.jpg" alt="A diverse group of people gathered around a table with journals and shared food. Text reads: Every person carries knowledge. Every person has more to learn." width="1344" height="756" loading="lazy" decoding="async" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         8. FOUNDER'S LETTER — MONTY BLAYLARK (#founder)
+         ====================================================================== -->
+    <section id="founder" class="section-pad" style="padding-top:1rem;">
+      <div class="editorial-shell with-rules">
+        <div class="founder-spread reveal">
+          <!-- Left: Founder portrait card -->
+          <aside class="founder-colophon-card">
+            <img class="founder-portrait" src="assets/founder-monty-blaylark.jpg" alt="Monty Blaylark seated at a desk in a library" width="895" height="1120" loading="lazy" decoding="async" />
+            <h3 class="founder-name">Monty Blaylark (Monty B.)</h3>
+            <p class="founder-meta">Minneapolis, MN · Founder, Vision:MB</p>
+            <div class="eco-links-row" style="justify-content:center;">
+              <a href="https://visionmb612.com" target="_blank" rel="noopener noreferrer">Vision:MB ↗</a>
+              <a href="mailto:thestudent.theteacher@gmail.com">Email Studio</a>
+            </div>
+          </aside>
+
+          <!-- Right: First-person editorial note -->
+          <div class="founder-letter">
+            <span class="eyebrow eyebrow-ochre">Founder’s Note</span>
+            <h2 class="section-heading" style="margin-bottom:1.5rem;">Why We Built a Table Instead of a Stage</h2>
+            <p>
+              Most spaces built around personal growth hand you a microphone or a megaphone. Someone stands above the room, delivers a polished certainty, and leaves everyone else wondering why their own life still feels unfinished.
+            </p>
+            <p>
+              Vision:MB was built from a quieter conviction: that real formation happens at eye level. Whether I am holding a camera at golden hour, seasoning a pot in the kitchen, studying a chessboard, or tending a morning page, I am reminded that the best work asks us to stay a student long after we begin to teach.
+            </p>
+            <p>
+              <em>The Student &amp; The Teacher</em> is our application house for that posture. Every workbook, somatic card, and essay here is meant to live beside your coffee cup, your garden tools, and your dinner table—unhurried, honest, and sturdy enough to carry into real life.
+            </p>
+            <p class="founder-signature">— Monty Blaylark</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         9. JOIN THE CONVERSATION — THE LEARNING TABLE (#table)
+         ====================================================================== -->
+    <section id="table" class="invitation-band">
+      <div class="double-rule-top" aria-hidden="true"></div>
+      <div class="editorial-shell with-rules">
+        <div class="invitation-inner reveal">
+          <span class="eyebrow eyebrow-ochre">The Learning Table</span>
+          <h2 class="section-heading">Join the Conversation</h2>
+          <p class="body-muted">
+            For product questions, client collaboration, or a thoughtful hello, send a note below or email
+            <a href="mailto:thestudent.theteacher@gmail.com">thestudent.theteacher@gmail.com</a>.
+          </p>
+
+          <form class="table-form" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+            <label for="contactName">Full name *
+              <input class="table-input" type="text" id="contactName" name="name" autocomplete="name" required />
+            </label>
+            <label for="contactEmail">Email address *
+              <input class="table-input" type="email" id="contactEmail" name="email" autocomplete="email" required />
+            </label>
+            <label for="contactSubject">Inquiry type *
+              <select class="table-input" id="contactSubject" name="inquiry-type" required>
+                <option value="">Choose a topic</option>
+                <option value="product-question">Product question</option>
+                <option value="client-collaboration">Client collaboration</option>
+                <option value="speaking-workshop">Speaking or workshop</option>
+                <option value="media-press">Media or press</option>
+                <option value="general-outreach">General outreach</option>
+              </select>
+            </label>
+            <label for="contactOrganization">Organization or brand
+              <input class="table-input" type="text" id="contactOrganization" name="organization" autocomplete="organization" />
+            </label>
+            <label for="contactMessage">Your message *
+              <textarea class="table-input" id="contactMessage" name="message" required></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary">Pull Up a Chair</button>
+          </form>
+
+          <p class="form-confirmation" id="contactStatus" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="double-rule-bottom" aria-hidden="true"></div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       10. FOOTER COLOPHON (Strictly Using Circular Seal Emblem)
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="editorial-shell">
+      <div class="footer-seal">
+        <img class="footer-logo" src="assets/student-teacher-logo.jpg" alt="The Student &amp; The Teacher emblem and wordmark" width="768" height="809" loading="lazy" />
+      </div>
+
+      <p class="footer-motto">“Know Thyself — and in Knowing, Become Whole.”</p>
+
+      <div class="colophon-bar">
+        <span>Minneapolis, MN · visionmb612.com</span>
+        <div class="colophon-links">
+          <a href="#philosophy">Philosophy</a>
+          <a href="#arc">7-Stage Arc</a>
+          <a href="#library">Library</a>
+          <a href="#practice">Daily Practice</a>
+          <a href="#ecosystem">Ecosystem</a>
+          <a href="#founder">Founder</a>
+        </div>
+        <span>© Vision:MB · Vision Makes Believers</span>
+      </div>
     </div>
-    <div class="footer-divider">
-      <span>© 2026 The Student &amp; The Teacher · Vision:MB Ecosystem. All rights reserved.</span>
-      <span>
-        Minneapolis, MN ·
-        <a href="https://visionmb612.com" target="_blank" rel="noopener noreferrer"
-           style="color:inherit;text-decoration:underline;">visionmb612.com</a>
-        ·
-        <a href="https://visionmb612.com/#the-student-teacher" target="_blank" rel="noopener noreferrer"
-           style="color:inherit;text-decoration:underline;">Gumroad Shop ↗</a>
-      </span>
+  </footer>
+
+  <!-- ========================================================================
+       EDITORIAL MODAL FOR LIBRARY "READ INSIDE NOTE"
+       ======================================================================== -->
+  <div class="modal-backdrop" id="workModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Close inside note">&times;</button>
+      <span class="eyebrow eyebrow-sage" id="modalFormat">Format</span>
+      <h3 id="modalTitle" style="font-size:2rem; line-height:1.15; margin-top:0.35rem;">Title</h3>
+      <p class="modal-question" id="modalQuestion">Core Question</p>
+
+      <div class="modal-detail-block">
+        <span class="eyebrow eyebrow-ochre" style="margin-bottom:0.35rem;">Framework Architecture</span>
+        <p class="body-muted" id="modalArchitecture" style="font-size:0.95rem;"></p>
+      </div>
+
+      <div class="modal-detail-block">
+        <span class="eyebrow eyebrow-terracotta" style="margin-bottom:0.35rem;">Ideal Context</span>
+        <p class="body-muted" id="modalContext" style="font-size:0.95rem;"></p>
+      </div>
+
+      <div style="margin-top:1.75rem; display:flex; flex-wrap:wrap; gap:0.75rem;">
+        <a href="#table" class="btn btn-primary" id="modalRequestBtn">Request Edition / Join Waitlist</a>
+        <button class="btn btn-secondary" id="modalDoneBtn">Return to Library</button>
+      </div>
     </div>
   </div>
-</footer>
 
-<!-- ══════════════════════════════
-     JAVASCRIPT
-══════════════════════════════ -->
-<script>
-(function () {
-  'use strict';
+  <!-- ========================================================================
+       JAVASCRIPT — INTERACTIVITY & STATE
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
 
-  const root = document.documentElement;
-
-  /* ── Theme: load saved preference ── */
-  const saved = localStorage.getItem('vmb-theme');
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  let currentTheme = saved || (prefersDark ? 'dark' : 'light');
-  root.setAttribute('data-theme', currentTheme);
-
-  const toggle = document.querySelector('[data-theme-toggle]');
-
-  function syncToggle() {
-    if (!toggle) return;
-    toggle.textContent = currentTheme === 'dark' ? '☀' : '☾';
-    toggle.setAttribute('aria-label',
-      currentTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-  }
-  syncToggle();
-
-  toggle?.addEventListener('click', function () {
-    currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', currentTheme);
-    localStorage.setItem('vmb-theme', currentTheme);
-    syncToggle();
-  });
-
-  /* ── Mobile menu ── */
-  const menuToggle = document.querySelector('.menu-toggle');
-  const nav = document.getElementById('primaryNav');
-
-  menuToggle?.addEventListener('click', function () {
-    const open = nav.classList.toggle('open');
-    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-
-  /* Close menu when a nav link is clicked */
-  nav?.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      nav.classList.remove('open');
-      menuToggle?.setAttribute('aria-expanded', 'false');
-    });
-  });
-
-  /* Close menu on outside click */
-  document.addEventListener('click', function (e) {
-    if (!nav.contains(e.target) && !menuToggle.contains(e.target)) {
-      nav.classList.remove('open');
-      menuToggle?.setAttribute('aria-expanded', 'false');
-    }
-  });
-
-  /* ── Scroll reveal ── */
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
+      const root = document.documentElement;
+      const themeToggle = document.querySelector('[data-theme-toggle]');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      let savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem('vmb-theme');
+      } catch (error) {
+        console.warn('Theme preference could not be read from this browser.', error);
       }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      let currentTheme = savedTheme || (prefersDark ? 'dark' : 'light');
 
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+      function syncThemeToggle() {
+        themeToggle.textContent = currentTheme === 'dark' ? '☼' : '☾';
+        themeToggle.setAttribute('aria-label', currentTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      }
 
-  /* ── Active nav highlight on scroll ── */
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('nav.primary-nav a[href^="#"]');
+      root.setAttribute('data-theme', currentTheme);
+      syncThemeToggle();
 
-  const sectionObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        navLinks.forEach(link => {
-          link.removeAttribute('aria-current');
-          if (link.getAttribute('href') === '#' + entry.target.id) {
-            link.setAttribute('aria-current', 'page');
-          }
+      themeToggle.addEventListener('click', () => {
+        currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', currentTheme);
+        try {
+          localStorage.setItem('vmb-theme', currentTheme);
+        } catch (error) {
+          console.warn('Theme preference could not be saved in this browser.', error);
+        }
+        syncThemeToggle();
+      });
+
+      /* ----------------------------------------------------------------------
+         1. MOBILE MENU DRAWER
+         ---------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = mobileDrawer.classList.toggle('is-open');
+        mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileDrawer.classList.remove('is-open');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         2. SUBTLE SCROLL REVEAL (IntersectionObserver)
+         ---------------------------------------------------------------------- */
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach(el => observer.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+      }
+
+      /* ----------------------------------------------------------------------
+         3. INTERACTIVE 7-STAGE LEARNING ARC
+         ---------------------------------------------------------------------- */
+      const arcStages = [
+        {
+          num: '01',
+          name: 'Foundation',
+          posture: 'Grounded Honesty',
+          question: '“What truth about my current ground am I finally willing to stand on without flinching?”',
+          meaning: 'Every durable house begins with soil inspection, not roof design. Foundation is the quiet decision to name where you actually are—your nervous system, your capacity, and your real motives—before reaching for new language.',
+          ritual: 'Ten minutes of unhurried morning journaling before checking a single screen, naming one honest fact about your energy today.',
+          offering: 'Traumatic Intelligence Suite',
+          offeringFilter: 'workbooks'
+        },
+        {
+          num: '02',
+          name: 'Seeking',
+          posture: 'Humble Curiosity',
+          question: '“Am I asking this question to grow, or to defend a story I already prefer?”',
+          meaning: 'Seeking is disciplined wonder. Rather than collecting hot takes or chasing certainty, we learn to ask cleaner questions—honoring the blind spots that only reveal themselves when ego steps aside.',
+          ritual: 'Playing a slow game of chess or reading two pages from a discipline outside your own, noting one assumption it gently disrupts.',
+          offering: 'Dunning-Kruger Calibration Curriculum',
+          offeringFilter: 'workbooks'
+        },
+        {
+          num: '03',
+          name: 'Receiving',
+          posture: 'Unrehearsed Listening',
+          question: '“What becomes audible when I stop rehearsing my reply while another person speaks?”',
+          meaning: 'Receiving is an active somatic skill. It requires enough internal steadiness to hear feedback, lineage, and lived wisdom without immediately shrinking or defending.',
+          ritual: 'Sharing an unhurried meal with a friend where you ask one follow-up question before offering any advice.',
+          offering: 'The Knowledge & Wisdom Card Deck',
+          offeringFilter: 'decks'
+        },
+        {
+          num: '04',
+          name: 'Integrating',
+          posture: 'Patient Synthesis',
+          question: '“Where does this insight need to live in my body, not just my notebook?”',
+          meaning: 'Information moves quickly; integration moves at the speed of trust. Here we weave philosophy, psychology, and somatic cues into coherent patterns that survive ordinary Tuesday stress.',
+          ritual: 'A twenty-minute quiet walk without headphones, letting one principle settle from concept into felt memory.',
+          offering: 'Identity & Archetype Atlas',
+          offeringFilter: 'books'
+        },
+        {
+          num: '05',
+          name: 'Embodying',
+          posture: 'Clear-Kind-Firm Practice',
+          question: '“Do my daily boundaries match the values I say I honor?”',
+          meaning: 'Embodiment is where private study becomes visible architecture. We practice clarity, capacity, and respectful communication so our lives carry the weight of our words.',
+          ritual: 'Practicing one clear, kind, firm boundary this week—followed by quiet rest rather than over-explaining.',
+          offering: 'The Boundary Blueprint',
+          offeringFilter: 'workbooks'
+        },
+        {
+          num: '06',
+          name: 'Transmitting',
+          posture: 'Stewarded Generosity',
+          question: '“How do I pass on what steadied me without turning my scar into a pedestal?”',
+          meaning: 'Transmitting is communal sharpening. We share what we have actually lived and tested—inviting others into their own agency rather than creating dependence on our voice.',
+          ritual: 'Hosting a small table dialogue around a single Wisdom Card, listening as much as you speak.',
+          offering: 'Dunning-Kruger Calibration Curriculum',
+          offeringFilter: 'facilitator'
+        },
+        {
+          num: '07',
+          name: 'Mastery',
+          posture: 'Return to the Beginner’s Table',
+          question: '“What does my craft still have to teach me now that my hands know the basics?”',
+          meaning: 'Mastery is never a finish line; it is a deeper spiral back into Foundation. The seasoned craftsperson tends the garden, refines the fundamentals, and remains unmistakably teachable.',
+          ritual: 'Tending a garden, repairing something by hand, or revisiting an old notebook to witness how your questions have matured.',
+          offering: 'Polymaths Who Refused to Become Smaller',
+          offeringFilter: 'books'
+        }
+      ];
+
+      const arcTabsEl = document.getElementById('arcTabs');
+      const arcSheetEl = document.getElementById('arcSheet');
+      let activeStageIndex = 0;
+
+      function renderArcTabs() {
+        arcTabsEl.innerHTML = arcStages.map((stage, idx) => `
+          <button
+            class="arc-tab"
+            role="tab"
+            aria-selected="${idx === activeStageIndex}"
+            data-index="${idx}"
+          >
+            <span class="arc-tab-num">${stage.num}</span>
+            <span>${stage.name}</span>
+          </button>
+        `).join('');
+
+        arcTabsEl.querySelectorAll('.arc-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.index);
+            if (idx === activeStageIndex) return;
+            activeStageIndex = idx;
+            updateArcView();
+          });
         });
       }
-    });
-  }, { threshold: 0.4 });
 
-  sections.forEach(s => sectionObserver.observe(s));
+      function renderArcSheet() {
+        const s = arcStages[activeStageIndex];
+        arcSheetEl.innerHTML = `
+          <div class="arc-sheet-top">
+            <h3 class="arc-stage-title">Stage ${s.num} · ${s.name}</h3>
+            <span class="arc-posture-tag">Posture: ${s.posture}</span>
+          </div>
+          <div class="arc-grid">
+            <div>
+              <p class="arc-question">${s.question}</p>
+              <p class="body-muted">${s.meaning}</p>
+            </div>
+            <div class="arc-meta-box">
+              <div>
+                <span class="arc-meta-label">Unhurried Daily Ritual</span>
+                <p class="body-muted" style="font-size:0.93rem;">${s.ritual}</p>
+              </div>
+              <div>
+                <span class="arc-meta-label">Aligned House Offering</span>
+                <a href="#library" class="arc-offering-link" data-jump-filter="${s.offeringFilter}">${s.offering} →</a>
+              </div>
+            </div>
+          </div>
+        `;
 
-  /* ── Form: client-side validation feedback ── */
-  const form = document.getElementById('contactForm');
-  form?.addEventListener('submit', function (e) {
-    const action = form.getAttribute('action');
-    if (action.includes('YOUR_FORM_ID')) {
-      e.preventDefault();
-      alert('Action needed: Replace YOUR_FORM_ID in the form action with your Formspree endpoint to activate submissions. Sign up free at formspree.io.');
-    }
-  });
+        const jumpLink = arcSheetEl.querySelector('.arc-offering-link');
+        if (jumpLink) {
+          jumpLink.addEventListener('click', () => {
+            const filter = jumpLink.dataset.jumpFilter;
+            applyLibraryFilter(filter);
+          });
+        }
+      }
 
-})();
-</script>
+      function updateArcView() {
+        arcTabsEl.querySelectorAll('.arc-tab').forEach((btn, idx) => {
+          btn.setAttribute('aria-selected', String(idx === activeStageIndex));
+        });
+        arcSheetEl.classList.add('is-fading');
+        setTimeout(() => {
+          renderArcSheet();
+          arcSheetEl.classList.remove('is-fading');
+        }, 160);
+      }
 
-<!-- Visually hidden utility for screen readers -->
-<style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0;}</style>
+      renderArcTabs();
+      renderArcSheet();
+
+      /* ----------------------------------------------------------------------
+         4. LIBRARY FILTERING & EDITORIAL MODAL
+         ---------------------------------------------------------------------- */
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const workCards = document.querySelectorAll('.work-card');
+
+      function applyLibraryFilter(category) {
+        filterBtns.forEach(btn => {
+          const isMatch = btn.dataset.filter === category;
+          btn.classList.toggle('is-active', isMatch);
+          btn.setAttribute('aria-selected', String(isMatch));
+        });
+
+        workCards.forEach(card => {
+          const cats = card.dataset.categories.split(' ');
+          const show = category === 'all' || cats.includes(category);
+          card.classList.toggle('is-hidden', !show);
+        });
+      }
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => applyLibraryFilter(btn.dataset.filter));
+      });
+
+      const workDetails = {
+        boundary: {
+          format: 'Workbook · Self-Study & Table Edition',
+          title: 'The Boundary Blueprint',
+          question: '“Where have I been calling silent resentment ‘generosity’?”',
+          architecture: 'Structured across four stepped thresholds—Awareness, Boundaries, Communication, and Respect—paired with Clarity & Capacity audits and Clear-Kind-Firm dialogue scripts.',
+          context: 'Ideal for individuals, partners, and community leaders rebuilding sustainable relational agreements without harshness or guilt.',
+          primaryUrl: 'https://learnerguide.gumroad.com',
+          primaryLabel: 'Browse Gumroad Catalog'
+        },
+        traumatic: {
+          format: 'Somatic Curriculum Suite',
+          title: 'Traumatic Intelligence Suite',
+          question: '“What is my nervous system trying to protect right now, and what does it need to feel safe enough to soften?”',
+          architecture: 'Built on the 5-Arc Somatic Sequence (Recognize, Regulate, Reframe, Reclaim, Reconnect), Window of Tolerance mapping, and the Floor · Breath · Vision daily reset.',
+          context: 'Designed for grounded personal study, coaching circles, and educators seeking trauma-informed literacy free of clinical jargon.',
+          primaryUrl: 'https://healing-companion-2-359805011857.us-west1.run.app',
+          primaryLabel: 'Open Healing Companion'
+        },
+        deck: {
+          format: 'Tactile Card Series · 7-Stage Deck',
+          title: 'The Knowledge & Wisdom Card Deck',
+          question: '“What single principle, practiced honestly today, would change the tone of my week?”',
+          architecture: '2:3 letterpress-inspired cards organized across all seven stages of the Learning Arc, each pairing a concise Wisdom Principle with an actionable Daily Practice.',
+          context: 'Built for morning desk rituals, dinner table conversation, mentorship check-ins, and facilitator warm-ups.',
+          primaryUrl: 'https://learnerguide.gumroad.com',
+          primaryLabel: 'Browse Gumroad Catalog'
+        },
+        calibration: {
+          format: 'Workbook + Dark Facilitator Edition',
+          title: 'Dunning-Kruger Calibration Curriculum',
+          question: '“Where has my confidence outpaced my evidence—and where has my hesitation disguised real readiness?”',
+          architecture: 'A dual-edition system pairing the Warm White Learner Workbook with the Deep Charcoal Facilitator Manual, using concentric calibration rings and metacognitive check-ins.',
+          context: 'Created for study cohorts, leadership teams, and self-directed learners committed to intellectual humility.',
+          primaryUrl: 'https://learnerguide.gumroad.com',
+          primaryLabel: 'Browse Gumroad Catalog'
+        },
+        polymaths: {
+          format: 'Editorial Book',
+          title: 'Polymaths Who Refused to Become Smaller',
+          question: '“What happens when we stop amputating our curiosity to fit a single job title?”',
+          architecture: 'Essays and historical portraits weaving philosophy, cognitive psychology, scripture, visual craft, and culinary tradition into a unified model of embodied polymathy.',
+          context: 'For multidisciplinary thinkers, makers, and lifelong students reclaiming the wholeness of their curiosity.',
+          primaryUrl: 'https://visionmb612.com',
+          primaryLabel: 'Visit Vision:MB'
+        },
+        atlas: {
+          format: 'Field Guide & Reflective Atlas',
+          title: 'Identity & Archetype Atlas',
+          question: '“Which parts of my story did I inherit, which did I build for survival, and which am I ready to author?”',
+          architecture: 'A nine-point compass mandala mapping lineage, inner narrative, shadow patterns, and embodied wholeness through visual cartography and journaling spreads.',
+          context: 'Well-suited for seasonal retreats, sabbatical reflection, and deep autobiographical study.',
+          primaryUrl: 'https://growthbalancedlife-cmd.github.io/student-teacher-visionmb/',
+          primaryLabel: 'Open Live Site'
+        },
+        'language-of-truth': {
+          format: 'Editorial Book · Voice, Poetry & Discernment',
+          title: 'The Language of Truth',
+          question: '“Do my spoken and written words match the quiet honesty of my life—or am I using eloquence to avoid the real point?”',
+          architecture: 'An unhurried study of spoken and written truth, poetic restraint, conscious voice, and lived discernment—examining how tone, silence, and word choice shape trust over time.',
+          context: 'Written for writers, speakers, mentors, and everyday seekers learning to speak plainly, listen deeply, and stand behind every sentence.',
+          primaryUrl: 'mailto:thestudent.theteacher@gmail.com?subject=The%20Language%20of%20Truth',
+          primaryLabel: 'Ask about this title'
+        }
+      };
+
+      const workModal = document.getElementById('workModal');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+      const modalDoneBtn = document.getElementById('modalDoneBtn');
+      const modalRequestBtn = document.getElementById('modalRequestBtn');
+
+      function openWorkModal(id) {
+        const data = workDetails[id];
+        if (!data) return;
+        document.getElementById('modalFormat').textContent = data.format;
+        document.getElementById('modalTitle').textContent = data.title;
+        document.getElementById('modalQuestion').textContent = data.question;
+        document.getElementById('modalArchitecture').textContent = data.architecture;
+        document.getElementById('modalContext').textContent = data.context;
+        const destination = data.primaryUrl || '#table';
+        const opensExternalPage = /^https?:\/\//i.test(destination);
+        modalRequestBtn.href = destination;
+        modalRequestBtn.textContent = data.primaryLabel || 'Request Edition / Join Waitlist';
+        if (opensExternalPage) {
+          modalRequestBtn.target = '_blank';
+          modalRequestBtn.rel = 'noopener noreferrer';
+        } else {
+          modalRequestBtn.removeAttribute('target');
+          modalRequestBtn.removeAttribute('rel');
+        }
+        workModal.classList.add('is-open');
+        modalCloseBtn.focus();
+      }
+
+      function closeWorkModal() {
+        workModal.classList.remove('is-open');
+      }
+
+      document.querySelectorAll('.work-trigger').forEach(btn => {
+        btn.addEventListener('click', () => openWorkModal(btn.dataset.workId));
+      });
+
+      modalCloseBtn.addEventListener('click', closeWorkModal);
+      modalDoneBtn.addEventListener('click', closeWorkModal);
+      modalRequestBtn.addEventListener('click', closeWorkModal);
+      workModal.addEventListener('click', (e) => {
+        if (e.target === workModal) closeWorkModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && workModal.classList.contains('is-open')) {
+          closeWorkModal();
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         5. INTERACTIVE DAILY PRACTICE STUDIO (7 WISDOM CARDS + SOMATIC + PAD)
+         ---------------------------------------------------------------------- */
+      const wisdomCards = [
+        {
+          id: 'card-01',
+          stageLabel: 'SECTION 1 · FOUNDATION · CARD 01',
+          title: 'Know Why You Seek',
+          frontArtwork: true,
+          principle: 'Before you pursue any knowledge, root yourself in the WHY behind your seeking. Knowledge sought from love and purpose produces wisdom.',
+          prompt: 'Write three sentences beginning with “I am learning this because…” Read them aloud and feel which one is deepest and truest.'
+        },
+        {
+          id: 'card-02',
+          stageLabel: 'SECTION 2 · SEEKING · CARD 02',
+          title: 'Ask What the Question Protects',
+          principle: 'Sometimes we ask for more information to delay a simple act of courage. Honest inquiry inspects the seeker as gently as the subject.',
+          prompt: 'Identify one decision you have been researching for weeks. What is the smallest honest step you already have enough evidence to take?'
+        },
+        {
+          id: 'card-03',
+          stageLabel: 'SECTION 3 · RECEIVING · CARD 03',
+          title: 'Listen Without Rehearsing',
+          principle: 'You cannot receive what you are already arguing with in your head. Presence is the highest form of intellectual hospitality.',
+          prompt: 'In your next meaningful conversation, pause for two full breaths after the other person finishes speaking before offering your own words.'
+        },
+        {
+          id: 'card-04',
+          stageLabel: 'SECTION 4 · INTEGRATING · CARD 04',
+          title: 'Honor the Body’s Pace',
+          principle: 'Insight travels at the speed of thought; transformation travels at the speed of the nervous system. Never rush what is still taking root.',
+          prompt: 'Notice where your body feels tight or hurried today. Name one commitment you can slow down by ten percent without losing its integrity.'
+        },
+        {
+          id: 'card-05',
+          stageLabel: 'SECTION 5 · EMBODYING · CARD 05',
+          title: 'Boundaries as Guidelines for Respect',
+          principle: 'Boundaries are not walls built in anger; they are clear, kind, firm guidelines that make lasting generosity possible.',
+          prompt: 'Draft one clear, kind, firm sentence that protects your capacity this week—without adding an apology or a lengthy justification.'
+        },
+        {
+          id: 'card-06',
+          stageLabel: 'SECTION 6 · TRANSMITTING · CARD 06',
+          title: 'Teach From the Scar, Not the Pedestal',
+          principle: 'People rarely trust perfection, but they recognize lived steadiness. Share what has actually held you up in difficult weather.',
+          prompt: 'Recall a lesson you learned the hard way. How could you share its essence as a gentle invitation rather than a lecture?'
+        },
+        {
+          id: 'card-07',
+          stageLabel: 'SECTION 7 · MASTERY · CARD 07',
+          title: 'Return to the Beginner’s Table',
+          principle: 'The best teacher is always still a student. Mastery is measured not by how much you know, but by how cleanly you remain teachable.',
+          prompt: 'Name one craft, relationship, or habit you know well—and write down one fresh beginner’s question you can bring to it today.'
+        }
+      ];
+
+      let currentCardIndex = 0;
+      const wisdomCardEl = document.getElementById('wisdomCard');
+      const cardStageLabel = document.getElementById('cardStageLabel');
+      const cardTitle = document.getElementById('cardTitle');
+      const cardPrinciple = document.getElementById('cardPrinciple');
+      const cardPrompt = document.getElementById('cardPrompt');
+      const drawCardBtn = document.getElementById('drawCardBtn');
+      const flipCardBtn = document.getElementById('flipCardBtn');
+      const reflectionInput = document.getElementById('reflectionInput');
+      const reflectionPromptEcho = document.getElementById('reflectionPromptEcho');
+      const reflectionStatus = document.getElementById('reflectionStatus');
+      const copyReflectionBtn = document.getElementById('copyReflectionBtn');
+      const downloadMarkdownBtn = document.getElementById('downloadMarkdownBtn');
+      const exportJsonBtn = document.getElementById('exportJsonBtn');
+      const importJsonTriggerBtn = document.getElementById('importJsonTriggerBtn');
+      const importJsonFileInput = document.getElementById('importJsonFileInput');
+      const clearReflectionBtn = document.getElementById('clearReflectionBtn');
+      const handoffCompanionBtn = document.getElementById('handoffCompanionBtn');
+      const companionBaseUrl = 'https://healing-companion-2-359805011857.us-west1.run.app';
+      const maxHandoffCharacters = 1200;
+
+      function getStorageKey(cardId) {
+        return 'visionmb_reflection_' + cardId;
+      }
+
+      function buildMarkdownPayload(card, reflection) {
+        return `# ${card.title}\n\n**${card.stageLabel}**\n\n## Reflection prompt\n${card.prompt}\n\n## My reflection\n${reflection || '_No reflection written yet._'}\n`;
+      }
+
+      function downloadFile(filename, contents, mimeType) {
+        const url = URL.createObjectURL(new Blob([contents], { type: mimeType }));
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        try {
+          link.click();
+        } finally {
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+      }
+
+      function updateCompanionHandoffLink() {
+        const card = wisdomCards[currentCardIndex];
+        const url = new URL(companionBaseUrl);
+        url.searchParams.set('source', 'student-teacher-visionmb');
+        url.searchParams.set('card', card.title);
+        url.searchParams.set('stage', card.stageLabel);
+        handoffCompanionBtn.href = url.toString();
+      }
+
+      function loadCard(index) {
+        const card = wisdomCards[index];
+        wisdomCardEl.classList.toggle('has-front-artwork', Boolean(card.frontArtwork));
+        cardStageLabel.textContent = card.stageLabel;
+        cardTitle.textContent = card.title;
+        cardPrinciple.textContent = card.principle;
+        cardPrompt.textContent = card.prompt;
+        reflectionPromptEcho.textContent = `Linked to Card 0${index + 1} — ${card.title}. Saved quietly in your browser.`;
+
+        try {
+          const saved = localStorage.getItem(getStorageKey(card.id)) || '';
+          reflectionInput.value = saved;
+          reflectionStatus.textContent = '';
+        } catch (error) {
+          reflectionInput.value = '';
+          reflectionStatus.textContent = 'Browser storage is unavailable; copy your reflection to keep it.';
+          console.warn('Saved reflection could not be read from this browser.', error);
+        }
+        updateCompanionHandoffLink();
+      }
+
+      drawCardBtn.addEventListener('click', () => {
+        wisdomCardEl.classList.add('is-switching');
+        setTimeout(() => {
+          currentCardIndex = (currentCardIndex + 1) % wisdomCards.length;
+          wisdomCardEl.setAttribute('data-side', 'front');
+          flipCardBtn.textContent = 'Flip Card Back';
+          loadCard(currentCardIndex);
+          wisdomCardEl.classList.remove('is-switching');
+        }, 180);
+      });
+
+      flipCardBtn.addEventListener('click', () => {
+        const isFront = wisdomCardEl.getAttribute('data-side') === 'front';
+        wisdomCardEl.classList.add('is-switching');
+        setTimeout(() => {
+          wisdomCardEl.setAttribute('data-side', isFront ? 'back' : 'front');
+          flipCardBtn.textContent = isFront ? 'View Card Front' : 'Flip Card Back';
+          wisdomCardEl.classList.remove('is-switching');
+        }, 160);
+      });
+
+      reflectionInput.addEventListener('input', () => {
+        const card = wisdomCards[currentCardIndex];
+        try {
+          localStorage.setItem(getStorageKey(card.id), reflectionInput.value);
+          reflectionStatus.textContent = 'Saved quietly.';
+        } catch (error) {
+          reflectionStatus.textContent = 'This browser could not save your reflection; copy it to keep a note.';
+          console.warn('Reflection could not be saved in this browser.', error);
+        }
+        updateCompanionHandoffLink();
+      });
+
+      copyReflectionBtn.addEventListener('click', async () => {
+        const text = reflectionInput.value.trim();
+        if (!text) {
+          reflectionStatus.textContent = 'Write a few lines first to copy.';
+          return;
+        }
+        const card = wisdomCards[currentCardIndex];
+        try {
+          const markdown = buildMarkdownPayload(card, text);
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(markdown);
+          } else {
+            const tempArea = document.createElement('textarea');
+            tempArea.value = markdown;
+            tempArea.setAttribute('readonly', '');
+            tempArea.style.position = 'fixed';
+            tempArea.style.opacity = '0';
+            document.body.appendChild(tempArea);
+            let copied = false;
+            try {
+              tempArea.select();
+              copied = document.execCommand('copy');
+            } finally {
+              tempArea.remove();
+            }
+            if (!copied) throw new Error('Clipboard copy was rejected by the browser.');
+          }
+          reflectionStatus.textContent = 'Markdown copied to clipboard.';
+        } catch (error) {
+          reflectionStatus.textContent = 'Unable to copy automatically; use Download Markdown instead.';
+          console.warn('Reflection could not be copied to the clipboard.', error);
+        }
+      });
+
+      downloadMarkdownBtn.addEventListener('click', () => {
+        const card = wisdomCards[currentCardIndex];
+        try {
+          downloadFile(`reflection-${card.id}.md`, buildMarkdownPayload(card, reflectionInput.value.trim()), 'text/markdown;charset=utf-8');
+          reflectionStatus.textContent = `Downloaded reflection-${card.id}.md`;
+        } catch (error) {
+          reflectionStatus.textContent = 'Markdown download failed; try copying the reflection instead.';
+          console.warn('Reflection Markdown could not be downloaded.', error);
+        }
+      });
+
+      exportJsonBtn.addEventListener('click', () => {
+        try {
+          const entries = {};
+          wisdomCards.forEach(card => {
+            entries[card.id] = {
+              stageLabel: card.stageLabel,
+              title: card.title,
+              reflection: localStorage.getItem(getStorageKey(card.id)) || ''
+            };
+          });
+          const backup = {
+            ecosystem: 'Vision:MB',
+            app: 'The Student & The Teacher',
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            entries
+          };
+          downloadFile('student-teacher-reflections-backup.json', JSON.stringify(backup, null, 2), 'application/json;charset=utf-8');
+          reflectionStatus.textContent = 'Exported a JSON backup of all card reflections.';
+        } catch (error) {
+          reflectionStatus.textContent = 'JSON backup failed; this browser could not read or download your saved notes.';
+          console.warn('Reflection JSON backup could not be created.', error);
+        }
+      });
+
+      importJsonTriggerBtn.addEventListener('click', () => {
+        importJsonFileInput.click();
+      });
+
+      importJsonFileInput.addEventListener('change', async (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+
+        try {
+          const parsed = JSON.parse(await file.text());
+          const sourceEntries = parsed && typeof parsed === 'object' && parsed.entries && typeof parsed.entries === 'object'
+            ? parsed.entries
+            : parsed;
+          if (!sourceEntries || typeof sourceEntries !== 'object' || Array.isArray(sourceEntries)) {
+            throw new Error('The backup must contain an object of card entries.');
+          }
+
+          const entriesToImport = wisdomCards.reduce((entries, card) => {
+            const record = sourceEntries[card.id];
+            const reflection = typeof record === 'string'
+              ? record
+              : record && typeof record.reflection === 'string'
+                ? record.reflection
+                : null;
+            if (reflection !== null) entries.push({ card, reflection });
+            return entries;
+          }, []);
+
+          if (entriesToImport.length === 0) {
+            reflectionStatus.textContent = 'No matching card entries found in this JSON file.';
+            return;
+          }
+
+          if (!window.confirm(`Import ${entriesToImport.length} reflection(s)? Matching saved notes on this device will be replaced.`)) {
+            reflectionStatus.textContent = 'Import canceled; saved notes were not changed.';
+            return;
+          }
+
+          let importedCount = 0;
+          try {
+            entriesToImport.forEach(entry => {
+              localStorage.setItem(getStorageKey(entry.card.id), entry.reflection);
+              importedCount += 1;
+            });
+          } catch (error) {
+            loadCard(currentCardIndex);
+            reflectionStatus.textContent = `Import stopped after ${importedCount} note(s); some matching notes may already have been replaced.`;
+            console.warn('Reflection JSON import was only partially applied.', error);
+            return;
+          }
+
+          loadCard(currentCardIndex);
+          reflectionStatus.textContent = `Imported ${importedCount} card reflection(s).`;
+        } catch (error) {
+          reflectionStatus.textContent = 'Could not read this JSON backup; choose a valid Student & The Teacher backup file.';
+          console.warn('Reflection JSON backup could not be imported.', error);
+        } finally {
+          importJsonFileInput.value = '';
+        }
+      });
+
+      handoffCompanionBtn.addEventListener('click', (event) => {
+        const reflection = reflectionInput.value.trim();
+        if (!reflection) return;
+        const contentDescription = reflection.length > maxHandoffCharacters
+          ? `Only the first ${maxHandoffCharacters} of ${reflection.length} characters will be included.`
+          : `Your ${reflection.length}-character reflection will be included.`;
+        const confirmed = window.confirm(
+          `This opens the external Healing Companion. ${contentDescription} The receiving service may process URL data. Continue?`
+        );
+        if (!confirmed) {
+          event.preventDefault();
+          return;
+        }
+        const url = new URL(handoffCompanionBtn.href);
+        url.searchParams.set('reflection', reflection.slice(0, maxHandoffCharacters));
+        handoffCompanionBtn.href = url.toString();
+        setTimeout(updateCompanionHandoffLink, 0);
+      });
+
+      clearReflectionBtn.addEventListener('click', () => {
+        const card = wisdomCards[currentCardIndex];
+        reflectionInput.value = '';
+        try {
+          localStorage.removeItem(getStorageKey(card.id));
+          reflectionStatus.textContent = 'Reflection cleared.';
+        } catch (error) {
+          reflectionStatus.textContent = 'The text was cleared, but the saved reflection could not be removed from this browser.';
+          console.warn('Saved reflection could not be removed from this browser.', error);
+        }
+        updateCompanionHandoffLink();
+      });
+
+      loadCard(0);
+
+      /* Somatic Grounding Guide: Floor · Breath · Vision */
+      const groundingCopy = {
+        floor: '<strong>Floor:</strong> Let your shoulders drop a half-inch. Notice the exact points where your feet or seat meet the ground supporting you right now.',
+        breath: '<strong>Breath:</strong> No need to force a deep inhale. Simply lengthen one slow, unhurried exhale until your jaw softens.',
+        vision: '<strong>Vision:</strong> Lift your eyes from the screen for three seconds. Widen your gaze to notice two calm, ordinary objects in the room around you.'
+      };
+
+      const groundingBtns = document.querySelectorAll('.grounding-btn');
+      const groundingReadout = document.getElementById('groundingReadout');
+
+      groundingBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const step = btn.dataset.step;
+          groundingBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+          groundingReadout.innerHTML = groundingCopy[step];
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         6. LEARNING TABLE NEWSLETTER FORM
+         ---------------------------------------------------------------------- */
+      const contactForm = document.getElementById('contactForm');
+      const contactStatus = document.getElementById('contactStatus');
+
+      contactForm.addEventListener('submit', (event) => {
+        if (contactForm.action.includes('YOUR_FORM_ID')) {
+          event.preventDefault();
+          contactStatus.style.color = 'var(--warm-terracotta)';
+          contactStatus.textContent = 'The contact form is not active yet. Email thestudent.theteacher@gmail.com or configure its Formspree endpoint.';
+          return;
+        }
+
+        if (!contactForm.reportValidity()) {
+          event.preventDefault();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

@@ -6,27 +6,29 @@ A premium learning and transformation brand within the [Vision:MB](https://visio
 
 ## 🌐 Live Site
 
-Deploy `index.html` to any static host (GitHub Pages, Netlify, Vercel).
+Deploy `index.html` and the adjacent `assets/` directory to any static host (GitHub Pages, Netlify, Vercel).
 
 **GitHub Pages URL:**
 https://growthbalancedlife-cmd.github.io/student-teacher-visionmb/
 
 ## 📦 What's Inside
 
-- `index.html` — Full brand landing page (single file, zero dependencies)
+- `index.html` — Responsive editorial landing page with no JavaScript package dependencies
+- `assets/` — Optimized local brand marks, publication covers, portraits, and practice imagery; keep this directory beside `index.html`
 
 ## ✨ Features
 
-- **9 brand images** — Hero, philosophy section, and all 7 product cards
-- **ENFJ Voice System** — Featured collection with Prompt Pack, Companion & Assistant
-- **7 product cards** — The ENFJ Pack, Reflective Learning Guides, Custom Insight Offerings, The Boundary Blueprint, Traumatic Intelligence, The Self Compassion Protocol, The Healing Companion App
+- **Editorial landing page** — Philosophy, seven-stage learning arc, filtered curriculum library, daily practice, ecosystem, founder's note, and contact invitation
+- **Local brand imagery** — Logo and founder portrait, twelve supplied publication covers including Reflective Learning Guides, the Healing Companion App, Self Compassion Protocol, Custom Insight Offerings, and Identity & Archetype Atlas, an ENFJ Voice System banner, and the Four Pillars gathering image
+- **Product library** — Filterable books, workbooks, suites, decks, and digital tools, including the user-supplied *The Language of Truth* addition
+- **ENFJ Voice System** — Featured Prompt Pack, Companion, and Assistant collection
+- **Daily practice tools** — Interactive wisdom cards with supplied Card 01 front artwork, somatic grounding, and browser-local reflection notes with Markdown copy/download and JSON backup/restore
+- **Reflection handoff** — Opens the external Healing Companion only after a click; reflection text is sent in the URL only after a confirmation and is limited to 1,200 characters
 - **Dark / Light mode** — Toggle with localStorage persistence
-- **Sticky navigation** — Scroll-aware active states
-- **Mobile responsive** — Hamburger menu, fluid typography, adaptive grid
-- **Scroll reveal animations** — IntersectionObserver powered
+- **Sticky responsive navigation** — Mobile drawer and scroll-aware active states
 - **Contact form** — Formspree-ready (see setup below)
-- **SEO optimized** — Open Graph, Twitter Card, canonical URL meta tags
-- **Accessibility** — Skip link, ARIA labels, focus-visible styles, reduced motion support
+- **SEO metadata** — Open Graph and canonical URL tags
+- **Accessibility** — Skip link, ARIA labels, focus-visible styles, and reduced-motion support
 
 ## 🛠️ Setup
 
@@ -43,23 +45,29 @@ Sign up free at [formspree.io](https://formspree.io), create a form, and replace
 3. Save — your site will be live at:
    `https://growthbalancedlife-cmd.github.io/student-teacher-visionmb/`
 
-### 3. Update Gumroad Links
-When individual product Gumroad URLs are live, replace the `visionmb612.com/#the-student-teacher` hrefs with direct product links.
+### 3. Product Links
+The page uses the supplied live Gumroad catalog and direct ENFJ Prompt Pack URL. Other offerings link to the catalog or inquiry path rather than implying an unverified product-specific listing.
 
 ## 🎨 Brand
 
 | Token | Value |
 |---|---|
-| Primary | `#7a4b1f` (warm brown) |
-| Accent | `#c8a15a` (burnished gold) |
-| Background | `#f7f3ed` (parchment cream) |
+| Background | `#F8F6F1` (warm cream) |
+| Ink | `#24231F` (charcoal) |
+| Primary accent | `#B86B4B` (terracotta) |
+| Gold accent | `#C49A45` (ochre) |
+| Supporting neutral | `#77756F` (stone gray) |
 | Display font | Cormorant Garamond |
-| Body font | Manrope |
+| Body font | DM Sans |
 
 ## 🔗 Links
 
 - **Vision:MB Ecosystem** — [visionmb612.com](https://visionmb612.com)
-- **ENFJ Voice System** — [visionmb612.com/#the-student-teacher](https://visionmb612.com/#the-student-teacher)
+- **Live site** — [growthbalancedlife-cmd.github.io/student-teacher-visionmb](https://growthbalancedlife-cmd.github.io/student-teacher-visionmb/)
+- **Gumroad catalog** — [learnerguide.gumroad.com](https://learnerguide.gumroad.com)
+- **ENFJ Prompt Pack** — [learnerguide.gumroad.com/l/enfj-prompt-pack](https://learnerguide.gumroad.com/l/enfj-prompt-pack)
+- **Healing Companion** — [healing-companion app](https://healing-companion-2-359805011857.us-west1.run.app)
+- **D.R.O.P Kitchen** — [drop-kitchen-storefront.vercel.app](https://drop-kitchen-storefront.vercel.app)
 - **Contact** — thestudent.theteacher@gmail.com
 
 ---
