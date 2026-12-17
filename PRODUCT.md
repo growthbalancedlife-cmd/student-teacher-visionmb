@@ -27,10 +27,10 @@ People engage with digital workbooks, guided practices, card-deck concepts, and 
 - The filterable library presents The Boundary Blueprint, Traumatic Intelligence Suite, The Knowledge & Wisdom Card Deck, Dunning-Kruger Calibration Curriculum, Polymaths Who Refused to Become Smaller, Identity & Archetype Atlas, The Language of Truth, The ENFJ Pack, Reflective Learning Guides, Custom Insight Offerings, The Self Compassion Protocol, and The Healing Companion App.
 - The ENFJ Voice System is a featured collection of prompt, companion, and assistant tools.
 - The supplied reference includes a seven-stage learning arc, a filtered publication library, daily wisdom-card and grounding interactions, ecosystem information, and a founder's note.
-- Reflection notes remain in browser storage by default and can be copied or downloaded as Markdown, or backed up/restored as JSON. External handoff to Healing Companion requires a user confirmation before reflection text is added to the URL.
+- Reflection notes remain in browser storage by default and can be copied or downloaded as Markdown, or backed up/restored as JSON. The Healing Companion opens without reflection or card details in its URL; people can explicitly copy a note for manual pasting.
 - Links use verified ecosystem destinations and the supplied Gumroad catalog/direct ENFJ Prompt Pack URL; generic catalog links should not be presented as product-specific purchase pages.
-- The current site is a single static `index.html` with no project dependencies. Preserve its product information, contact form, and light/dark theme toggle during the redesign.
-- The contact form uses a placeholder Formspree endpoint and requires configuration before it can submit to a live service.
+- The current site is a static `index.html` with no project dependencies. Preserve its product information, prefilled email form, and light/dark theme toggle during the redesign.
+- The contact form opens a prefilled email draft; the visitor's entered message remains in the form if no email app opens.
 
 ## Brand Commitments
 

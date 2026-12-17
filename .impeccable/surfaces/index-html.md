@@ -23,13 +23,13 @@ related_targets: []
 ## Constraints
 - Follow the user-supplied editorial reference's staged reading path and use the uploaded logo and palette.
 - Preserve the established palette, existing images, light/dark theme switch, and contact form. Incorporate only new content and links supplied in the latest export; exclude all image-placement notes and placeholder paths from the rendered app.
-- Do not imply that generic Gumroad catalog links are product-specific listings or that the static contact form is live.
-- The static contact form endpoint is still a placeholder; do not imply that live submissions are enabled.
+- Do not imply that generic Gumroad catalog links are product-specific listings or that the email-draft contact form sends automatically.
+- Reflection and card data must never be attached to the Healing Companion URL.
 
 ## Direction and memorable moment
 - Direction: A printed editorial learning house that moves from shared philosophy through curriculum and practice toward a conversation at the table.
 - Memorable moment: The gold brand mark sits above the repeated “Everyone Has Something to Learn / Teach” headline; the featured works retain their full cover art, while the founder's note pairs the first-person letter with a portrait.
 
 ## Unresolved decisions
-- Configure the live Formspree endpoint before launch.
+- Configure and verify a server-backed contact endpoint only if automatic submissions are needed.
 - Confirm any product-specific storefront URLs when they become available; the supplied generic catalog remains the only verified destination for offerings without a direct listing.
