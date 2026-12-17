@@ -13,12 +13,13 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
   <title>The Student &amp; The Teacher — Vision:MB · The Application</title>
   <meta name="description" content="Explore The Student &amp; The Teacher: reflective learning resources, guided practice, and shared inquiry within the Vision:MB ecosystem." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://visionmb612.com" />
+  <meta property="og:url" content="https://growthbalancedlife-cmd.github.io/student-teacher-visionmb/" />
   <meta property="og:title" content="The Student &amp; The Teacher | Vision:MB" />
   <meta property="og:description" content="Reflective learning resources, guided practice, and shared inquiry for people who are both student and teacher." />
-  <meta property="og:image" content="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/3963db62-c85c-4778-9fa0-e920311e021b.png" />
+  <meta property="og:image" content="https://growthbalancedlife-cmd.github.io/student-teacher-visionmb/assets/visionmb-learning-table.jpg" />
+  <meta property="og:image:alt" content="A diverse group gathered around a table for shared learning and reflection." />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="canonical" href="https://visionmb612.com" />
+  <link rel="canonical" href="https://growthbalancedlife-cmd.github.io/student-teacher-visionmb/" />
   <link rel="preload" as="image" href="assets/student-teacher-logo.jpg" />
 
   <!-- Google Fonts: Cormorant Garamond & DM Sans -->
@@ -93,6 +94,23 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
     :focus-visible {
       outline: 2px solid var(--warm-terracotta);
       outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 10001;
+      padding: 0.65rem 1rem;
+      transform: translateY(-180%);
+      background: var(--warm-white);
+      border: 1px solid var(--hairline-strong);
+      color: var(--deep-charcoal);
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
     }
 
     /* Subtle Unbleached Fine-Paper Grain Overlay */
@@ -328,6 +346,13 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
       color: var(--deep-charcoal);
     }
 
+    .nav-links a[aria-current="location"] {
+      color: var(--deep-charcoal);
+      text-decoration: underline;
+      text-decoration-color: var(--warm-terracotta);
+      text-underline-offset: 0.35em;
+    }
+
     .nav-actions {
       display: none;
       align-items: center;
@@ -407,6 +432,10 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
       display: block;
       padding: 0.35rem 0;
       border-bottom: 1px solid var(--hairline);
+    }
+
+    .mobile-drawer a[aria-current="location"] {
+      color: var(--warm-terracotta);
     }
 
     /* ==========================================================================
@@ -771,6 +800,12 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
       padding-bottom: 0.75rem;
     }
 
+    .filter-results {
+      margin: -1.75rem 0 1.5rem;
+      color: var(--muted-stone);
+      font-size: 0.82rem;
+    }
+
     .filter-btn {
       background: none;
       border: none;
@@ -1068,6 +1103,10 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
       display: none;
     }
 
+    html[data-theme="dark"] .wisdom-card.has-front-artwork .card-front-artwork {
+      filter: brightness(0.82) contrast(1.05);
+    }
+
     .wisdom-card[data-side="front"] .card-face-back {
       display: none;
     }
@@ -1205,16 +1244,30 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
     }
 
     .card-controls {
-      display: flex;
-      gap: 0.75rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 0.5rem;
       margin-top: 1rem;
-      justify-content: center;
     }
 
     .card-controls .btn {
-      flex: 1;
-      padding: 0.7rem 0.9rem;
-      font-size: 0.75rem;
+      min-width: 0;
+      padding: 0.7rem 0.45rem;
+      font-size: 0.7rem;
+    }
+
+    .card-counter {
+      color: var(--muted-stone);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    #flipCardBtn {
+      grid-column: 1 / -1;
     }
 
     /* Right Column: Grounding + Reflection Pad */
@@ -1325,18 +1378,62 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
     }
 
     .reflection-handoff {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--warm-terracotta);
       color: var(--deep-charcoal);
+      cursor: pointer;
       font-size: 0.78rem;
       font-weight: 600;
       letter-spacing: 0.08em;
-      text-decoration: none;
       text-transform: uppercase;
-      border-bottom: 1px solid var(--warm-terracotta);
       padding-bottom: 3px;
+      font-family: var(--font-sans);
     }
 
     .reflection-handoff:hover {
       color: var(--warm-terracotta);
+    }
+
+    .handoff-confirmation {
+      max-width: 64ch;
+      padding: 1rem;
+      border: 1px solid var(--hairline);
+      background: var(--warm-alabaster);
+    }
+
+    .handoff-confirmation[hidden] {
+      display: none;
+    }
+
+    .handoff-confirmation p {
+      color: var(--deep-charcoal);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .handoff-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin-top: 0.85rem;
+    }
+
+    .handoff-actions .btn {
+      padding: 0.6rem 0.85rem;
+      font-size: 0.73rem;
+    }
+
+    .handoff-open-link {
+      color: var(--deep-charcoal);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-decoration-color: var(--warm-terracotta);
+      text-underline-offset: 0.25em;
+      text-transform: uppercase;
     }
 
     .reflection-status {
@@ -1624,7 +1721,7 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
       aspect-ratio: 16 / 9;
       margin: 0 0 1.75rem;
       overflow: hidden;
-      background: #071321;
+      background: var(--deep-charcoal);
     }
 
     .enfj-collection-banner {
@@ -1836,6 +1933,7 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#top">Skip to content</a>
 
   <!-- Subtle Unbleached Paper Grain Overlay (opacity 0.025, pointer-events: none) -->
   <svg class="paper-grain" aria-hidden="true">
@@ -1852,54 +1950,54 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
       <!-- PRIMARY LOGO: Torch & S Monogram (USED ONLY IN HEADER & HERO) -->
       <g id="logo-torch-s">
         <!-- Thin broken compass ring -->
-        <path d="M 50 7 A 43 43 0 0 1 93 50" fill="none" stroke="#C49A45" stroke-width="1.25" stroke-dasharray="56 12" />
-        <path d="M 93 50 A 43 43 0 0 1 50 93" fill="none" stroke="#C49A45" stroke-width="1.25" />
-        <path d="M 50 93 A 43 43 0 0 1 7 50" fill="none" stroke="#C49A45" stroke-width="1.25" />
-        <path d="M 7 50 A 43 43 0 0 1 50 7" fill="none" stroke="#C49A45" stroke-width="1.25" stroke-dasharray="56 12" />
+        <path d="M 50 7 A 43 43 0 0 1 93 50" fill="none" stroke="var(--muted-ochre)" stroke-width="1.25" stroke-dasharray="56 12" />
+        <path d="M 93 50 A 43 43 0 0 1 50 93" fill="none" stroke="var(--muted-ochre)" stroke-width="1.25" />
+        <path d="M 50 93 A 43 43 0 0 1 7 50" fill="none" stroke="var(--muted-ochre)" stroke-width="1.25" />
+        <path d="M 7 50 A 43 43 0 0 1 50 7" fill="none" stroke="var(--muted-ochre)" stroke-width="1.25" stroke-dasharray="56 12" />
         <!-- 4-point star marks at top, left, right -->
-        <path d="M50 2 L51.4 5.6 L55 7 L51.4 8.4 L50 12 L48.6 8.4 L45 7 L48.6 5.6 Z" fill="#C49A45" />
-        <path d="M7 45 L8.2 48.8 L12 50 L8.2 51.2 L7 55 L5.8 51.2 L2 50 L5.8 48.8 Z" fill="#C49A45" />
-        <path d="M93 45 L94.2 48.8 L98 50 L94.2 51.2 L93 55 L91.8 51.2 L88 50 L91.8 48.8 Z" fill="#C49A45" />
+        <path d="M50 2 L51.4 5.6 L55 7 L51.4 8.4 L50 12 L48.6 8.4 L45 7 L48.6 5.6 Z" fill="var(--muted-ochre)" />
+        <path d="M7 45 L8.2 48.8 L12 50 L8.2 51.2 L7 55 L5.8 51.2 L2 50 L5.8 48.8 Z" fill="var(--muted-ochre)" />
+        <path d="M93 45 L94.2 48.8 L98 50 L94.2 51.2 L93 55 L91.8 51.2 L88 50 L91.8 48.8 Z" fill="var(--muted-ochre)" />
         <!-- Three-tongue classical flame -->
-        <path d="M50 17 C53 23 54.5 27.5 50 32.5 C45.5 27.5 47 23 50 17 Z" fill="none" stroke="#C49A45" stroke-width="1.35" stroke-linejoin="round" />
-        <path d="M44 23 C45.5 27 46.5 30 48.5 32.5 C44 31.5 42 27.5 44 23 Z" fill="none" stroke="#C49A45" stroke-width="1.15" />
-        <path d="M56 23 C58 27.5 56 31.5 51.5 32.5 C53.5 30 54.5 27 56 23 Z" fill="none" stroke="#C49A45" stroke-width="1.15" />
+        <path d="M50 17 C53 23 54.5 27.5 50 32.5 C45.5 27.5 47 23 50 17 Z" fill="none" stroke="var(--muted-ochre)" stroke-width="1.35" stroke-linejoin="round" />
+        <path d="M44 23 C45.5 27 46.5 30 48.5 32.5 C44 31.5 42 27.5 44 23 Z" fill="none" stroke="var(--muted-ochre)" stroke-width="1.15" />
+        <path d="M56 23 C58 27.5 56 31.5 51.5 32.5 C53.5 30 54.5 27 56 23 Z" fill="none" stroke="var(--muted-ochre)" stroke-width="1.15" />
         <!-- Torch bowl & vertical stem -->
-        <path d="M41 34.5 L59 34.5 L55.5 40.5 L44.5 40.5 Z" fill="none" stroke="#C49A45" stroke-width="1.35" stroke-linejoin="round" />
-        <line x1="50" y1="40.5" x2="50" y2="83" stroke="#C49A45" stroke-width="1.5" stroke-linecap="round" />
-        <line x1="46.5" y1="83" x2="53.5" y2="83" stroke="#C49A45" stroke-width="1.35" stroke-linecap="round" />
+        <path d="M41 34.5 L59 34.5 L55.5 40.5 L44.5 40.5 Z" fill="none" stroke="var(--muted-ochre)" stroke-width="1.35" stroke-linejoin="round" />
+        <line x1="50" y1="40.5" x2="50" y2="83" stroke="var(--muted-ochre)" stroke-width="1.5" stroke-linecap="round" />
+        <line x1="46.5" y1="83" x2="53.5" y2="83" stroke="var(--muted-ochre)" stroke-width="1.35" stroke-linecap="round" />
         <!-- Open book wings under torch bowl -->
-        <path d="M50 44 C43 41 34 42 28 45.5 L31 53 C36.5 50 43.5 49.5 50 52 C56.5 49.5 63.5 50 69 53 L72 45.5 C66 42 57 41 50 44 Z" fill="none" stroke="#C49A45" stroke-width="1.25" stroke-linejoin="round" />
+        <path d="M50 44 C43 41 34 42 28 45.5 L31 53 C36.5 50 43.5 49.5 50 52 C56.5 49.5 63.5 50 69 53 L72 45.5 C66 42 57 41 50 44 Z" fill="none" stroke="var(--muted-ochre)" stroke-width="1.25" stroke-linejoin="round" />
         <!-- Interwoven classical serif S -->
-        <path d="M58.5 53.5 C58.5 49 54.5 46.5 49.5 46.5 C44.5 46.5 41.2 49.2 41.2 53 C41.2 57.2 45 59 50.5 60.8 C56 62.6 59.5 64.8 59.5 69.5 C59.5 74.2 55.2 77.5 49.5 77.5 C44.2 77.5 40.5 74.8 40.2 70.5" fill="none" stroke="#C49A45" stroke-width="1.85" stroke-linecap="round" />
+        <path d="M58.5 53.5 C58.5 49 54.5 46.5 49.5 46.5 C44.5 46.5 41.2 49.2 41.2 53 C41.2 57.2 45 59 50.5 60.8 C56 62.6 59.5 64.8 59.5 69.5 C59.5 74.2 55.2 77.5 49.5 77.5 C44.2 77.5 40.5 74.8 40.2 70.5" fill="none" stroke="var(--muted-ochre)" stroke-width="1.85" stroke-linecap="round" />
       </g>
 
       <!-- SECONDARY LOGO: Circular Seal Emblem (RESERVED STRICTLY FOR FOOTER & WISDOM CARD) -->
       <g id="logo-circular-seal">
-        <circle cx="60" cy="60" r="56" fill="none" stroke="#C49A45" stroke-width="1.2" />
-        <circle cx="60" cy="60" r="42" fill="none" stroke="#C49A45" stroke-width="0.9" stroke-dasharray="2 2" />
+        <circle cx="60" cy="60" r="56" fill="none" stroke="var(--muted-ochre)" stroke-width="1.2" />
+        <circle cx="60" cy="60" r="42" fill="none" stroke="var(--muted-ochre)" stroke-width="0.9" stroke-dasharray="2 2" />
         <!-- Arched text paths -->
         <path id="seal-top-arc" d="M 14,60 A 46,46 0 1,1 106,60" fill="none" />
         <path id="seal-bot-arc" d="M 107,60 A 47,47 0 1,1 13,60" fill="none" />
-        <text fill="#C49A45" font-family="'Cormorant Garamond', Georgia, serif" font-size="7.4" font-weight="600" letter-spacing="1.7">
+        <text fill="var(--muted-ochre)" font-family="'Cormorant Garamond', Georgia, serif" font-size="7.4" font-weight="600" letter-spacing="1.7">
           <textPath href="#seal-top-arc" startOffset="50%" text-anchor="middle">THE STUDENT &amp; THE TEACHER</textPath>
         </text>
-        <text fill="#C49A45" font-family="'Cormorant Garamond', Georgia, serif" font-size="6.8" font-weight="600" letter-spacing="2.2">
+        <text fill="var(--muted-ochre)" font-family="'Cormorant Garamond', Georgia, serif" font-size="6.8" font-weight="600" letter-spacing="2.2">
           <textPath href="#seal-bot-arc" startOffset="50%" text-anchor="middle">© VISION:MB</textPath>
         </text>
         <!-- Radiant flame -->
-        <path d="M60 32 C64.5 39 65 44.5 60 49.5 C55 44.5 55.5 39 60 32 Z" fill="none" stroke="#C49A45" stroke-width="1.3" />
-        <line x1="60" y1="26" x2="60" y2="29" stroke="#C49A45" stroke-width="1" />
-        <line x1="51" y1="30" x2="53.5" y2="32.5" stroke="#C49A45" stroke-width="1" />
-        <line x1="69" y1="30" x2="66.5" y2="32.5" stroke="#C49A45" stroke-width="1" />
+        <path d="M60 32 C64.5 39 65 44.5 60 49.5 C55 44.5 55.5 39 60 32 Z" fill="none" stroke="var(--muted-ochre)" stroke-width="1.3" />
+        <line x1="60" y1="26" x2="60" y2="29" stroke="var(--muted-ochre)" stroke-width="1" />
+        <line x1="51" y1="30" x2="53.5" y2="32.5" stroke="var(--muted-ochre)" stroke-width="1" />
+        <line x1="69" y1="30" x2="66.5" y2="32.5" stroke="var(--muted-ochre)" stroke-width="1" />
         <!-- Two stylized outstretched figures cradling the flame -->
-        <circle cx="43" cy="48" r="2.6" fill="none" stroke="#C49A45" stroke-width="1.2" />
-        <path d="M38 66 C39 58 43 54 48 53 C52 52 55 50 57 48" fill="none" stroke="#C49A45" stroke-width="1.25" stroke-linecap="round" />
-        <circle cx="77" cy="48" r="2.6" fill="none" stroke="#C49A45" stroke-width="1.2" />
-        <path d="M82 66 C81 58 77 54 72 53 C68 52 65 50 63 48" fill="none" stroke="#C49A45" stroke-width="1.25" stroke-linecap="round" />
+        <circle cx="43" cy="48" r="2.6" fill="none" stroke="var(--muted-ochre)" stroke-width="1.2" />
+        <path d="M38 66 C39 58 43 54 48 53 C52 52 55 50 57 48" fill="none" stroke="var(--muted-ochre)" stroke-width="1.25" stroke-linecap="round" />
+        <circle cx="77" cy="48" r="2.6" fill="none" stroke="var(--muted-ochre)" stroke-width="1.2" />
+        <path d="M82 66 C81 58 77 54 72 53 C68 52 65 50 63 48" fill="none" stroke="var(--muted-ochre)" stroke-width="1.25" stroke-linecap="round" />
         <!-- Open book below -->
-        <path d="M60 66 C53 63 45 64 39 67.5 L42 74.5 C47.5 71.5 54 71.5 60 74 C66 71.5 72.5 71.5 78 74.5 L81 67.5 C75 64 67 63 60 66 Z" fill="none" stroke="#C49A45" stroke-width="1.25" stroke-linejoin="round" />
-        <line x1="60" y1="66" x2="60" y2="74" stroke="#C49A45" stroke-width="1.1" />
+        <path d="M60 66 C53 63 45 64 39 67.5 L42 74.5 C47.5 71.5 54 71.5 60 74 C66 71.5 72.5 71.5 78 74.5 L81 67.5 C75 64 67 63 60 66 Z" fill="none" stroke="var(--muted-ochre)" stroke-width="1.25" stroke-linejoin="round" />
+        <line x1="60" y1="66" x2="60" y2="74" stroke="var(--muted-ochre)" stroke-width="1.1" />
       </g>
     </defs>
   </svg>
@@ -1955,7 +2053,7 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
     </div>
   </header>
 
-  <main id="top">
+  <main id="top" tabindex="-1">
 
     <!-- ======================================================================
          2. HERO SECTION
@@ -1991,9 +2089,9 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
           <line x1="0" y1="10" x2="540" y2="10" stroke="rgba(119, 117, 111, 0.28)" stroke-width="1" />
           <line x1="900" y1="46" x2="1440" y2="46" stroke="rgba(119, 117, 111, 0.28)" stroke-width="1" />
           <!-- Warm Terracotta upper-left stepped bar transitioning diagonally -->
-          <polygon points="0,16 560,16 610,36 1440,36 1440,42 604,42 554,22 0,22" fill="#B86B4B" />
+          <polygon points="0,16 560,16 610,36 1440,36 1440,42 604,42 554,22 0,22" fill="var(--warm-terracotta)" />
           <!-- Deep Sage parallel lower bar -->
-          <polygon points="0,28 548,28 598,48 1440,48 1440,54 592,54 542,34 0,34" fill="#77756F" />
+          <polygon points="0,28 548,28 598,48 1440,48 1440,54 592,54 542,34 0,34" fill="var(--deep-sage)" />
         </svg>
       </div>
 
@@ -2098,15 +2196,16 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
           </p>
         </div>
 
-        <div class="filter-bar reveal" role="tablist" aria-label="Filter publications" id="libraryFilters">
-          <button class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All Works</button>
-          <button class="filter-btn" data-filter="workbooks" role="tab" aria-selected="false">Workbooks &amp; Suites</button>
-          <button class="filter-btn" data-filter="books" role="tab" aria-selected="false">Books &amp; Atlas</button>
-          <button class="filter-btn" data-filter="decks" role="tab" aria-selected="false">Card Decks</button>
-          <button class="filter-btn" data-filter="facilitator" role="tab" aria-selected="false">Facilitator Editions</button>
-          <button class="filter-btn" data-filter="client" role="tab" aria-selected="false">Client Guidance</button>
-          <button class="filter-btn" data-filter="digital" role="tab" aria-selected="false">Digital Tools</button>
+        <div class="filter-bar reveal" role="group" aria-label="Filter publications" id="libraryFilters">
+          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All Works</button>
+          <button class="filter-btn" type="button" data-filter="workbooks" aria-pressed="false">Workbooks &amp; Suites</button>
+          <button class="filter-btn" type="button" data-filter="books" aria-pressed="false">Books &amp; Atlas</button>
+          <button class="filter-btn" type="button" data-filter="decks" aria-pressed="false">Card Decks</button>
+          <button class="filter-btn" type="button" data-filter="facilitator" aria-pressed="false">Facilitator Editions</button>
+          <button class="filter-btn" type="button" data-filter="client" aria-pressed="false">Client Guidance</button>
+          <button class="filter-btn" type="button" data-filter="digital" aria-pressed="false">Digital Tools</button>
         </div>
+        <p class="filter-results" id="libraryResults" aria-live="polite" aria-atomic="true">Showing all works.</p>
 
         <div class="library-grid reveal" id="libraryGrid">
           <!-- 1. The Boundary Blueprint -->
@@ -2368,10 +2467,10 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
                   <div class="card-back-frame-inner">
                     <!-- Corner Ticks -->
                     <svg width="100%" height="100%" viewBox="0 0 200 300" style="position:absolute;inset:0;pointer-events:none;" aria-hidden="true">
-                      <path d="M12 24 L12 12 L24 12" fill="none" stroke="#B86B4B" stroke-width="1.5" />
-                      <path d="M176 12 L188 12 L188 24" fill="none" stroke="#77756F" stroke-width="1.5" />
-                      <path d="M12 276 L12 288 L24 288" fill="none" stroke="#77756F" stroke-width="1.5" />
-                      <path d="M176 288 L188 288 L188 276" fill="none" stroke="#C49A45" stroke-width="1.5" />
+                      <path d="M12 24 L12 12 L24 12" fill="none" stroke="var(--warm-terracotta)" stroke-width="1.5" />
+                      <path d="M176 12 L188 12 L188 24" fill="none" stroke="var(--deep-sage)" stroke-width="1.5" />
+                      <path d="M12 276 L12 288 L24 288" fill="none" stroke="var(--deep-sage)" stroke-width="1.5" />
+                      <path d="M176 288 L188 288 L188 276" fill="none" stroke="var(--muted-ochre)" stroke-width="1.5" />
                     </svg>
                     <svg width="112" height="112" viewBox="0 0 120 120" aria-label="The Student and The Teacher Circular Seal">
                       <use href="#logo-circular-seal" />
@@ -2383,6 +2482,8 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
             </div>
 
             <div class="card-controls">
+              <button class="btn btn-secondary" id="previousCardBtn" type="button" aria-label="Show previous wisdom card">Previous</button>
+              <span class="card-counter" id="cardCounter" aria-live="polite" aria-atomic="true">01 / 07</span>
               <button class="btn btn-primary" id="drawCardBtn">Draw Another Card</button>
               <button class="btn btn-secondary" id="flipCardBtn">Flip Card Back</button>
             </div>
@@ -2432,8 +2533,16 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
                   <input type="file" id="importJsonFileInput" accept="application/json,.json" hidden aria-label="Import a reflection JSON backup" />
                   <button type="button" class="btn btn-secondary" id="clearReflectionBtn">Clear</button>
                 </div>
-                <a class="reflection-handoff" id="handoffCompanionBtn" href="https://healing-companion-2-359805011857.us-west1.run.app" target="_blank" rel="noopener noreferrer" aria-describedby="reflectionGuidance">Send to Healing Companion ↗</a>
-                <p class="reflection-guidance" id="reflectionGuidance">Your note stays in this browser unless you copy or download it. Choosing the handoff opens the external Healing Companion; the note is included in its URL only after you confirm.</p>
+                <button class="reflection-handoff" id="handoffCompanionBtn" type="button" aria-expanded="false" aria-controls="handoffConfirmation" aria-describedby="reflectionGuidance">Send to Healing Companion ↗</button>
+                <p class="reflection-guidance" id="reflectionGuidance">Your note stays in this browser. It is never added to the Companion link; copy it only if you choose to paste it there.</p>
+                <div class="handoff-confirmation" id="handoffConfirmation" role="region" aria-labelledby="handoffConfirmationTitle" hidden>
+                  <p id="handoffConfirmationTitle">Your reflection stays on this device. Copy it for manual pasting if you want to share it; opening the Companion does not send your note or card details.</p>
+                  <div class="handoff-actions">
+                    <button class="btn btn-secondary" id="copyReflectionForHandoffBtn" type="button">Copy reflection</button>
+                    <a class="handoff-open-link" href="https://healing-companion-2-359805011857.us-west1.run.app" target="_blank" rel="noopener noreferrer">Open Companion without note ↗</a>
+                    <button class="btn btn-secondary" id="cancelHandoffBtn" type="button">Close</button>
+                  </div>
+                </div>
                 <span class="reflection-status" id="reflectionStatus" aria-live="polite"></span>
               </div>
             </div>
@@ -2563,7 +2672,7 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
             <a href="mailto:thestudent.theteacher@gmail.com">thestudent.theteacher@gmail.com</a>.
           </p>
 
-          <form class="table-form" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+          <form class="table-form" id="contactForm" action="mailto:thestudent.theteacher@gmail.com" method="GET" novalidate>
             <label for="contactName">Full name *
               <input class="table-input" type="text" id="contactName" name="name" autocomplete="name" required />
             </label>
@@ -2603,7 +2712,9 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
   <footer class="site-footer">
     <div class="editorial-shell">
       <div class="footer-seal">
-        <img class="footer-logo" src="assets/student-teacher-logo.jpg" alt="The Student &amp; The Teacher emblem and wordmark" width="768" height="809" loading="lazy" />
+        <svg class="footer-logo" viewBox="0 0 120 120" role="img" aria-label="The Student &amp; The Teacher circular seal">
+          <use href="#logo-circular-seal" />
+        </svg>
       </div>
 
       <p class="footer-motto">“Know Thyself — and in Knowing, Become Whole.”</p>
@@ -2627,7 +2738,7 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
        EDITORIAL MODAL FOR LIBRARY "READ INSIDE NOTE"
        ======================================================================== -->
   <div class="modal-backdrop" id="workModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-panel">
+    <div class="modal-panel" tabindex="-1">
       <button class="modal-close" id="modalCloseBtn" aria-label="Close inside note">&times;</button>
       <span class="eyebrow eyebrow-sage" id="modalFormat">Format</span>
       <h3 id="modalTitle" style="font-size:2rem; line-height:1.15; margin-top:0.35rem;">Title</h3>
@@ -2705,6 +2816,31 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
           mobileMenuBtn.setAttribute('aria-expanded', 'false');
         });
       });
+
+      const navLinks = document.querySelectorAll('.nav-links a[href^="#"], .mobile-drawer a[href^="#"]');
+      const navSections = [...new Set([...navLinks].map(link => link.getAttribute('href').slice(1)))]
+        .map(id => document.getElementById(id))
+        .filter(Boolean);
+
+      function setActiveNavSection(sectionId) {
+        navLinks.forEach(link => {
+          if (link.getAttribute('href') === `#${sectionId}`) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        const navObserver = new IntersectionObserver(entries => {
+          const currentSection = entries
+            .filter(entry => entry.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+          if (currentSection) setActiveNavSection(currentSection.target.id);
+        }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+        navSections.forEach(section => navObserver.observe(section));
+      }
 
       /* ----------------------------------------------------------------------
          2. SUBTLE SCROLL REVEAL (IntersectionObserver)
@@ -2880,24 +3016,32 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
          ---------------------------------------------------------------------- */
       const filterBtns = document.querySelectorAll('.filter-btn');
       const workCards = document.querySelectorAll('.work-card');
+      const libraryResults = document.getElementById('libraryResults');
 
       function applyLibraryFilter(category) {
         filterBtns.forEach(btn => {
           const isMatch = btn.dataset.filter === category;
           btn.classList.toggle('is-active', isMatch);
-          btn.setAttribute('aria-selected', String(isMatch));
+          btn.setAttribute('aria-pressed', String(isMatch));
         });
 
+        let visibleCount = 0;
         workCards.forEach(card => {
           const cats = card.dataset.categories.split(' ');
           const show = category === 'all' || cats.includes(category);
           card.classList.toggle('is-hidden', !show);
+          if (show) visibleCount += 1;
         });
+
+        libraryResults.textContent = visibleCount
+          ? `Showing ${visibleCount} ${visibleCount === 1 ? 'work' : 'works'}.`
+          : 'No works match this filter.';
       }
 
       filterBtns.forEach(btn => {
         btn.addEventListener('click', () => applyLibraryFilter(btn.dataset.filter));
       });
+      applyLibraryFilter('all');
 
       const workDetails = {
         boundary: {
@@ -2969,10 +3113,12 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
       const modalCloseBtn = document.getElementById('modalCloseBtn');
       const modalDoneBtn = document.getElementById('modalDoneBtn');
       const modalRequestBtn = document.getElementById('modalRequestBtn');
+      let modalReturnFocus = null;
 
-      function openWorkModal(id) {
+      function openWorkModal(id, trigger) {
         const data = workDetails[id];
         if (!data) return;
+        modalReturnFocus = trigger instanceof HTMLElement ? trigger : null;
         document.getElementById('modalFormat').textContent = data.format;
         document.getElementById('modalTitle').textContent = data.title;
         document.getElementById('modalQuestion').textContent = data.question;
@@ -2995,10 +3141,12 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
 
       function closeWorkModal() {
         workModal.classList.remove('is-open');
+        if (modalReturnFocus && modalReturnFocus.isConnected) modalReturnFocus.focus();
+        modalReturnFocus = null;
       }
 
       document.querySelectorAll('.work-trigger').forEach(btn => {
-        btn.addEventListener('click', () => openWorkModal(btn.dataset.workId));
+        btn.addEventListener('click', () => openWorkModal(btn.dataset.workId, btn));
       });
 
       modalCloseBtn.addEventListener('click', closeWorkModal);
@@ -3008,8 +3156,26 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
         if (e.target === workModal) closeWorkModal();
       });
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && workModal.classList.contains('is-open')) {
+        if (!workModal.classList.contains('is-open')) return;
+        if (e.key === 'Escape') {
           closeWorkModal();
+          return;
+        }
+        if (e.key !== 'Tab') return;
+
+        const focusable = [...workModal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+          .filter(element => element.getClientRects().length && !element.hasAttribute('hidden'));
+        const firstFocusable = focusable[0];
+        const lastFocusable = focusable[focusable.length - 1];
+        if (!firstFocusable) {
+          e.preventDefault();
+          workModal.querySelector('.modal-panel').focus();
+        } else if (e.shiftKey && (document.activeElement === firstFocusable || !workModal.contains(document.activeElement))) {
+          e.preventDefault();
+          lastFocusable.focus();
+        } else if (!e.shiftKey && (document.activeElement === lastFocusable || !workModal.contains(document.activeElement))) {
+          e.preventDefault();
+          firstFocusable.focus();
         }
       });
 
@@ -3075,6 +3241,8 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
       const cardTitle = document.getElementById('cardTitle');
       const cardPrinciple = document.getElementById('cardPrinciple');
       const cardPrompt = document.getElementById('cardPrompt');
+      const previousCardBtn = document.getElementById('previousCardBtn');
+      const cardCounter = document.getElementById('cardCounter');
       const drawCardBtn = document.getElementById('drawCardBtn');
       const flipCardBtn = document.getElementById('flipCardBtn');
       const reflectionInput = document.getElementById('reflectionInput');
@@ -3087,8 +3255,9 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
       const importJsonFileInput = document.getElementById('importJsonFileInput');
       const clearReflectionBtn = document.getElementById('clearReflectionBtn');
       const handoffCompanionBtn = document.getElementById('handoffCompanionBtn');
-      const companionBaseUrl = 'https://healing-companion-2-359805011857.us-west1.run.app';
-      const maxHandoffCharacters = 1200;
+      const handoffConfirmation = document.getElementById('handoffConfirmation');
+      const copyReflectionForHandoffBtn = document.getElementById('copyReflectionForHandoffBtn');
+      const cancelHandoffBtn = document.getElementById('cancelHandoffBtn');
 
       function getStorageKey(cardId) {
         return 'visionmb_reflection_' + cardId;
@@ -3112,23 +3281,39 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
         }
       }
 
-      function updateCompanionHandoffLink() {
-        const card = wisdomCards[currentCardIndex];
-        const url = new URL(companionBaseUrl);
-        url.searchParams.set('source', 'student-teacher-visionmb');
-        url.searchParams.set('card', card.title);
-        url.searchParams.set('stage', card.stageLabel);
-        handoffCompanionBtn.href = url.toString();
+      async function copyTextToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return;
+        }
+
+        const tempArea = document.createElement('textarea');
+        tempArea.value = text;
+        tempArea.setAttribute('readonly', '');
+        tempArea.style.position = 'fixed';
+        tempArea.style.opacity = '0';
+        document.body.appendChild(tempArea);
+        let copied = false;
+        try {
+          tempArea.select();
+          copied = document.execCommand('copy');
+        } finally {
+          tempArea.remove();
+        }
+        if (!copied) throw new Error('Clipboard copy was rejected by the browser.');
       }
 
       function loadCard(index) {
         const card = wisdomCards[index];
         wisdomCardEl.classList.toggle('has-front-artwork', Boolean(card.frontArtwork));
+        cardCounter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(wisdomCards.length).padStart(2, '0')}`;
         cardStageLabel.textContent = card.stageLabel;
         cardTitle.textContent = card.title;
         cardPrinciple.textContent = card.principle;
         cardPrompt.textContent = card.prompt;
         reflectionPromptEcho.textContent = `Linked to Card 0${index + 1} — ${card.title}. Saved quietly in your browser.`;
+        handoffConfirmation.hidden = true;
+        handoffCompanionBtn.setAttribute('aria-expanded', 'false');
 
         try {
           const saved = localStorage.getItem(getStorageKey(card.id)) || '';
@@ -3139,19 +3324,30 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
           reflectionStatus.textContent = 'Browser storage is unavailable; copy your reflection to keep it.';
           console.warn('Saved reflection could not be read from this browser.', error);
         }
-        updateCompanionHandoffLink();
       }
 
-      drawCardBtn.addEventListener('click', () => {
+      let isChangingCard = false;
+
+      function changeWisdomCard(direction) {
+        if (isChangingCard) return;
+        isChangingCard = true;
+        previousCardBtn.disabled = true;
+        drawCardBtn.disabled = true;
         wisdomCardEl.classList.add('is-switching');
         setTimeout(() => {
-          currentCardIndex = (currentCardIndex + 1) % wisdomCards.length;
+          currentCardIndex = (currentCardIndex + direction + wisdomCards.length) % wisdomCards.length;
           wisdomCardEl.setAttribute('data-side', 'front');
           flipCardBtn.textContent = 'Flip Card Back';
           loadCard(currentCardIndex);
           wisdomCardEl.classList.remove('is-switching');
+          previousCardBtn.disabled = false;
+          drawCardBtn.disabled = false;
+          isChangingCard = false;
         }, 180);
-      });
+      }
+
+      previousCardBtn.addEventListener('click', () => changeWisdomCard(-1));
+      drawCardBtn.addEventListener('click', () => changeWisdomCard(1));
 
       flipCardBtn.addEventListener('click', () => {
         const isFront = wisdomCardEl.getAttribute('data-side') === 'front';
@@ -3172,7 +3368,6 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
           reflectionStatus.textContent = 'This browser could not save your reflection; copy it to keep a note.';
           console.warn('Reflection could not be saved in this browser.', error);
         }
-        updateCompanionHandoffLink();
       });
 
       copyReflectionBtn.addEventListener('click', async () => {
@@ -3184,24 +3379,7 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
         const card = wisdomCards[currentCardIndex];
         try {
           const markdown = buildMarkdownPayload(card, text);
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(markdown);
-          } else {
-            const tempArea = document.createElement('textarea');
-            tempArea.value = markdown;
-            tempArea.setAttribute('readonly', '');
-            tempArea.style.position = 'fixed';
-            tempArea.style.opacity = '0';
-            document.body.appendChild(tempArea);
-            let copied = false;
-            try {
-              tempArea.select();
-              copied = document.execCommand('copy');
-            } finally {
-              tempArea.remove();
-            }
-            if (!copied) throw new Error('Clipboard copy was rejected by the browser.');
-          }
+          await copyTextToClipboard(markdown);
           reflectionStatus.textContent = 'Markdown copied to clipboard.';
         } catch (error) {
           reflectionStatus.textContent = 'Unable to copy automatically; use Download Markdown instead.';
@@ -3306,23 +3484,31 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
         }
       });
 
-      handoffCompanionBtn.addEventListener('click', (event) => {
-        const reflection = reflectionInput.value.trim();
-        if (!reflection) return;
-        const contentDescription = reflection.length > maxHandoffCharacters
-          ? `Only the first ${maxHandoffCharacters} of ${reflection.length} characters will be included.`
-          : `Your ${reflection.length}-character reflection will be included.`;
-        const confirmed = window.confirm(
-          `This opens the external Healing Companion. ${contentDescription} The receiving service may process URL data. Continue?`
-        );
-        if (!confirmed) {
-          event.preventDefault();
+      handoffCompanionBtn.addEventListener('click', () => {
+        const shouldOpen = handoffConfirmation.hidden;
+        handoffConfirmation.hidden = !shouldOpen;
+        handoffCompanionBtn.setAttribute('aria-expanded', String(shouldOpen));
+      });
+
+      copyReflectionForHandoffBtn.addEventListener('click', async () => {
+        const text = reflectionInput.value.trim();
+        if (!text) {
+          reflectionStatus.textContent = 'Write a reflection first, or open the Companion without sharing a note.';
           return;
         }
-        const url = new URL(handoffCompanionBtn.href);
-        url.searchParams.set('reflection', reflection.slice(0, maxHandoffCharacters));
-        handoffCompanionBtn.href = url.toString();
-        setTimeout(updateCompanionHandoffLink, 0);
+        try {
+          await copyTextToClipboard(text);
+          reflectionStatus.textContent = 'Reflection copied. Paste it into the Companion only if you choose.';
+        } catch (error) {
+          reflectionStatus.textContent = 'Unable to copy automatically; use Copy Markdown or select your note to copy it.';
+          console.warn('Reflection could not be copied for the Companion.', error);
+        }
+      });
+
+      cancelHandoffBtn.addEventListener('click', () => {
+        handoffConfirmation.hidden = true;
+        handoffCompanionBtn.setAttribute('aria-expanded', 'false');
+        handoffCompanionBtn.focus();
       });
 
       clearReflectionBtn.addEventListener('click', () => {
@@ -3335,7 +3521,6 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
           reflectionStatus.textContent = 'The text was cleared, but the saved reflection could not be removed from this browser.';
           console.warn('Saved reflection could not be removed from this browser.', error);
         }
-        updateCompanionHandoffLink();
       });
 
       loadCard(0);
@@ -3365,15 +3550,28 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
       const contactStatus = document.getElementById('contactStatus');
 
       contactForm.addEventListener('submit', (event) => {
-        if (contactForm.action.includes('YOUR_FORM_ID')) {
+        if (!contactForm.reportValidity()) {
           event.preventDefault();
-          contactStatus.style.color = 'var(--warm-terracotta)';
-          contactStatus.textContent = 'The contact form is not active yet. Email thestudent.theteacher@gmail.com or configure its Formspree endpoint.';
           return;
         }
 
-        if (!contactForm.reportValidity()) {
+        if (contactForm.action.startsWith('mailto:')) {
           event.preventDefault();
+          const formData = new FormData(contactForm);
+          const inquiryType = String(formData.get('inquiry-type') || 'general outreach').replace(/-/g, ' ');
+          const body = [
+            `Name: ${formData.get('name') || ''}`,
+            `Email: ${formData.get('email') || ''}`,
+            `Inquiry type: ${inquiryType}`,
+            `Organization or brand: ${formData.get('organization') || ''}`,
+            '',
+            'Message:',
+            String(formData.get('message') || '')
+          ].join('\n');
+          const address = contactForm.action.slice('mailto:'.length);
+          const subject = encodeURIComponent(`Website inquiry: ${inquiryType}`);
+          contactStatus.textContent = 'Opening a prefilled email draft. Your message remains in this form if no mail app opens.';
+          window.location.href = `mailto:${address}?subject=${subject}&body=${encodeURIComponent(body)}`;
         }
       });
     })();

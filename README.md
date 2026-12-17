@@ -23,21 +23,18 @@ https://growthbalancedlife-cmd.github.io/student-teacher-visionmb/
 - **Product library** — Filterable books, workbooks, suites, decks, and digital tools, including the user-supplied *The Language of Truth* addition
 - **ENFJ Voice System** — Featured Prompt Pack, Companion, and Assistant collection
 - **Daily practice tools** — Interactive wisdom cards with supplied Card 01 front artwork, somatic grounding, and browser-local reflection notes with Markdown copy/download and JSON backup/restore
-- **Reflection handoff** — Opens the external Healing Companion only after a click; reflection text is sent in the URL only after a confirmation and is limited to 1,200 characters
+- **Reflection handoff** — Opens the Healing Companion without reflection or card data in the URL; visitors can explicitly copy a note to paste there themselves
 - **Dark / Light mode** — Toggle with localStorage persistence
 - **Sticky responsive navigation** — Mobile drawer and scroll-aware active states
-- **Contact form** — Formspree-ready (see setup below)
+- **Contact form** — Opens a prefilled email draft and keeps the entered text in the form if no mail app opens
 - **SEO metadata** — Open Graph and canonical URL tags
-- **Accessibility** — Skip link, ARIA labels, focus-visible styles, and reduced-motion support
+- **Accessibility** — Skip link, modal focus trap and restoration, announced filter results, ARIA labels, focus-visible styles, and reduced-motion support
 
 ## 🛠️ Setup
 
-### 1. Activate Contact Form
-Sign up free at [formspree.io](https://formspree.io), create a form, and replace `YOUR_FORM_ID` in `index.html`:
+### 1. Contact Form
 
-```html
-<form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-```
+The form opens a prefilled draft to `thestudent.theteacher@gmail.com` in the visitor's email app. The form remains populated if no email app is configured. To use server-backed submissions instead, configure a verified form endpoint and update the form action and submit handler in `index.html`.
 
 ### 2. Deploy to GitHub Pages
 1. Go to your repo **Settings → Pages**
