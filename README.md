@@ -63,7 +63,7 @@ The page uses the supplied live Gumroad catalog and direct ENFJ Prompt Pack URL.
 - **Live site** — [growthbalancedlife-cmd.github.io/student-teacher-visionmb](https://growthbalancedlife-cmd.github.io/student-teacher-visionmb/)
 - **Gumroad catalog** — [learnerguide.gumroad.com](https://learnerguide.gumroad.com)
 - **ENFJ Prompt Pack** — [learnerguide.gumroad.com/l/enfj-prompt-pack](https://learnerguide.gumroad.com/l/enfj-prompt-pack)
-- **Healing Companion** — [healing-companion app](https://healing-companion-2-359805011857.us-west1.run.app)
+- **Healing Companion** — [Healing Companion app](https://growthbalancedlife-cmd.github.io/student-teacher-visionmb/healing_companion.html)
 - **D.R.O.P Kitchen** — [drop-kitchen-storefront.vercel.app](https://drop-kitchen-storefront.vercel.app)
 - **Contact** — thestudent.theteacher@gmail.com
 
