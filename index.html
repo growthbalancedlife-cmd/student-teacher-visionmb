@@ -1941,6 +1941,7 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
       color: var(--deep-charcoal);
     }
   
+    .work-soon { display: block; width: max-content; margin-top: 0.4rem; padding: 0.2rem 0.6rem; border: 1px solid var(--ochre-text); color: var(--ochre-text); font-size: 0.85rem; font-weight: 600; }
     /* Comfortable tap areas */
     .work-trigger, .work-resource-links a, .reflection-handoff { min-height: 36px; display: inline-flex; align-items: center; }
     .eco-links-row a, .colophon-links a { padding-block: 0.35rem; }
@@ -2218,6 +2219,7 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
           <button class="filter-btn" type="button" data-filter="facilitator" aria-pressed="false">Facilitator Editions</button>
           <button class="filter-btn" type="button" data-filter="client" aria-pressed="false">Client Guidance</button>
           <button class="filter-btn" type="button" data-filter="digital" aria-pressed="false">Digital Tools</button>
+          <button class="filter-btn" type="button" data-filter="soon" aria-pressed="false">Coming Soon</button>
         </div>
         <p class="filter-results" id="libraryResults" aria-live="polite" aria-atomic="true">Showing all works.</p>
 
@@ -2272,34 +2274,32 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
           </article>
 
           <!-- 4. Dunning-Kruger Calibration Curriculum -->
-          <article class="work-card" data-categories="workbooks facilitator">
+          <article class="work-card" data-categories="workbooks facilitator soon">
             <div class="work-cover work-cover-image-wrap">
-              <img class="work-cover-image" src="assets/dunning-kruger-cover.jpg" alt="Dunning-Kruger Calibration Curriculum cover featuring two people discussing their work at a shared table" width="895" height="1120" loading="lazy" decoding="async" />
+              <img class="work-cover-image" src="assets/dunning-kruger-effect-cover.jpg" alt="Cover of The Dunning-Kruger Effect curriculum, with two people talking over work at a shared table" width="895" height="1120" loading="lazy" decoding="async" />
             </div>
             <div class="work-body">
-              <span class="work-format">Workbook + Facilitator Edition</span>
-              <h3 class="work-title">Dunning-Kruger Calibration Curriculum</h3>
-              <p class="work-summary">Metacognitive honesty and blind-spot stewardship—paired editions for both self-directed learners and table facilitators.</p>
+              <span class="work-format">Curriculum · Workbook and teacher manual</span>
+              <h3 class="work-title">The Dunning–Kruger Effect</h3>
+              <p class="work-summary">Compare how sure you feel with what the evidence shows, then choose your next step. A learner workbook and teacher manual made for creatives.</p>
               <button class="work-trigger" data-work-id="calibration">Read Inside Note →</button>
-              <div class="work-resource-links">
-                <a href="https://learnerguide.gumroad.com" target="_blank" rel="noopener noreferrer">Browse Gumroad Catalog ↗</a>
-              </div>
+              <span class="work-soon">Coming soon</span>
+              <a class="work-trigger work-link" href="#table">Notify me →</a>
             </div>
           </article>
 
           <!-- 5. Polymaths Who Refused to Become Smaller -->
-          <article class="work-card" data-categories="books">
+          <article class="work-card" data-categories="books soon">
             <div class="work-cover work-cover-image-wrap">
-              <img class="work-cover-image" src="assets/polymaths-cover.jpg" alt="Cover of Polymaths Who Refused to Become Smaller: Extraordinary Lives Across Art, Science, Culture, and Human Knowledge" width="756" height="1344" loading="lazy" decoding="async" />
+              <img class="work-cover-image" src="assets/polymaths-master-cover.jpg" alt="Cover of Polymaths Who Refused to Become Smaller, with a great tree growing books, stars and instruments" width="895" height="1120" loading="lazy" decoding="async" />
             </div>
             <div class="work-body">
-              <span class="work-format">Book</span>
+              <span class="work-format">Book · Master Edition</span>
               <h3 class="work-title">Polymaths Who Refused to Become Smaller</h3>
-              <p class="work-summary">Cross-disciplinary wells uniting philosophy, psychology, scripture, and craft for minds that refuse narrow boxes.</p>
+              <p class="work-summary">117 profiles of people who brought science, art, spirit and public service together, from five regions of the world. Includes a guide for walking your own path.</p>
               <button class="work-trigger" data-work-id="polymaths">Read Inside Note →</button>
-              <div class="work-resource-links">
-                <a href="https://visionmb612.com" target="_blank" rel="noopener noreferrer">Visit Vision:MB ↗</a>
-              </div>
+              <span class="work-soon">Coming soon</span>
+              <a class="work-trigger work-link" href="#table">Notify me →</a>
             </div>
           </article>
 
@@ -2393,6 +2393,32 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
               <h3 class="work-title">The Healing Companion App</h3>
               <p class="work-summary">A guided companion experience for mental wellness support, daily grounding, and intentional growth.</p>
               <a class="work-trigger work-link" href="./healing_companion.html" target="_blank" rel="noopener noreferrer">Open Healing Companion ↗</a>
+            </div>
+          </article>
+
+          <article class="work-card" data-categories="digital soon">
+            <div class="work-cover work-cover-image-wrap">
+              <img class="work-cover-image" src="assets/michelin-madison-cover.jpg" alt="Navy and gold cover of The Michelin and Madison Avenue Collection, 100 Prompts" width="900" height="1200" loading="lazy" decoding="async" />
+            </div>
+            <div class="work-body">
+              <span class="work-format">AI prompts · Food photography</span>
+              <h3 class="work-title">The Michelin &amp; Madison Avenue Collection</h3>
+              <p class="work-summary">100 ready-to-paste prompts and 50 fill-in templates for commercial food photography, from fine plating to street food, cocktails and packaging.</p>
+              <span class="work-soon">Coming soon</span>
+              <a class="work-trigger work-link" href="#table">Notify me →</a>
+            </div>
+          </article>
+
+          <article class="work-card" data-categories="digital soon">
+            <div class="work-cover work-cover-image-wrap">
+              <img class="work-cover-image" src="assets/artful-prompt-companion-cover.jpg" alt="Navy and gold cover of The Artful Prompt Companion with a compass of art styles" width="900" height="1200" loading="lazy" decoding="async" />
+            </div>
+            <div class="work-body">
+              <span class="work-format">AI prompts · Art styles</span>
+              <h3 class="work-title">The Artful Prompt Companion</h3>
+              <p class="work-summary">More than 150 AI art styles, from claymation and origami to comics and fine art, each with a sample prompt, plus master formulas and fixes for common errors.</p>
+              <span class="work-soon">Coming soon</span>
+              <a class="work-trigger work-link" href="#table">Notify me →</a>
             </div>
           </article>
         </div>
@@ -2896,7 +2922,7 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
           question: '“Am I asking this question to grow, or to defend a story I already prefer?”',
           meaning: 'Seeking is disciplined wonder. Rather than collecting hot takes or chasing certainty, we learn to ask cleaner questions—honoring the blind spots that only reveal themselves when ego steps aside.',
           ritual: 'Playing a slow game of chess or reading two pages from a discipline outside your own, noting one assumption it gently disrupts.',
-          offering: 'Dunning-Kruger Calibration Curriculum',
+          offering: 'The Dunning–Kruger Effect',
           offeringFilter: 'workbooks'
         },
         {
@@ -2936,7 +2962,7 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
           question: '“How do I pass on what steadied me without turning my scar into a pedestal?”',
           meaning: 'Transmitting is communal sharpening. We share what we have actually lived and tested—inviting others into their own agency rather than creating dependence on our voice.',
           ritual: 'Hosting a small table dialogue around a single Wisdom Card, listening as much as you speak.',
-          offering: 'Dunning-Kruger Calibration Curriculum',
+          offering: 'The Dunning–Kruger Effect',
           offeringFilter: 'facilitator'
         },
         {
@@ -3088,21 +3114,21 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
         },
         calibration: {
           format: 'Workbook + Dark Facilitator Edition',
-          title: 'Dunning-Kruger Calibration Curriculum',
+          title: 'The Dunning–Kruger Effect',
           question: '“Where has my confidence outpaced my evidence—and where has my hesitation disguised real readiness?”',
-          architecture: 'A dual-edition system pairing the Warm White Learner Workbook with the Deep Charcoal Facilitator Manual, using concentric calibration rings and metacognitive check-ins.',
+          architecture: 'A learner workbook and matching teacher manual with six exercises, calibration tools, and scripts for three live sessions.',
           context: 'Created for study cohorts, leadership teams, and self-directed learners committed to intellectual humility.',
-          primaryUrl: 'https://learnerguide.gumroad.com',
-          primaryLabel: 'Browse Gumroad Catalog'
+          primaryUrl: '#table',
+          primaryLabel: 'Notify me when it’s ready'
         },
         polymaths: {
           format: 'Editorial Book',
           title: 'Polymaths Who Refused to Become Smaller',
           question: '“What happens when we stop amputating our curiosity to fit a single job title?”',
-          architecture: 'Essays and historical portraits weaving philosophy, cognitive psychology, scripture, visual craft, and culinary tradition into a unified model of embodied polymathy.',
+          architecture: '117 full profiles across five regions, two Indigenous comparison tables, a chapter on shared patterns, and a guide to applying the framework to your own path.',
           context: 'For multidisciplinary thinkers, makers, and lifelong students reclaiming the wholeness of their curiosity.',
-          primaryUrl: 'https://visionmb612.com',
-          primaryLabel: 'Visit Vision:MB'
+          primaryUrl: '#table',
+          primaryLabel: 'Notify me when it’s ready'
         },
         atlas: {
           format: 'Field Guide & Reflective Atlas',
