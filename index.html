@@ -993,6 +993,8 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
     .film--card { aspect-ratio: auto; display: flex; flex-direction: column; max-width: none; } .film--card::after { display: none; }
     .film--card img { position: static; height: auto; aspect-ratio: 16 / 9; } .film--card .film-text { position: relative; flex: 1; align-content: start; padding: 1.5rem; background: #302E29; } .film--card .film-hook { font-size: clamp(1.75rem, 3vw, 2.2rem); }
     .film-name { font-size: 0.95rem; color: #EBC07A; } .film-desc { font-size: 1rem; line-height: 1.5; color: #D9D4CA; }
+    .film-mini { align-self: flex-start; margin: 0 0 1.1rem; border: 0; font-family: var(--font-sans); cursor: pointer; } .film-mini:hover { background: #F3D49D; }
+    .island-more { max-width: 980px; margin: 1.75rem auto 0; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; } .island-more .film-note { margin: 0; flex: 1 1 320px; }
     .film-note { max-width: 68ch; margin-top: 1.5rem; font-size: 0.95rem; line-height: 1.6; color: var(--muted-stone); }
     .player { margin: auto; padding: 0; border: 0; border-radius: 6px; width: min(94vw, 1120px, calc((100dvh - 9.5rem) * 16 / 9)); max-width: none; max-height: none; background: #24231F; color: #F8F6F1; overflow: hidden; }
     .player.tall { width: min(94vw, calc((100dvh - 9.5rem) * 9 / 16)); } .player::backdrop { background: rgba(20,19,16,0.86); }
@@ -2316,6 +2318,7 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
               <span class="work-format">Curriculum · Workbook and teacher manual</span>
               <h3 class="work-title">The Dunning–Kruger Effect</h3>
               <p class="work-summary">Compare how sure you feel with what the evidence shows, then choose your next step. A learner workbook and teacher manual made for creatives.</p>
+              <button type="button" class="film-cta film-mini" data-film="dunning-kruger" aria-haspopup="dialog"><span class="film-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg></span>See what’s inside</button>
               <button class="work-trigger" data-work-id="calibration">Read Inside Note →</button>
               <span class="work-soon">Coming soon</span>
               <a class="work-trigger work-link" href="#table">Notify me →</a>
@@ -2484,6 +2487,24 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
             </article>
           </div>
           <a class="btn btn-secondary" href="https://visionmb612.com" target="_blank" rel="noopener noreferrer">View the ENFJ Voice System on Vision:MB ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alexandria's Island -->
+    <section id="island" class="section-pad">
+      <div class="editorial-shell with-rules">
+        <div class="section-header-narrow reveal">
+          <h2 class="section-heading">Alexandria’s Island</h2>
+          <p class="body-muted">The ultimate vision: a place where anyone could come to learn, be safe, be fed, and leave something behind for the next person. It isn’t built yet. That’s where you come in.</p>
+        </div>
+        <button type="button" class="film reveal" data-film="island" aria-haspopup="dialog">
+          <img src="assets/video/alexandrias-island-cover.jpg" alt="" width="1200" height="628" loading="lazy" />
+          <span class="film-text"><span class="film-hook">What if no one arrived empty?</span><span class="film-cta"><span class="film-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg></span>See the vision</span></span>
+        </button>
+        <div class="island-more">
+          <a href="#table" class="btn btn-primary" data-topic="alexandrias-island">Become a part of the legacy</a>
+          <p class="film-note">Alexandria’s Island is a proposed project. The concept pictures were made with AI tools.</p>
         </div>
       </div>
     </section>
@@ -2761,6 +2782,7 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
                 <option value="client-collaboration">Client collaboration</option>
                 <option value="speaking-workshop">Speaking or workshop</option>
                 <option value="media-press">Media or press</option>
+                <option value="alexandrias-island">Alexandria’s Island</option>
                 <option value="general-outreach">General outreach</option>
               </select>
             </label>
@@ -3660,14 +3682,16 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
   // Film pop-ups. A film only downloads when someone presses play.
   (() => {
     const FILMS = {
-      'student-teacher': { title: 'Questions over pedestals', src: 'student-teacher-film', phone: 'student-teacher-film-phone', link: 'Pull up a chair' }
+      'student-teacher': { title: 'Questions over pedestals', src: 'student-teacher-film', phone: 'student-teacher-film-phone', link: 'Pull up a chair' },
+      'island': { title: 'Alexandria’s Island: The Ultimate Vision', src: 'alexandrias-island', phone: 'alexandrias-island-phone', link: 'Become a part of the legacy', topic: 'alexandrias-island' },
+      'dunning-kruger': { title: 'Inside The Dunning–Kruger Effect', src: 'dunning-kruger', phone: 'dunning-kruger-phone', link: 'Notify me when it’s ready', topic: 'product-question' }
     };
     const $ = (id) => document.getElementById(id), box = $('player'), video = $('playerVideo');
     document.addEventListener('click', (e) => {
       const b = e.target.closest('[data-film]');
       if (!b) return;
       const f = FILMS[b.dataset.film], tall = !!f.phone && innerWidth < 700 && innerHeight > innerWidth;
-      $('playerTitle').textContent = f.title; $('playerLink').textContent = f.link;
+      $('playerTitle').textContent = f.title; $('playerLink').textContent = f.link; $('playerLink').dataset.topic = f.topic || '';
       box.classList.toggle('tall', tall);
       video.src = 'videos/' + (tall ? f.phone : f.src) + '.mp4';
       box.showModal(); document.documentElement.style.overflow = 'hidden';
@@ -3677,6 +3701,11 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
     box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
     $('playerClose').addEventListener('click', () => box.close());
     $('playerLink').addEventListener('click', () => box.close());
+    // Links that already know the topic pick it in the contact form.
+    document.addEventListener('click', (e) => {
+      const topic = e.target.closest('[data-topic]')?.dataset.topic, pick = topic && document.querySelector(`#table option[value="${topic}"]`);
+      if (pick) pick.parentElement.value = topic;
+    });
   })();
 </script>
 </body>
