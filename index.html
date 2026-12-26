@@ -2768,7 +2768,7 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
             <a href="mailto:thestudent.theteacher@gmail.com">thestudent.theteacher@gmail.com</a>.
           </p>
 
-          <form class="table-form" id="contactForm" action="mailto:thestudent.theteacher@gmail.com" method="GET" novalidate>
+          <form class="table-form" id="contactForm" data-pulse="Learning Table inquiry" action="mailto:thestudent.theteacher@gmail.com" method="GET" novalidate>
             <label for="contactName">Full name *
               <input class="table-input" type="text" id="contactName" name="name" autocomplete="name" required />
             </label>
@@ -2826,7 +2826,7 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
           <a href="#ecosystem">Ecosystem</a>
           <a href="#founder">Founder</a>
         </div>
-        <span>© Vision:MB · Vision Makes Believers</span>
+        <span>© Vision:MB · Vision Makes Believers<br>This site counts visits without cookies, names, or anything you type.</span>
       </div>
     </div>
   </footer>
@@ -3708,5 +3708,6 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
     });
   })();
 </script>
+<script defer src="https://drop-kitchen-storefront.vercel.app/pulse.js" data-site="student-teacher"></script>
 </body>
 </html>
