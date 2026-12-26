@@ -43,12 +43,14 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
       --warm-white-translucent: rgba(248, 246, 241, 0.96);
       --warm-alabaster: #F0EDE6;
       --deep-charcoal: #24231F;
-      --muted-stone: #77756F;
+      --muted-stone: #66645E;
       --hairline: rgba(119, 117, 111, 0.24);
       --hairline-strong: rgba(119, 117, 111, 0.42);
       --warm-terracotta: #B86B4B;
-      --deep-sage: #77756F;
+      --deep-sage: #66645E;
       --muted-ochre: #C49A45;
+      --ochre-text: #7D5C1A;
+      --terra-text: #9A4E34;
 
       --font-serif: 'Cormorant Garamond', Georgia, serif;
       --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -69,6 +71,8 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
       --warm-terracotta: #D28A6C;
       --deep-sage: #B8B4AB;
       --muted-ochre: #DAB96F;
+      --ochre-text: #DAB96F;
+      --terra-text: #D28A6C;
     }
 
     /* Reset & Base */
@@ -163,9 +167,9 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
       display: inline-block;
     }
 
-    .eyebrow-ochre { color: var(--muted-ochre); }
+    .eyebrow-ochre { color: var(--ochre-text); }
     .eyebrow-sage { color: var(--deep-sage); }
-    .eyebrow-terracotta { color: var(--warm-terracotta); }
+    .eyebrow-terracotta { color: var(--terra-text); }
     .eyebrow-stone { color: var(--muted-stone); }
 
     .section-heading {
@@ -441,7 +445,7 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
     }
 
     .mobile-drawer a[aria-current="location"] {
-      color: var(--warm-terracotta);
+      color: var(--terra-text);
     }
 
     /* ==========================================================================
@@ -483,7 +487,7 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
     .hero-h1 em {
       font-style: italic;
       font-weight: 400;
-      color: var(--warm-terracotta);
+      color: var(--terra-text);
     }
 
     @media (max-width: 600px) {
@@ -550,7 +554,7 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
     }
 
     .manifesto-dot {
-      color: var(--muted-ochre);
+      color: var(--ochre-text);
       font-style: normal;
       margin: 0 0.75rem;
     }
@@ -614,8 +618,8 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
       display: block;
     }
 
-    .idx-ochre { color: var(--muted-ochre); }
-    .idx-terracotta { color: var(--warm-terracotta); }
+    .idx-ochre { color: var(--ochre-text); }
+    .idx-terracotta { color: var(--terra-text); }
     .idx-sage { color: var(--deep-sage); }
 
     .philosophy-cell h3 {
@@ -674,7 +678,7 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
     .arc-tab-num {
       font-family: var(--font-serif);
       font-size: 0.98rem;
-      color: var(--muted-ochre);
+      color: var(--ochre-text);
     }
 
     .arc-tab:hover {
@@ -774,7 +778,7 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
       font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--muted-ochre);
+      color: var(--ochre-text);
       margin-bottom: 0.35rem;
       display: block;
     }
@@ -791,7 +795,7 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
     }
 
     .arc-offering-link:hover {
-      color: var(--warm-terracotta);
+      color: var(--terra-text);
     }
 
     /* ==========================================================================
@@ -972,7 +976,7 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
     }
 
     .work-trigger:hover {
-      color: var(--warm-terracotta);
+      color: var(--terra-text);
     }
 
     /* Editorial Modal */
@@ -1166,7 +1170,7 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
       font-weight: 600;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--muted-ochre);
+      color: var(--ochre-text);
       display: block;
       margin-bottom: 0.35rem;
     }
@@ -1200,7 +1204,7 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
       font-weight: 600;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--warm-terracotta);
+      color: var(--terra-text);
       margin-bottom: 0.3rem;
       display: block;
     }
@@ -1399,7 +1403,7 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
     }
 
     .reflection-handoff:hover {
-      color: var(--warm-terracotta);
+      color: var(--terra-text);
     }
 
     .handoff-confirmation {
@@ -1539,7 +1543,7 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--warm-terracotta);
+      color: var(--terra-text);
       margin-bottom: 0.75rem;
     }
 
@@ -1804,7 +1808,7 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
 
     .work-resource-links a:hover,
     .eco-links-row a:hover {
-      color: var(--warm-terracotta);
+      color: var(--terra-text);
     }
 
     .table-form input:focus-visible,
@@ -1936,6 +1940,10 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
     .colophon-links a:hover {
       color: var(--deep-charcoal);
     }
+  
+    /* Comfortable tap areas */
+    .work-trigger, .work-resource-links a, .reflection-handoff { min-height: 36px; display: inline-flex; align-items: center; }
+    .eco-links-row a, .colophon-links a { padding-block: 0.35rem; }
   </style>
 </head>
 <body>
