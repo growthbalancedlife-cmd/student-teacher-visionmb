@@ -1513,10 +1513,7 @@
         { id: 's7', clientId: 'live', client: 'Live Local Client', providerRole: 'Therapist', providerName: 'Dr. Michelle Chen', isoDate: '2026-12-22', date: 'Tue, Dec 22', time: '10:00 AM', type: 'Video · 50m', status: 'Confirmed', reminder: true },
         { id: 's8', clientId: 'maya', client: 'Maya Lester', providerRole: 'Therapist', providerName: 'Dr. Michelle Chen', isoDate: '2026-12-23', date: 'Wed, Dec 23', time: '2:00 PM', type: 'Video · 50m', status: 'Confirmed', reminder: true }
       ],
-      testimonials: [
-        { client: 'Amara S.', date: 'Dec 14, 2026', rating: 5, text: 'Having the Personal Assessment, Somatic Ledger, and grounding tools between appointments helps me walk into sessions feeling grounded and clear.' },
-        { client: 'James R.', date: 'Dec 10, 2026', rating: 5, text: 'The 4-4-4-4 box breathing pacer and quick check-ins make my nightly routine feel effortless.' }
-      ],
+      testimonials: [],
       guidedPaths: {
         panic: {
           days: {
@@ -1740,7 +1737,7 @@
             goals: sanitizeRecordArray(parsed.goals, DEFAULT_APP_STATE.goals, 'g'),
             assignedExercises: sanitizeRecordArray(parsed.assignedExercises, DEFAULT_APP_STATE.assignedExercises, 'ex'),
             sessions: sanitizeRecordArray(parsed.sessions, DEFAULT_APP_STATE.sessions, 's'),
-            testimonials: Array.isArray(parsed.testimonials) ? parsed.testimonials.filter(x => x && typeof x === 'object') : JSON.parse(JSON.stringify(DEFAULT_APP_STATE.testimonials)),
+            testimonials: Array.isArray(parsed.testimonials) ? parsed.testimonials.filter(x => x && typeof x === 'object' && !['Amara S.|Dec 14, 2026', 'James R.|Dec 10, 2026'].includes(x.client + '|' + x.date)) : JSON.parse(JSON.stringify(DEFAULT_APP_STATE.testimonials)),
             doctorNotes: sanitizeRecordArray(parsed.doctorNotes, DEFAULT_APP_STATE.doctorNotes, 'dn'),
             clientClinicalNotes: sanitizeRecordArray(parsed.clientClinicalNotes, DEFAULT_APP_STATE.clientClinicalNotes, 'cn'),
             clientCases: { live: mergedLive, james: mergedJames, maya: mergedMaya },
@@ -13544,12 +13541,12 @@
             ${calendarBodyHtml}
           </div>
 
-          <div class="hc-card p-4 sm:p-6 space-y-3">
+          ${appState.testimonials.length ? `<div class="hc-card p-4 sm:p-6 space-y-3">
             <h2 class="editorial-title text-2xl font-bold">Client Feedback &amp; Testimonials</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               ${appState.testimonials.map(t => `<div class="p-4 rounded-xl bg-sage-pale/40 border border-sage-light text-xs space-y-1"><div class="flex justify-between font-bold"><span>${escapeHtml(t.client)}</span><span class="text-sage-dark">${'★'.repeat(Math.max(0, Math.min(5, Number(t.rating) || 0)))}</span></div><p class="text-warmgray">“${escapeHtml(t.text)}”</p></div>`).join('')}
             </div>
-          </div>
+          </div>` : ''}
         </div>
       `;
     }
