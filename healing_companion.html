@@ -1101,6 +1101,8 @@
     const apiKey = '';
     const NL = String.fromCharCode(10);
     let corruptedStorageRecovered = false;
+    const CRISIS_LINES = ['988 Suicide & Crisis Lifeline (Call/Text 988)', 'Crisis Text Line: Text HOME to 741741'];
+    const SAMPLE_CONTENT_KEYS = ['careTeam', 'streak', 'streakDays', 'habits', 'goals', 'todayEmotions', 'todayDistortions', 'moodLogs', 'somaticLogs', 'formSubmissions', 'safetyPlan', 'messages', 'betweenDraft', 'betweenSessions', 'postTherapy', 'groundingUsageCount', 'companionPracticeLogs', 'assignedExercises', 'soapNotes', 'doctorNotes', 'clientClinicalNotes', 'clientCases', 'acphChecklist', 'acphClinicalNotes', 'sessions'];
 
     const DEFAULT_APP_STATE = {
       role: 'client',
@@ -1554,8 +1556,8 @@
     let lastEscTime = 0;
     let selectedClientRosterId = 'live';
     let clientDetailTab = 'calendar';
-    let clientCalendarMonth = '2026-12';
-    let selectedClientCalDate = '2026-12-17';
+    let clientCalendarMonth = (inSampleVisit() ? '2026-12-17' : getTodayIsoDate()).slice(0, 7);
+    let selectedClientCalDate = (inSampleVisit() ? '2026-12-17' : getTodayIsoDate());
     let doctorNotesClientFilter = 'all';
     let doctorNotesSearch = '';
     let acphViewMode = 'case';
@@ -1564,7 +1566,7 @@
     let acphChartStyle = 'bar';
     let clientProgressChartStyle = 'bar';
     let scheduleCalMode = 'month';
-    let scheduleFocusDate = '2026-12-17';
+    let scheduleFocusDate = (inSampleVisit() ? '2026-12-17' : getTodayIsoDate());
     let schedDraftModality = 'Video Call';
     let schedDraftDuration = '50m';
     let clientUnlocked = false;
@@ -1686,6 +1688,59 @@
       });
     }
 
+    // New people start empty. The made-up entries load only when someone taps "Explore Sample Data".
+    function inSampleVisit() { return typeof isSampleVisit !== 'undefined' && isSampleVisit; }
+
+    function emptyStart(state) {
+      state.demoDataRemoved = true;
+      state.careTeam = { therapistName: '', therapistEmail: '', therapistPhone: '', doctorName: '', doctorEmail: '', doctorPhone: '' };
+      state.streak = 0;
+      state.streakDays = [false, false, false, false, false, false, false];
+      state.lastActiveDate = '';
+      ['habits', 'goals', 'todayEmotions', 'todayDistortions', 'moodLogs', 'somaticLogs', 'formSubmissions', 'messages', 'betweenSessions', 'companionPracticeLogs', 'assignedExercises', 'doctorNotes', 'clientClinicalNotes', 'sessions', 'testimonials'].forEach(k => { state[k] = []; });
+      state.safetyPlan = { warnings: [], coping: [], distractions: [], helpers: [], professionals: [...CRISIS_LINES], environment: [], anchor: '' };
+      state.betweenDraft = { date: getTodayIsoDate(), wellbeing: 6, nervousState: 'Grounded', shifted: '', triggered: '', wins: '', topics: '', shareInBrief: true, aiReflection: '' };
+      state.groundingUsageCount = 0;
+      state.soapNotes = { subjective: '', objective: '', assessment: '', plan: '' };
+      state.acphChecklist = {};
+      state.acphClinicalNotes = '';
+      state.clientCases.live = {
+        status: 'Active', wellbeing: '6/10', weeklySessions: 1, loggedHours: 0, carePlanSummary: '',
+        reviewReminderEnabled: false, reviewReminderDays: 30, reviewDueDate: '',
+        assignedExercises: [], personalCalendarItems: [], medications: [],
+        medicationAdherence: 'as_scheduled', medicationAdherenceUpdatedAt: '', medicationDoctorNotes: '',
+        acphChecklist: {}, acphClinicalNotes: ''
+      };
+      return state;
+    }
+
+    function newPersonState() {
+      const state = JSON.parse(JSON.stringify(DEFAULT_APP_STATE));
+      return inSampleVisit() ? state : emptyStart(state);
+    }
+
+    // True once someone has saved anything of their own, so the sample can never replace it.
+    function hasOwnEntries() {
+      const d = appState.betweenDraft || {}, live = (appState.clientCases && appState.clientCases.live) || {}, plan = appState.safetyPlan || {};
+      const lists = ['habits', 'goals', 'moodLogs', 'somaticLogs', 'formSubmissions', 'messages', 'betweenSessions', 'companionPracticeLogs', 'assignedExercises', 'doctorNotes', 'clientClinicalNotes', 'sessions'];
+      return lists.some(k => (appState[k] || []).length) || (appState.todayNoteDraft || '').trim() !== ''
+        || ['shifted', 'triggered', 'wins', 'topics'].some(k => (d[k] || '').trim())
+        || Object.values(appState.careTeam || {}).some(Boolean) || !!plan.anchor
+        || ['warnings', 'coping', 'distractions', 'helpers', 'environment'].some(k => (plan[k] || []).length)
+        || (plan.professionals || []).some(x => !CRISIS_LINES.includes(x))
+        || ['medications', 'assignedExercises', 'personalCalendarItems'].some(k => (live[k] || []).length);
+    }
+
+    // Counts real days in a row: once a day, and it starts over after a missed day.
+    function recordActiveDay() {
+      const today = getTodayIsoDate();
+      if (appState.lastActiveDate === today) return;
+      const y = new Date(); y.setDate(y.getDate() - 1);
+      const yesterday = `${y.getFullYear()}-${String(y.getMonth() + 1).padStart(2, '0')}-${String(y.getDate()).padStart(2, '0')}`;
+      appState.streak = !appState.lastActiveDate || appState.lastActiveDate === yesterday ? (appState.streak || 0) + 1 : 1;
+      appState.lastActiveDate = today;
+    }
+
     function loadAppState() {
       try {
         const raw = localStorage.getItem(APP_STATE_KEY);
@@ -1774,7 +1829,7 @@
         corruptedStorageRecovered = true;
         try { localStorage.removeItem(APP_STATE_KEY); } catch (_) {}
       }
-      return JSON.parse(JSON.stringify(DEFAULT_APP_STATE));
+      return newPersonState();
     }
 
     function saveAppState() {
@@ -3833,7 +3888,7 @@
               </div>
               <div class="flex flex-col sm:flex-row gap-2.5">
                 <input id="onboard-name-input" type="text" placeholder="Enter your first or preferred name..." onkeydown="if(event.key==='Enter') completeOnboarding(true)" class="flex-1 rounded-xl border border-borderwarm bg-white px-3.5 py-2.5 text-base sm:text-sm focus:border-sage" />
-                <button onclick="completeOnboarding(true)" class="px-4 py-2.5 rounded-xl bg-sage hover:bg-sage-dark text-white text-xs font-bold shadow-sm transition">Save Name &amp; Start Clean</button>
+                <button onclick="completeOnboarding(true)" class="px-4 py-2.5 rounded-xl bg-sage hover:bg-sage-dark text-white text-xs font-bold shadow-sm transition">Save My Name &amp; Start</button>
                 <button onclick="completeOnboarding(false)" class="px-4 py-2.5 rounded-xl border border-borderwarm bg-white hover:bg-cream text-umber text-xs font-bold transition">Explore Sample Data</button>
               </div>
             </div>
@@ -3873,7 +3928,7 @@
           <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div class="space-y-3 flex-1 min-w-0">
               <div>
-                <div class="text-xs font-bold uppercase tracking-widest text-sage mb-1">Welcome Back · ${new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</div>
+                <div class="text-xs font-bold uppercase tracking-widest text-sage mb-1">${appState.moodLogs.length ? 'Welcome Back' : 'Welcome'} · ${new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</div>
                 <h1 class="editorial-title text-3xl sm:text-4xl lg:text-5xl font-semibold text-umber">${greetingHtml}</h1>
                 <p class="text-sm text-warmgray mt-1">A gentle, clinically-informed space for honest noticing — not performance.</p>
               </div>
@@ -3907,8 +3962,9 @@
             <div class="md:col-span-4 hc-card p-5 flex flex-col justify-between">
               <div class="text-[11px] font-bold uppercase tracking-wider text-warmgray">Emotional Baseline</div>
               <div class="my-2">
-                <div class="editorial-title text-4xl font-bold text-sage-dark">${avgMood} <span class="text-lg text-warmgray font-normal">/ 10</span></div>
-                <div class="text-xs text-warmgray">${appState.moodLogs.length} logged check-ins · 🔥 ${appState.streak}-day streak</div>
+                ${appState.moodLogs.length ? `<div class="editorial-title text-4xl font-bold text-sage-dark">${avgMood} <span class="text-lg text-warmgray font-normal">/ 10</span></div>
+                <div class="text-xs text-warmgray">${appState.moodLogs.length} logged check-in${appState.moodLogs.length === 1 ? '' : 's'} · 🔥 ${appState.streak}-day streak</div>` : `<div class="editorial-title text-2xl font-bold text-sage-dark">No check-ins yet</div>
+                <div class="text-xs text-warmgray">Your first one will show here.</div>`}
               </div>
               <button onclick="navigateTo('habits')" class="text-xs font-bold text-dusty-dark hover:underline text-left">View Habits &amp; Trends →</button>
             </div>
@@ -4112,6 +4168,11 @@
         if (inp) inp.focus();
         return;
       }
+      if (!cleanSlate && appState.demoDataRemoved && hasOwnEntries()) {
+        showToast('You’ve already saved something here, so the sample won’t replace it. Add your name to keep going.');
+        if (inp) inp.focus();
+        return;
+      }
       appState.onboarded = true;
       if (customName) {
         appState.profile.name = customName;
@@ -4119,57 +4180,25 @@
         appState.profile.name = 'Amara Solis';
       }
       if (cleanSlate) {
-        appState.demoDataRemoved = true;
-        appState.profile.email = '';
-        appState.profile.pronouns = '';
-        appState.profile.birthdate = '';
-        appState.careTeam = { therapistName: '', therapistEmail: '', therapistPhone: '', doctorName: '', doctorEmail: '', doctorPhone: '' };
-        appState.moodLogs = [];
-        appState.somaticLogs = [];
-        appState.formSubmissions = [];
-        appState.betweenSessions = [];
-        appState.betweenDraft = { date: getTodayIsoDate(), wellbeing: 6, nervousState: 'Grounded', shifted: '', triggered: '', wins: '', topics: '', shareInBrief: true, aiReflection: '' };
-        betweenDraft = appState.betweenDraft;
-        appState.messages = [];
-        appState.habits = [];
-        appState.goals = [];
-        appState.todayEmotions = [];
-        appState.todayDistortions = [];
-        appState.todayNoteDraft = '';
-        appState.safetyPlan = { warnings: [], coping: [], distractions: [], helpers: [], professionals: [], environment: [], anchor: '' };
-        appState.assignedExercises = [];
-        appState.soapNotes = { subjective: '', objective: '', assessment: '', plan: '' };
-        appState.doctorNotes = [];
-        appState.clientClinicalNotes = [];
-        appState.sessions = [];
-        appState.testimonials = [];
-        appState.companionPracticeLogs = [];
-        appState.streak = 0;
-        appState.streakDays = [false, false, false, false, false, false, false];
-        appState.groundingUsageCount = 0;
-        if (appState.clientCases && appState.clientCases.live) {
-          appState.clientCases.live = {
-            status: 'Active',
-            wellbeing: '6/10',
-            weeklySessions: 1,
-            loggedHours: 0,
-            carePlanSummary: '',
-            reviewReminderEnabled: false,
-            reviewReminderDays: 30,
-            reviewDueDate: '',
-            assignedExercises: [],
-            personalCalendarItems: [],
-            medications: [],
-            medicationAdherence: 'as_scheduled',
-            medicationAdherenceUpdatedAt: '',
-            medicationDoctorNotes: '',
-            acphChecklist: {},
-            acphClinicalNotes: ''
-          };
+        // Already empty for new people, so anything they wrote before adding a name stays.
+        if (!appState.demoDataRemoved) {
+          emptyStart(appState);
+          appState.profile.email = '';
+          appState.profile.pronouns = '';
+          appState.profile.birthdate = '';
+          appState.todayNoteDraft = '';
+          betweenDraft = appState.betweenDraft;
+          localStorage.removeItem(ASSESSMENT_KEY);
         }
         if (typeof selectedPracClientId !== 'undefined') selectedPracClientId = 'live';
         if (typeof acphSelectedClientId !== 'undefined') acphSelectedClientId = 'live';
-        localStorage.removeItem(ASSESSMENT_KEY);
+      } else {
+        const sample = JSON.parse(JSON.stringify(DEFAULT_APP_STATE));
+        SAMPLE_CONTENT_KEYS.forEach(k => { appState[k] = sample[k]; });
+        appState.betweenDraft.date = getTodayIsoDate();
+        betweenDraft = appState.betweenDraft;
+        appState.lastActiveDate = '';
+        appState.demoDataRemoved = false;
       }
       saveAppState();
       renderApp();
@@ -4221,7 +4250,7 @@
       });
       incomingHandoff = null;
       appState.todayNoteDraft = '';
-      appState.streak += 1;
+      recordActiveDay();
       appState.streakDays[5] = true;
       if (appState.habits[0]) { appState.habits[0].completedToday = true; appState.habits[0].days[5] = true; }
       saveAppState();
@@ -6708,7 +6737,7 @@
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div class="hc-card p-4"><div class="text-[11px] font-bold uppercase text-warmgray">Current Streak</div><div class="editorial-title text-3xl font-bold text-sage-dark mt-1">${appState.streak} Days</div></div>
             <div class="hc-card p-4"><div class="text-[11px] font-bold uppercase text-warmgray">Today's Habits</div><div class="editorial-title text-3xl font-bold text-umber mt-1">${completedTodayCount} / ${appState.habits.length}</div></div>
-            <div class="hc-card p-4"><div class="text-[11px] font-bold uppercase text-warmgray">Avg Mood</div><div class="editorial-title text-3xl font-bold text-dusty-dark mt-1">${avgMood} / 10</div></div>
+            <div class="hc-card p-4"><div class="text-[11px] font-bold uppercase text-warmgray">Avg Mood</div><div class="editorial-title text-3xl font-bold text-dusty-dark mt-1">${appState.moodLogs.length ? avgMood + ' / 10' : '–'}</div></div>
             <div class="hc-card p-4"><div class="text-[11px] font-bold uppercase text-warmgray">Grounding Uses</div><div class="editorial-title text-3xl font-bold text-lavender-dark mt-1">${appState.groundingUsageCount}</div></div>
           </div>
 
@@ -6814,7 +6843,7 @@
       h.completedToday = !h.completedToday;
       h.days[5] = h.completedToday;
       if (h.completedToday) {
-        appState.streak = Math.max(appState.streak, 5);
+        recordActiveDay();
         triggerCelebrationConfetti('Habit Completed!');
       }
       saveAppState();
@@ -11161,7 +11190,7 @@
       `);
     }
 
-    function executeRemoveAllDemoData() {
+    function executeRemoveAllDemoData(quiet) {
       const DEMO_MOOD_IDS = ['ml-1', 'ml-2', 'ml-3', 'ml-4'];
       const DEMO_SOMATIC_IDS = ['som-1'];
       const DEMO_FORM_IDS = ['fs-1', 'fs-2'];
@@ -11177,6 +11206,7 @@
       const DEMO_SESS_IDS = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8'];
 
       appState.demoDataRemoved = true;
+      if (appState.profile.name === 'Amara Solis') appState.profile.name = '';
       appState.moodLogs = (appState.moodLogs || []).filter(x => !DEMO_MOOD_IDS.includes(x.id));
       appState.somaticLogs = (appState.somaticLogs || []).filter(x => !DEMO_SOMATIC_IDS.includes(x.id));
       appState.formSubmissions = (appState.formSubmissions || []).filter(x => !DEMO_FORM_IDS.includes(x.id));
@@ -11190,6 +11220,7 @@
       appState.sessions = (appState.sessions || []).filter(x => !DEMO_SESS_IDS.includes(x.id) && x.clientId === 'live');
       appState.testimonials = [];
 
+      if (appState.streak > DEFAULT_APP_STATE.streak) appState.streak -= DEFAULT_APP_STATE.streak;
       if (appState.streak === DEFAULT_APP_STATE.streak && appState.moodLogs.length === 0) {
         appState.streak = 0;
         appState.streakDays = [false, false, false, false, false, false, false];
@@ -11213,7 +11244,7 @@
       if (appState.safetyPlan) {
         ['warnings', 'coping', 'distractions', 'helpers', 'professionals', 'environment'].forEach(k => {
           const cur = Array.isArray(appState.safetyPlan[k]) ? appState.safetyPlan[k] : [];
-          appState.safetyPlan[k] = cur.filter(item => !(defSp[k] || []).includes(item));
+          appState.safetyPlan[k] = cur.filter(item => CRISIS_LINES.includes(item) || !(defSp[k] || []).includes(item));
         });
         if (appState.safetyPlan.anchor === defSp.anchor) appState.safetyPlan.anchor = '';
       }
@@ -11231,7 +11262,10 @@
         if (lc.loggedHours === defLive.loggedHours) lc.loggedHours = 0;
         lc.reviewReminderEnabled = false;
         lc.reviewDueDate = '';
+        if (lc.medicationAdherenceUpdatedAt === defLive.medicationAdherenceUpdatedAt) lc.medicationAdherenceUpdatedAt = '';
+        if (JSON.stringify(lc.acphChecklist) === JSON.stringify(defLive.acphChecklist)) lc.acphChecklist = {};
       }
+      if (JSON.stringify(appState.todayEmotions) === JSON.stringify(DEFAULT_APP_STATE.todayEmotions)) appState.todayEmotions = [];
       if (appState.soapNotes && appState.soapNotes.subjective === DEFAULT_APP_STATE.soapNotes.subjective) {
         appState.soapNotes = { subjective: '', objective: '', assessment: '', plan: '' };
       }
@@ -11239,6 +11273,7 @@
       if (typeof selectedPracClientId !== 'undefined') selectedPracClientId = 'live';
       if (typeof acphSelectedClientId !== 'undefined') acphSelectedClientId = 'live';
 
+      if (quiet === true) { saveAppState(); return; }
       closeModal();
       saveAppState();
       renderApp();
@@ -11300,7 +11335,7 @@
       blank.moodLogs = [];
       blank.somaticLogs = [];
       blank.formSubmissions = [];
-      blank.safetyPlan = { warnings: [], coping: [], distractions: [], helpers: [], professionals: [], environment: [], anchor: '' };
+      blank.safetyPlan = { warnings: [], coping: [], distractions: [], helpers: [], professionals: [...CRISIS_LINES], environment: [], anchor: '' };
       blank.messages = [];
       blank.betweenSessions = [];
       blank.betweenDraft = { date: getTodayIsoDate(), wellbeing: 6, nervousState: 'Grounded', shifted: '', triggered: '', wins: '', topics: '', shareInBrief: true, aiReflection: '' };
@@ -11520,7 +11555,7 @@
     }
 
     function shiftIsoDate(iso, deltaDays) {
-      const [y, m, d] = (iso || '2026-12-17').split('-').map(Number);
+      const [y, m, d] = (iso || getTodayIsoDate()).split('-').map(Number);
       const dt = new Date(y, m - 1, d + deltaDays);
       const yy = dt.getFullYear();
       const mm = String(dt.getMonth() + 1).padStart(2, '0');
@@ -11826,7 +11861,7 @@
     }
 
     function openAddClinicalNoteModal(clientId, defaultDate, defaultRole) {
-      const dateVal = defaultDate || selectedClientCalDate || '2026-12-17';
+      const dateVal = defaultDate || selectedClientCalDate || getTodayIsoDate();
       const roleVal = defaultRole || 'Therapist';
       openModal(`
         <div class="space-y-4">
@@ -11880,7 +11915,7 @@
     function saveNewClientCalendarNote() {
       const clientId = document.getElementById('new-cn-client').value;
       const role = document.getElementById('new-cn-role').value;
-      const isoDate = document.getElementById('new-cn-date').value || '2026-12-17';
+      const isoDate = document.getElementById('new-cn-date').value || getTodayIsoDate();
       const time = document.getElementById('new-cn-time').value.trim() || '10:00 AM';
       const title = document.getElementById('new-cn-title').value.trim() || (role === 'Doctor' ? 'Medical Consultation' : 'Therapy Session');
       const summary = document.getElementById('new-cn-summary').value.trim();
@@ -11891,7 +11926,7 @@
         appState.doctorNotes.unshift({
           id: 'dn-' + Date.now(),
           clientId,
-          doctorName: appState.careTeam.doctorName || 'Dr. David Park (PCP)',
+          doctorName: appState.careTeam.doctorName || 'Doctor',
           specialty: 'Medical & Care Coordination',
           isoDate,
           time,
@@ -11905,7 +11940,7 @@
           id: 'cn-' + Date.now(),
           clientId,
           providerRole: 'Therapist',
-          providerName: appState.careTeam.therapistName || 'Dr. Michelle Chen',
+          providerName: appState.careTeam.therapistName || 'Therapist',
           isoDate,
           time,
           title,
@@ -12808,7 +12843,7 @@
               <h1 class="editorial-title text-3xl sm:text-4xl lg:text-5xl font-semibold">Doctor &amp; <em class="italic text-sage">Provider Notes</em></h1>
               <p class="text-sm text-warmgray mt-1">Review clinical notes entered by each client's physician or psychiatrist with exact appointment dates and times.</p>
             </div>
-            <button onclick="openAddClinicalNoteModal(doctorNotesClientFilter === 'all' ? 'live' : doctorNotesClientFilter, '2026-12-17', 'Doctor')" class="px-4 py-2.5 rounded-xl bg-dusty hover:bg-dusty-dark text-white text-xs font-bold shadow-sm transition">+ Log Doctor Note</button>
+            <button onclick="openAddClinicalNoteModal(doctorNotesClientFilter === 'all' ? 'live' : doctorNotesClientFilter, '${getTodayIsoDate()}', 'Doctor')" class="px-4 py-2.5 rounded-xl bg-dusty hover:bg-dusty-dark text-white text-xs font-bold shadow-sm transition">+ Log Doctor Note</button>
           </div>
 
           <!-- Client Filter & Search -->
@@ -13163,7 +13198,7 @@
           clientName: getClientShortName(cid),
           providerRole: isDoc ? 'Doctor' : 'Therapist',
           providerName: s.providerName || (isDoc ? appState.careTeam.doctorName : appState.careTeam.therapistName),
-          isoDate: s.isoDate || '2026-12-17',
+          isoDate: s.isoDate || getTodayIsoDate(),
           time: s.time,
           type: s.type,
           status: s.status,
@@ -13320,7 +13355,7 @@
     function saveNewScheduledInteraction() {
       const clientId = document.getElementById('sched-new-client').value;
       const role = document.getElementById('sched-new-role').value;
-      const isoDate = document.getElementById('sched-new-date').value || '2026-12-17';
+      const isoDate = document.getElementById('sched-new-date').value || getTodayIsoDate();
       const time = document.getElementById('sched-new-time').value.trim() || '11:00 AM';
       const customInp = document.getElementById('sched-custom-dur');
       const customVal = customInp ? customInp.value.trim() : '';
@@ -13331,7 +13366,7 @@
         clientId,
         client: getClientShortName(clientId),
         providerRole: role,
-        providerName: role === 'Doctor' ? (appState.careTeam.doctorName || 'Dr. David Park (PCP)') : (appState.careTeam.therapistName || 'Dr. Michelle Chen'),
+        providerName: role === 'Doctor' ? (appState.careTeam.doctorName || 'Doctor') : (appState.careTeam.therapistName || 'Therapist'),
         isoDate,
         date: formatIsoDateLabel(isoDate),
         time,
@@ -13556,6 +13591,11 @@
       if (s) { s.reminder = val; saveAppState(); showToast('Reminder ' + (val ? 'enabled' : 'paused')); }
     }
 
+    // Earlier versions saved the sample for people who never chose it. Take it out and keep what they wrote.
+    function clearUnchosenSample() {
+      if (!inSampleVisit() && !isFirstVisit && !appState.onboarded && !appState.demoDataRemoved) executeRemoveAllDemoData(true);
+    }
+
     function initFromUrlParams() {
       try {
         const params = new URLSearchParams(window.location.search);
@@ -13608,6 +13648,7 @@
       try {
         updatePlatformShortcutHint();
         setupDictationObserver();
+        clearUnchosenSample();
         initFromUrlParams();
         applyTheme(appState.theme);
         renderApp();
