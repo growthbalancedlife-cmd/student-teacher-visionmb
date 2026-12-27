@@ -2794,6 +2794,7 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
             <label for="contactMessage">Your message *
               <textarea class="table-input" id="contactMessage" name="message" required></textarea>
             </label>
+            <input type="text" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px" />
             <button type="submit" class="btn btn-primary">Pull Up a Chair</button>
           </form>
 
@@ -3648,30 +3649,36 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
       const contactForm = document.getElementById('contactForm');
       const contactStatus = document.getElementById('contactStatus');
 
-      contactForm.addEventListener('submit', (event) => {
-        if (!contactForm.reportValidity()) {
-          event.preventDefault();
-          return;
+      // Messages go to the same Google Sheet and inbox as the Vision:MB and photography forms.
+      const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyVr5v1uKe5t7wWM5eaLVILheZVSmKpP1mxJlmsbVXmZX0E-k1N2tL8RXlL23OT9RXJOg/exec';
+      contactForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!contactForm.reportValidity()) return;
+        const data = new FormData(contactForm);
+        const v = (k) => String(data.get(k) || '').trim();
+        const topic = contactForm.elements['inquiry-type'].selectedOptions[0].textContent;
+        const button = contactForm.querySelector('button[type="submit"]');
+        button.disabled = true;
+        contactStatus.textContent = 'Sending…';
+        try {
+          const res = await fetch(FORM_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            signal: AbortSignal.timeout(20000),
+            body: JSON.stringify({ track: 'student-teacher', brand_tag: 'The Student & The Teacher', service: topic, lead_type: 'Standard', full_name: v('name'), email: v('email'), organization: v('organization'), success: v('message'), url_source: 'student-teacher-site', website_url: v('website_url') })
+          });
+          if ((await res.json()).ok !== true) throw 0;
+          contactForm.reset();
+          contactStatus.textContent = 'Thank you. Your message was sent, and Monty will reply by email.';
+        } catch {
+          const a = document.createElement('a');
+          const body = [`Name: ${v('name')}`, `Email: ${v('email')}`, `Organization or brand: ${v('organization')}`, '', v('message')].join('\n');
+          a.href = `mailto:thestudent.theteacher@gmail.com?subject=${encodeURIComponent('Website inquiry: ' + topic)}&body=${encodeURIComponent(body)}`;
+          a.textContent = 'send it by email instead';
+          contactStatus.textContent = 'That didn’t go through. Your message is still here, and you can ';
+          contactStatus.append(a, '.');
         }
-
-        if (contactForm.action.startsWith('mailto:')) {
-          event.preventDefault();
-          const formData = new FormData(contactForm);
-          const inquiryType = String(formData.get('inquiry-type') || 'general outreach').replace(/-/g, ' ');
-          const body = [
-            `Name: ${formData.get('name') || ''}`,
-            `Email: ${formData.get('email') || ''}`,
-            `Inquiry type: ${inquiryType}`,
-            `Organization or brand: ${formData.get('organization') || ''}`,
-            '',
-            'Message:',
-            String(formData.get('message') || '')
-          ].join('\n');
-          const address = contactForm.action.slice('mailto:'.length);
-          const subject = encodeURIComponent(`Website inquiry: ${inquiryType}`);
-          contactStatus.textContent = 'Opening a prefilled email draft. Your message remains in this form if no mail app opens.';
-          window.location.href = `mailto:${address}?subject=${subject}&body=${encodeURIComponent(body)}`;
-        }
+        button.disabled = false;
       });
     })();
   </script>
