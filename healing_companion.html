@@ -4198,6 +4198,7 @@
         appState.betweenDraft.date = getTodayIsoDate();
         betweenDraft = appState.betweenDraft;
         appState.lastActiveDate = '';
+        appState.habitsDate = '';
         appState.demoDataRemoved = false;
       }
       saveAppState();
@@ -4251,8 +4252,9 @@
       incomingHandoff = null;
       appState.todayNoteDraft = '';
       recordActiveDay();
-      appState.streakDays[5] = true;
-      if (appState.habits[0]) { appState.habits[0].completedToday = true; appState.habits[0].days[5] = true; }
+      appState.streakDays[habitDayIndex()] = true;
+      rolloverHabits();
+      appState.habits.filter(h => /check-?\s?in\b/i.test(h.name || '')).forEach(h => { h.completedToday = true; h.days[habitDayIndex()] = true; });
       saveAppState();
       triggerCelebrationConfetti('Daily Check-in Saved!');
       showToast('Daily check-in saved (' + appState.todayPrivacy.toUpperCase() + ')');
@@ -6717,7 +6719,38 @@
     /*************************************************************************
      * VIEW 7: HABITS, STREAKS & PROGRESS
      *************************************************************************/
+    // Habits follow the real calendar: a clean check box each morning, and clean circles each Sunday.
+    function habitDayIndex() { return new Date().getDay(); }
+    function weekStartOf(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      dt.setDate(dt.getDate() - dt.getDay());
+      return `${dt.getFullYear()}-${dt.getMonth() + 1}-${dt.getDate()}`;
+    }
+    function rolloverHabits() {
+      const today = getTodayIsoDate(), last = appState.habitsDate;
+      if (last === today) return false;
+      const habits = (Array.isArray(appState.habits) ? appState.habits : []);
+      const idx = habitDayIndex();
+      habits.forEach(h => {
+        if (!Array.isArray(h.days) || h.days.length !== 7) h.days = Array(7).fill(false);
+        if (!last && !appState.demoDataRemoved) { h.days[idx] = !!h.completedToday; return; }
+        if (!last || weekStartOf(last) !== weekStartOf(today)) h.days = Array(7).fill(false);
+        h.completedToday = !!h.days[idx];
+      });
+      appState.habitsDate = today;
+      return true;
+    }
+    // The app is often left open overnight, so look again whenever someone comes back to it.
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible' || !rolloverHabits()) return;
+      saveAppState();
+      if (appState.role === 'client' && appState.activeView === 'habits') renderHabitsStreaks(document.getElementById('main-content'));
+    });
+
     function renderHabitsStreaks(container) {
+      if (rolloverHabits()) saveAppState();
+      const todayIdx = habitDayIndex();
       const days = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
       const completedTodayCount = appState.habits.filter(h => h.completedToday).length;
       const avgMood = (appState.moodLogs.reduce((a, b) => a + (b.mood || 5), 0) / Math.max(1, appState.moodLogs.length)).toFixed(1);
@@ -6735,7 +6768,7 @@
 
           <!-- Top Metric Tiles -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div class="hc-card p-4"><div class="text-[11px] font-bold uppercase text-warmgray">Current Streak</div><div class="editorial-title text-3xl font-bold text-sage-dark mt-1">${appState.streak} Days</div></div>
+            <div class="hc-card p-4"><div class="text-[11px] font-bold uppercase text-warmgray">Current Streak</div><div class="editorial-title text-3xl font-bold text-sage-dark mt-1">${appState.streak} Day${appState.streak === 1 ? '' : 's'}</div></div>
             <div class="hc-card p-4"><div class="text-[11px] font-bold uppercase text-warmgray">Today's Habits</div><div class="editorial-title text-3xl font-bold text-umber mt-1">${completedTodayCount} / ${appState.habits.length}</div></div>
             <div class="hc-card p-4"><div class="text-[11px] font-bold uppercase text-warmgray">Avg Mood</div><div class="editorial-title text-3xl font-bold text-dusty-dark mt-1">${appState.moodLogs.length ? avgMood + ' / 10' : '–'}</div></div>
             <div class="hc-card p-4"><div class="text-[11px] font-bold uppercase text-warmgray">Grounding Uses</div><div class="editorial-title text-3xl font-bold text-lavender-dark mt-1">${appState.groundingUsageCount}</div></div>
@@ -6757,7 +6790,7 @@
                   </label>
                   <div class="flex flex-wrap items-center gap-1.5">
                     ${days.map((d, dIdx) => `
-                      <button onclick="toggleHabitDay(${hIdx}, ${dIdx})" title="${d}" aria-label="${escapeHtml(h.name)} — ${d}" aria-pressed="${!!h.days[dIdx]}" class="w-9 h-9 sm:w-8 sm:h-8 rounded-full text-[11px] font-bold transition flex items-center justify-center ${h.days[dIdx] ? 'bg-sage text-white' : 'bg-white border border-borderwarm text-warmgray hover:border-sage'}">${d}</button>
+                      <button onclick="toggleHabitDay(${hIdx}, ${dIdx})" title="${d}${dIdx === todayIdx ? ' (today)' : ''}" aria-label="${escapeHtml(h.name)} — ${d}${dIdx === todayIdx ? ', today' : ''}" ${dIdx === todayIdx ? 'style="box-shadow:0 0 0 2px #4F7263"' : ''} aria-pressed="${!!h.days[dIdx]}" class="w-9 h-9 sm:w-8 sm:h-8 rounded-full text-[11px] font-bold transition flex items-center justify-center ${h.days[dIdx] ? 'bg-sage text-white' : 'bg-white border border-borderwarm text-warmgray hover:border-sage'}">${d}</button>
                     `).join('')}
                     <button onclick="deleteHabit(${hIdx})" aria-label="Remove habit" title="Remove habit" class="ml-0.5 text-xs text-warmgray hover:text-rose-dark min-w-[34px] min-h-[34px] rounded-lg hover:bg-rose-pale/40 flex items-center justify-center">✕</button>
                   </div>
@@ -6792,7 +6825,7 @@
                 <p class="text-xs text-warmgray mt-2 leading-relaxed">Some days are about moving forward; others are about holding steady. Both are worthy of honor.</p>
               </div>
               <div class="pt-3 border-t border-sage-light/60 text-xs">
-                <div class="text-warmgray">Most Practiced Skill</div>
+                <div class="text-warmgray">${appState.demoDataRemoved ? 'A Skill to Try' : 'Most Practiced Skill'}</div>
                 <div class="font-bold text-sage-dark">Box Breathing (4-4-4-4)</div>
               </div>
             </div>
@@ -6840,8 +6873,9 @@
     function toggleHabitToday(idx) {
       const h = appState.habits[idx];
       if (!h) return;
+      if (rolloverHabits()) { h.completedToday = false; }
       h.completedToday = !h.completedToday;
-      h.days[5] = h.completedToday;
+      h.days[habitDayIndex()] = h.completedToday;
       if (h.completedToday) {
         recordActiveDay();
         triggerCelebrationConfetti('Habit Completed!');
@@ -6853,8 +6887,12 @@
     function toggleHabitDay(hIdx, dIdx) {
       const h = appState.habits[hIdx];
       if (!h) return;
+      rolloverHabits();
       h.days[dIdx] = !h.days[dIdx];
-      if (dIdx === 5) h.completedToday = h.days[dIdx];
+      if (dIdx === habitDayIndex()) {
+        h.completedToday = h.days[dIdx];
+        if (h.completedToday) recordActiveDay();
+      }
       saveAppState();
       renderHabitsStreaks(document.getElementById('main-content'));
     }
