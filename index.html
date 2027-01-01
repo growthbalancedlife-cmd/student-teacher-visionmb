@@ -2955,7 +2955,9 @@ FORM: User-supplied editorial landing-page structure and palette; use its staged
               obs.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.12 });
+          // Fire on first entry, not a % of the element: the library grid is so tall on
+          // phones that 12% of it can never fit on screen, which left it invisible.
+        }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
         revealEls.forEach(el => observer.observe(el));
       } else {
         revealEls.forEach(el => el.classList.add('is-visible'));
